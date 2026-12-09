@@ -2162,7 +2162,7 @@ html.dark .vxm .v{color:#b23a4e!important}html.dark .vxm .x{color:#c9a04a!import
     <div id="navlist"></div>
     <div class="foot">
       <label class="me" id="mewrap"><span>나는</span><select id="me"></select><button type="button" id="mycol" class="mycol" title="내 색 고르기"><i></i></button></label>
-      <div class="frow"><div class="zoom" title="Ctrl + 휠로도 확대·축소돼요"><button id="zo" aria-label="축소">−</button><span id="zv">100%</span><button id="zi" aria-label="확대">+</button></div><span class="sync" id="sync"><i></i><b>연결 중</b></span></div><button class="darkbtn" id="darkbtn" type="button"><span class="dk-i"></span><span class="dk-t">다크 모드</span></button>
+      <div class="frow"><div class="zoom" title="Ctrl + 휠로도 확대·축소돼요"><button id="zo" aria-label="축소">−</button><span id="zv">80%</span><button id="zi" aria-label="확대">+</button></div><span class="sync" id="sync"><i></i><b>연결 중</b></span></div><button class="darkbtn" id="darkbtn" type="button"><span class="dk-i"></span><span class="dk-t">다크 모드</span></button>
     </div>
   </nav>
   <main>
@@ -2385,7 +2385,7 @@ function labelTables(root){Array.prototype.forEach.call(root.querySelectorAll('.
 function isMobile(){return window.matchMedia('(max-width:820px) and (hover:none)').matches}
 $('#mycol').addEventListener('click',function(e){e.preventDefault();colorDlg()});
 $('#me').addEventListener('change',function(){ME=this.value;try{localStorage.setItem('bx-me',ME)}catch(e){}sub.onlyMe=null;render()});
-var Z=1;try{Z=+localStorage.getItem('bx-z')||1}catch(e){}
+var Z=.8;try{Z=+localStorage.getItem('bx-z2')||.8}catch(e){}
 var DARK=false;try{DARK=localStorage.getItem('bx-dark')==='1'}catch(e){}
 function applyDark(){document.documentElement.classList.toggle('dark',DARK);var b=document.getElementById('darkbtn');if(b){b.classList.toggle('on',DARK);b.querySelector('.dk-t').textContent=DARK?'라이트 모드':'다크 모드'}}
 applyDark();document.getElementById('darkbtn').addEventListener('click',function(){DARK=!DARK;try{localStorage.setItem('bx-dark',DARK?'1':'0')}catch(e){}applyDark()});
@@ -2396,8 +2396,8 @@ new MutationObserver(function(ms){if(!DARK)return;ms.forEach(function(m){m.added
 document.getElementById('darkbtn').addEventListener('click',function(){if(DARK)emoWrap(document.body)});
 if(DARK)setTimeout(function(){emoWrap(document.body)},0);
 function zFit(){if(isMobile())return 1;return Math.min(1.25,Math.max(.25,window.innerWidth/1440))}
-function setZ(z){Z=Math.min(1.6,Math.max(.7,Math.round(z*10)/10));document.documentElement.style.setProperty('--z',(Z*zFit()).toFixed(3));$('#zv').textContent=Math.round(Z*100)+'%';try{localStorage.setItem('bx-z',String(Z))}catch(e){}}
-$('#zo').onclick=function(){setZ(Z-.1)};$('#zi').onclick=function(){setZ(Z+.1)};$('#zv').ondblclick=function(){setZ(1)};
+function setZ(z){Z=Math.min(1.6,Math.max(.7,Math.round(z*10)/10));document.documentElement.style.setProperty('--z',(Z*zFit()).toFixed(3));$('#zv').textContent=Math.round(Z*100)+'%';try{localStorage.setItem('bx-z2',String(Z))}catch(e){}}
+$('#zo').onclick=function(){setZ(Z-.1)};$('#zi').onclick=function(){setZ(Z+.1)};$('#zv').ondblclick=function(){setZ(.8)};
 window.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey){e.preventDefault();setZ(Z+(e.deltaY<0?.1:-.1))}},{passive:false});
 setZ(Z);
 
