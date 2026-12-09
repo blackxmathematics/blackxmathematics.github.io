@@ -86,7 +86,7 @@ VX.importArc=async function(text){JSON.parse(text);var old=await fs.collection('
   for(var j=0;j<parts.length;j++)await fs.collection('archive').doc('part'+j).set({i:j,t:parts[j]});return parts.length};
 
 /* 로그인 화면 */
-function gate(html){var g=document.getElementById('vxgate');if(!g){g=document.createElement('div');g.id='vxgate';document.body.appendChild(g)}g.innerHTML='<div class="vxg-c"><img src="emb_blackx.png" alt=""><h1>학원관리</h1>'+html+'</div>';return g}
+function gate(html){var g=document.getElementById('vxgate');if(!g){g=document.createElement('div');g.id='vxgate';document.body.appendChild(g)}var br=document.querySelector('#nav .brand');g.innerHTML='<div class="vxg-c">'+(br?'<div class="vxg-br">'+br.outerHTML+'</div>':'')+html+'</div>';return g}
 function login(){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   auth.signInWithPopup(p).catch(function(e){if(e&&/popup/.test(e.code||''))auth.signInWithRedirect(p);else gate('<p class="vxg-e">로그인하지 못했어요. 다시 눌러 주세요.</p><button class="vxg-b" id="vxin">구글 계정으로 로그인</button>').querySelector('#vxin').onclick=login})}
 VX.signOut=function(){auth.signOut().then(function(){location.reload()})};
