@@ -2168,7 +2168,7 @@ html.dark .brand .acad div{opacity:.8}
     <div id="navlist"></div>
     <div class="foot">
       <label class="me" id="mewrap"><span>나는</span><select id="me"></select><button type="button" id="mycol" class="mycol" title="내 색 고르기"><i></i></button></label>
-      <div class="frow"><div class="zoom" title="Ctrl + 휠로도 확대·축소돼요"><button id="zo" aria-label="축소">−</button><span id="zv">80%</span><button id="zi" aria-label="확대">+</button></div><span class="sync" id="sync"><i></i><b>연결 중</b></span></div><button class="darkbtn" id="darkbtn" type="button"><span class="dk-i"></span><span class="dk-t">다크 모드</span></button>
+      <div class="frow"><div class="zoom" title="Ctrl + 휠로도 확대·축소돼요"><button id="zo" aria-label="축소">−</button><span id="zv">80%</span><button id="zi" aria-label="확대">+</button></div><span class="sync" id="sync"><i></i><b>연결 중</b></span></div><button class="darkbtn" id="darkbtn" type="button"><span class="dk-i"></span><span class="dk-t">다크 모드</span></button><button class="vxout" type="button" onclick="__vx.signOut()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>로그아웃</span><small id="vxwho"></small></button>
     </div>
   </nav>
   <main>
@@ -2193,6 +2193,7 @@ html.dark .brand .acad div{opacity:.8}
 .vxai-r{display:flex;gap:8px;align-items:center;margin:8px 0}.vxai-r .sp{flex:1}.vxai-c textarea{width:100%;height:160px;box-sizing:border-box;border:1px solid #e6e1d6;border-radius:8px;padding:10px;font:13px/1.5 Pretendard,system-ui}
 .vxst{display:grid;gap:6px}.vxst-r{display:grid;grid-template-columns:80px 64px 1fr;gap:8px;align-items:center}
 #mewrap{display:none!important}
+.vxout{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--sub);font:600 13px Pretendard,system-ui;cursor:pointer;text-align:left}.vxout:hover{color:#8e2f3c;border-color:#d9b9be;background:rgba(142,47,60,.04)}.vxout small{margin-left:auto;font-weight:500;font-size:11px;opacity:.8;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script type="text/plain" id="appsrc">
 (function(){
@@ -3602,5 +3603,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796820556"></script>
+<script src="shim.js?v=1796820628"></script>
 </body></html>

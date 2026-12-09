@@ -107,7 +107,7 @@ auth.onAuthStateChanged(function(u){
   }).catch(function(e){
     gate('<p><b>'+em.replace(/[<>&"]/g,'')+'</b><br>이 계정은 아직 등록되지 않았어요.<br>관리자에게 이 이메일을 알려 주세요.</p><button class="vxg-b sec" id="vxout">다른 계정으로 로그인</button>').querySelector('#vxout').onclick=function(){auth.signOut()};
   })});
-function start(){started=true;var g=document.getElementById('vxgate');if(g)g.remove();
+function start(){started=true;var g=document.getElementById('vxgate');if(g)g.remove();var w=document.getElementById('vxwho');if(w)w.textContent=VX.email.split('@')[0];
   if(!VX.isAdmin)document.documentElement.classList.add('vx-t');
   var src=document.getElementById('appsrc');var s=document.createElement('script');s.textContent=src.textContent;document.body.appendChild(s)}
 })();
