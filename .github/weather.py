@@ -3,6 +3,8 @@ import json, os, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
 
 KEY = os.environ.get('KMA_KEY', '').strip()
+if '%' in KEY:  # Encoding 키를 넣었으면 풀어서 씀
+    KEY = urllib.parse.unquote(KEY)
 NX, NY = 68, 107
 BASE = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/'
 KST = timezone(timedelta(hours=9))
