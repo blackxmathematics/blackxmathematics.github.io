@@ -1,7 +1,7 @@
 /* VX 사이트용 연결 코드: 구글 로그인 + Firestore (아티팩트 claude.use 대체) */
 (function(){
 var CFG={"apiKey":"AIzaSyDKUS5Au370DE5IZqCsdKnGEpBFSlNSH6w","authDomain":"blackx-mathematics.firebaseapp.com","projectId":"blackx-mathematics","storageBucket":"blackx-mathematics.firebasestorage.app","messagingSenderId":"632639368253","appId":"1:632639368253:web:e800bc144ed0c2ce874e54"};
-var OWNER='dbs6109@gmail.com',ADMN=['원장','부원장','실장','과학'];
+var OWNERS=['dbs6109@gmail.com','blackxmathematics@gmail.com'],OWNER=OWNERS[0],ADMN=['원장','부원장','실장','과학'];
 firebase.initializeApp(CFG);
 var auth=firebase.auth(),fs=firebase.firestore();
 try{fs.settings({ignoreUndefinedProperties:true})}catch(e){}
@@ -41,7 +41,7 @@ function sampleShim(pr){return new Promise(function(res,rej){
 
 window.claude={use:function(k){
   if(k==='db')return Promise.resolve(VX.email?dbShim:null);
-  if(k==='user')return Promise.resolve(VX.email?{canEdit:function(){return Promise.resolve(VX.isAdmin)},isOwner:function(){return Promise.resolve(VX.email===OWNER)},can:function(){return Promise.resolve(true)},id:function(){return Promise.resolve(auth.currentUser&&auth.currentUser.uid)}}:null);
+  if(k==='user')return Promise.resolve(VX.email?{canEdit:function(){return Promise.resolve(VX.isAdmin)},isOwner:function(){return Promise.resolve(OWNERS.indexOf(VX.email)>=0)},can:function(){return Promise.resolve(true)},id:function(){return Promise.resolve(auth.currentUser&&auth.currentUser.uid)}}:null);
   if(k==='sample')return Promise.resolve(VX.email?sampleShim:null);
   return Promise.resolve(null)}};
 
@@ -70,9 +70,9 @@ auth.onAuthStateChanged(function(u){
   var em=(u.email||'').toLowerCase();
   gate('<p>불러오는 중…</p>');
   fs.doc('meta/staffAuth').get().then(function(d){var sa=d.exists?d.data():{};
-    var ok=em===OWNER||(sa.emails||[]).indexOf(em)>=0;
+    var ok=OWNERS.indexOf(em)>=0||(sa.emails||[]).indexOf(em)>=0;
     if(!ok){throw {code:'permission-denied'}}
-    VX.email=em;VX.staffAuth=sa;VX.isAdmin=em===OWNER||(sa.admins||[]).indexOf(em)>=0;
+    VX.email=em;VX.staffAuth=sa;VX.isAdmin=OWNERS.indexOf(em)>=0||(sa.admins||[]).indexOf(em)>=0;
     var nm=(sa.names||{})[em]||(em===OWNER?'부원장':'');
     try{if(nm)localStorage.setItem('bx-me',nm)}catch(e){}
     VX.name=nm;start();
