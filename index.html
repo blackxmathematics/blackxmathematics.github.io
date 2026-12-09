@@ -3167,7 +3167,7 @@ function wxTip(w){var sk=(w.sky||'')+' '+(w.rain||''),p=+w.pop||0;
   if(w.min!=null&&+w.min<=-7)return ['cold','🧣 많이 추워요. 목도리랑 장갑 꼭 챙기세요'];
   if(w.min!=null&&+w.min<=0)return ['chill','🧥 쌀쌀해요. 따뜻하게 입고 나오세요'];
   return null}
-function wxHtml(){var w=(S.meta||{}).weather;if(!w||w.date!==today()||w.temp==null)return '';var h=new Date().getHours(),tp=wxTip(w);
+function wxHtml(){var w=(window.__wx&&window.__wx.date===today())?window.__wx:(S.meta||{}).weather;if(!w||w.date!==today()||w.temp==null)return '';var h=new Date().getHours(),tp=wxTip(w);
   return '<div class="wx"><div class="wx-m"><span class="wx-i">'+wxIcon(w.sky,h)+'</span><span class="wx-t">'+Math.round(+w.temp)+'°</span><span class="wx-s">'+esc(w.sky||'')+'</span>'+
     '<span class="wx-r">'+(w.min!=null?'<i>최저</i>'+Math.round(+w.min)+'° ':'')+(w.max!=null?'<i>최고</i>'+Math.round(+w.max)+'° ':'')+(w.pop!=null?'<i>강수</i>'+(+w.pop)+'%':'')+'</span>'+
     '<span class="wx-u">'+esc(w.place||'청주')+' · '+esc(w.at||'')+' 기준</span></div>'+(tp?'<div class="wx-tip '+tp[0]+'">'+esc(tp[1])+'</div>':'')+'</div>'}
@@ -3428,7 +3428,7 @@ V.settings=function(){var f=fees(),t=today(),Y=t.slice(0,4);
   if(false)h+='<div class="stcol">'+stSec('사이트로 옮기기','버튼을 누르면 이 앱의 모든 자료가 복사돼요. 새 사이트 설정의 「자료 가져오기」에 붙여넣어 주세요.','<div class="row"><button class="btn sm pri" id="rawexp">전체 자료 복사</button><span class="hint" id="rawst"></span></div><textarea id="rawta" class="in" style="display:none;width:100%;height:80px;margin-top:8px" readonly></textarea>')+'</div>';
   h+='<div class="stcol">'+stSec('자동으로 되는 것','',
      '<ul class="stl"><li><b>1월 1일 학년 올리기</b><span>재원생이 한 학년씩 올라가요. 고3은 졸업으로 바뀌어요. 지난 기록의 학년·담당은 그대로 남아요.</span></li>'+
-     '<li><b>홈 날씨</b><span>청주 날씨를 하루 다섯 번(9·12·15·18·21시쯤) 넣어요. 비·눈 소식이 있으면 우산 알림이 떠요.</span></li>'+
+     '<li><b>홈 날씨</b><span>기상청 청주 흥덕구 날씨를 1시간마다 받아 와요. 비·눈 소식이 있으면 우산 알림이 떠요.</span></li>'+
      '<li><b>인사말</b><span>시간대·요일·공휴일·방학에 맞춰 바뀌어요. 선생님마다 퇴근 시간(베다 19시, 블랙엑스 22시, 윤T 18:50)부터 퇴근 인사가 떠요.</span></li></ul>')+
    stSec('쓰는 법','',
      '<ul class="stl"><li><b>나는</b><span>왼쪽 아래 「나는」에서 본인을 고르면 내 반만 보여요. 이 기기에만 저장돼요.</span></li><li><b>되돌리기</b><span>저장 직후 「되돌리기」나 Ctrl+Z로 취소할 수 있어요.</span></li><li><b>로그인</b><span>등록된 구글 계정만 들어올 수 있어요. 퇴사하면 「로그인 계정」에서 이메일을 지워 주세요. <button class="btn sm" type="button" onclick="__vx.signOut()">로그아웃</button></span></li><li><b>연락처</b><span>학생 연락처는 꼭 필요할 때만 넣어 주세요.</span></li></ul>')+'</div></div>';
@@ -3455,6 +3455,9 @@ function vxStaffUI(){if(!window.__vx)return;if(!__vx.isAdmin){var g0=document.qu
     $$('[data-vxe]').forEach(function(i){var n=i.dataset.vxe;i.value.split(/[,\s]+/).map(function(x){return x.trim().toLowerCase()}).filter(Boolean).forEach(function(e){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){bad.push(e);return}names[e]=n;if(emails.indexOf(e)<0)emails.push(e);if(ADM.indexOf(n)>=0&&admins.indexOf(e)<0)admins.push(e)})});
     if(bad.length){toast('이메일을 확인해 주세요: '+bad[0]);return}
     var o={names:names,emails:emails,admins:admins,at:Date.now(),by:ME||''};__vx.saveStaffAuth(o).then(function(){__vx.staffAuth=o;toast('저장했어요')}).catch(function(){toast('저장하지 못했어요')})}}
+
+function vxWx(){fetch('https://raw.githubusercontent.com/blackxmathematics/blackxmathematics.github.io/main/weather.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.date&&j.temp!=null){var o=JSON.stringify(window.__wx||{});window.__wx=j;if(o!==JSON.stringify(j)&&view==='today')rerender()}}).catch(function(){})}
+setTimeout(vxWx,800);setInterval(vxWx,15*60000);
 
 /* ---------- 원장실 ---------- */
 function acad(sid){return (stu(sid)||{}).academy||'블랙엑스'}
@@ -3593,5 +3596,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796806935"></script>
+<script src="shim.js?v=1796807130"></script>
 </body></html>
