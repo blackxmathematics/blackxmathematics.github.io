@@ -55,7 +55,7 @@ main{padding:0 34px 72px}
 .tools{display:flex;align-items:center;gap:10px;padding-bottom:12px}
 .sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);white-space:nowrap}.sync i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
 .sync.live i{background:var(--ok)}.sync.err{color:var(--bad)}.sync.err i{background:var(--bad)}
-.zoom{display:none!important;align-items:center;border:1px solid var(--line2);border-radius:999px;background:var(--sf)}
+.mycol#mycol{display:none!important}.zoom{display:none!important;align-items:center;border:1px solid var(--line2);border-radius:999px;background:var(--sf)}
 .zoom button{border:0;background:none;width:30px;height:30px;cursor:pointer;font-size:16px;color:var(--ink2);border-radius:50%}.zoom button:hover{background:var(--hover)}
 .zoom span{font-size:12px;width:40px;text-align:center;color:var(--sub)}
 .me{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub)}
@@ -2186,7 +2186,7 @@ html.dark .vxm .v{color:#b23a4e!important}html.dark .vxm .x{color:#c9a04a!import
 .vxai-c{background:#fff;border-radius:14px;padding:22px 24px;width:min(560px,92vw)}.vxai-c h3{margin:0 0 8px}.vxai-c ol{margin:0 0 12px;padding-left:20px;line-height:1.7;font-size:14px;color:#4a4335}
 .vxai-r{display:flex;gap:8px;align-items:center;margin:8px 0}.vxai-r .sp{flex:1}.vxai-c textarea{width:100%;height:160px;box-sizing:border-box;border:1px solid #e6e1d6;border-radius:8px;padding:10px;font:13px/1.5 Pretendard,system-ui}
 .vxst{display:grid;gap:6px}.vxst-r{display:grid;grid-template-columns:80px 64px 1fr;gap:8px;align-items:center}
-#mewrap>span,#me{display:none!important}#mewrap{justify-content:flex-start;align-items:center}#mewrap::after{content:'내 색';font-size:12px;color:var(--sub);margin-left:8px}
+#mewrap{display:none!important}
 </style>
 <script type="text/plain" id="appsrc">
 (function(){
@@ -2319,7 +2319,8 @@ var NAV=[{g:'',items:[['today','home','홈']]},
  {g:'수업',items:[['tt','cal','시간표'],['att','check','출결'],['rec','tag','수업 기록'],['absent','xcirc','결석 · 보강']]},
  {g:'학생',items:[['students','users','학생 명단'],['classes','layers','반 관리'],['scores','line','성적'],['counsel','chat','상담'],['awards','award','상장']]},
  {g:'업무',items:[['notices','pin','공지 · 할 일'],['events','calendar','일정'],['sends','send','월말 발송'],['books','book','교재 주문'],['manual','manual','업무 매뉴얼'],['files','folder','파일 공유']]},
- {g:'원장',admin:true,items:[['overview','chart','학원 현황'],['settings','sliders','설정']]}];
+ {g:'원장',admin:true,items:[['overview','chart','학원 현황']]},
+ {g:'',items:[['settings','sliders','설정']]}];
 var HELP={
  today:['홈','오늘 해야 할 일을 한 화면에 모아 보여 줘요.',['<b>요약 카드</b> — 오늘 출결 입력 현황, 결석, 내 할 일, 이번 주 일정. 카드를 누르면 그 페이지로 가요.','<b>지금·다음 수업</b> — 내 수업 기준으로 남은 시간이 1분마다 바뀌어요.','<b>공지·할 일</b> — 확인했어요/완료를 바로 누를 수 있어요. 관리자는 「모두 완료」도 가능해요.','<b>생일</b> — 베다·블랙엑스 초등만 보여요. 🎁 선물 증정을 누르면 줬는지 기록돼요.']],
  tt:['시간표','블랙엑스 2027·2026과 베다 시간표를 봐요.',['위 탭으로 시간표를 바꿔요.','칸을 끌어서 옮기고, 빈 칸을 누르면 반을 넣어요.','출결 화면의 오늘 수업 목록은 이 시간표를 따라가요.']],
@@ -3413,6 +3414,8 @@ V.settings=function(){var f=fees(),t=today(),Y=t.slice(0,4);
   var rows=staff().map(function(n){var adm=['원장','부원장','실장','과학'].indexOf(n)>=0,ac=staffAc(n),full=FULL[n]||n,isV=!adm&&ac.length===1&&ac[0]==='베다';
     return '<div class="str'+(n===ME?' me':'')+'"><span class="st-n"><b>'+esc(n)+'</b>'+(function(x){return x===n?'':'<em>'+esc(x)+'</em>'})(full.replace(/ 선생님$/,'').replace(/님$/,''))+'</span><span class="st-r">'+(adm?'<span class="stb adm">관리자</span>':'<span class="stb t">선생님</span>')+(MGR[n]?'<span class="stb ice">ICE</span>':'')+'</span><span class="st-a">'+(ac.length?ac.map(acB).join(''):'<span class="muted small">반 없음</span>')+'</span><span class="st-o">'+(adm?'13:00 출근':'13:00 – '+offTime(n,ac))+'</span>'+(n===ME?'<span class="st-me">나</span>':'<span></span>')+'</div>'}).join('');
   var h='<div class="stg">';
+  h+=stSec('내 색','시간표·출결 같은 화면에서 '+(ME?esc(ME)+' 선생님':'나')+'을 나타내는 색이에요.',ME?'<div class="row" style="align-items:center;gap:10px"><span class="mycol" style="pointer-events:none"><i style="background:'+((PAL[tcolor(ME)]||[])[1]||'#adadad')+'"></i></span><button class="btn sm" id="stcol">색 고르기</button></div>':'<span class="hint">왼쪽 아래 「나는」에서 이름을 먼저 골라 주세요</span>');
+  if(!ADMIN)return h+'</div>';
   h+=stSec('선생님','순서·이름은 화면 전체에 똑같이 쓰여요. 관리자는 모든 반을, 선생님은 담당 반만 봐요.','<div class="stt"><div class="str hd"><span>이름</span><span>권한</span><span>학원</span><span>근무</span><span></span></div>'+rows+'</div>');
   var hl=Object.keys(HOLI).filter(function(d){return d>=t}).sort().slice(0,8);
   var vac=Object.keys(S.events||{}).map(function(k){return S.events[k]}).filter(function(e){return e&&e.kind==='방학'&&((e.end||e.date)>=t)}).sort(function(a,b){return a.date.localeCompare(b.date)});
@@ -3430,18 +3433,18 @@ V.settings=function(){var f=fees(),t=today(),Y=t.slice(0,4);
    stSec('쓰는 법','',
      '<ul class="stl"><li><b>나는</b><span>왼쪽 아래 「나는」에서 본인을 고르면 내 반만 보여요. 이 기기에만 저장돼요.</span></li><li><b>되돌리기</b><span>저장 직후 「되돌리기」나 Ctrl+Z로 취소할 수 있어요.</span></li><li><b>로그인</b><span>등록된 구글 계정만 들어올 수 있어요. 퇴사하면 「로그인 계정」에서 이메일을 지워 주세요. <button class="btn sm" type="button" onclick="__vx.signOut()">로그아웃</button></span></li><li><b>연락처</b><span>학생 연락처는 꼭 필요할 때만 넣어 주세요.</span></li></ul>')+'</div></div>';
   return h};
-after.settings=function(){vxStaffUI();var rx=$('#rawexp');if(rx)rx.onclick=function(){var txt=JSON.stringify({v:1,at:new Date().toISOString(),raw:RAW});var st=$('#rawst');
+after.settings=function(){vxStaffUI();var sc=$('#stcol');if(sc)sc.onclick=function(){colorDlg()};var rx=$('#rawexp');if(rx)rx.onclick=function(){var txt=JSON.stringify({v:1,at:new Date().toISOString(),raw:RAW});var st=$('#rawst');
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){st.textContent='복사했어요 ('+Math.round(txt.length/1024)+'KB) · 새 사이트에 붙여넣어 주세요'}).catch(function(){var ta=$('#rawta');ta.style.display='block';ta.value=txt;ta.select();try{document.execCommand('copy');st.textContent='복사했어요'}catch(e){st.textContent='아래 칸을 전체 선택(Ctrl+A)해서 복사해 주세요'}})};
-$('#tsave').onclick=function(){var T=$$('[data-tn]').map(function(i){return i.value.trim()||'선생님'});var c=Object.assign({},S.meta.cfg||{},{teachers:T});S.meta.cfg=c;save('meta','cfg',c);render();toast('저장했어요')};
+if(!$('#tsave'))return;$('#tsave').onclick=function(){var T=$$('[data-tn]').map(function(i){return i.value.trim()||'선생님'});var c=Object.assign({},S.meta.cfg||{},{teachers:T});S.meta.cfg=c;save('meta','cfg',c);render();toast('저장했어요')};
   $('#fsave').onclick=function(){var c=Object.assign({},S.meta.cfg||{},{fees:{mid:+$('#fmid').value||32,ele:+$('#fele').value||29,veda:+$('#fveda').value||0,sciC:+$('#fsciC').value||18,sciS:+$('#fsciS').value||23}});S.meta.cfg=c;save('meta','cfg',c);render();toast('저장했어요')}};
 
 
 
 
-function vxStaffUI(){if(!window.__vx||!__vx.isAdmin)return;var SA=__vx.staffAuth||{},N=SA.names||{},inv={};Object.keys(N).forEach(function(e){(inv[N[e]]=inv[N[e]]||[]).push(e)});
+function vxStaffUI(){if(!window.__vx)return;if(!__vx.isAdmin){var g0=document.querySelector('.stg');if(g0){var d0=document.createElement('div');d0.innerHTML=stSec('로그인',esc(__vx.email)+'로 로그인 중이에요.','<button class="btn sm" type="button" onclick="__vx.signOut()">로그아웃</button>');g0.appendChild(d0.firstChild)}return}var SA=__vx.staffAuth||{},N=SA.names||{},inv={};Object.keys(N).forEach(function(e){(inv[N[e]]=inv[N[e]]||[]).push(e)});
   var ADM=['원장','부원장','실장','과학'],L=staff();
   var h='<div class="vxst">'+L.map(function(n){return '<div class="vxst-r"><b>'+esc(n)+'</b>'+(ADM.indexOf(n)>=0?'<span class="stb adm">관리자</span>':'<span class="stb t">선생님</span>')+'<input class="in" data-vxe="'+esc(n)+'" placeholder="구글 이메일 (여러 개면 쉼표)" value="'+esc((inv[n]||[]).join(', '))+'"></div>'}).join('')+'</div><div class="row" style="margin-top:8px"><button class="btn sm pri" id="vxsave">로그인 계정 저장</button><span class="hint">'+esc(__vx.email)+'로 로그인 중</span></div>';
-  var sec=document.createElement('div');sec.innerHTML=stSec('로그인 계정','여기 적힌 구글 계정만 사이트에 들어올 수 있어요. 로그인하면 「나는」이 그 선생님으로 자동으로 맞춰져요.',h);
+  var sec=document.createElement('div');sec.innerHTML=stSec('로그인 계정','여기 적힌 구글 계정만 사이트에 들어올 수 있어요. 로그인하면 그 선생님 이름으로 자동으로 맞춰져요.',h);
   var g=document.querySelector('.stg');if(!g)return;g.insertBefore(sec.firstChild,g.firstChild);
   if(['dbs6109@gmail.com','blackxmathematics@gmail.com'].indexOf(__vx.email)>=0){var im=document.createElement('div');im.innerHTML=stSec('자료 가져오기','처음 옮길 때 한 번만 써요. 같은 자료를 다시 넣으면 덮어써요.','<div class="row" style="flex-wrap:wrap;gap:10px"><textarea id="vxpaste" class="in" placeholder="앱에서 복사한 자료를 여기에 붙여넣기" style="width:100%;height:70px"></textarea><button class="btn sm pri" id="vxpgo">붙여넣은 앱 자료 넣기</button><label class="btn sm">앱 자료(.json)<input type="file" id="vximp" accept=".json" hidden></label><label class="btn sm">노션 보관 자료(notion.json)<input type="file" id="vxarc" accept=".json" hidden></label><span class="hint" id="vximst"></span></div>');g.appendChild(im.firstChild);
     var st=document.getElementById('vximst');
