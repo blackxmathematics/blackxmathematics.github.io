@@ -4,7 +4,8 @@ var CFG={"apiKey":"AIzaSyDKUS5Au370DE5IZqCsdKnGEpBFSlNSH6w","authDomain":"blackx
 var OWNERS=['dbs6109@gmail.com','blackxmathematics@gmail.com'],OWNER=OWNERS[0],ADMN=['원장','부원장','실장','과학'];
 firebase.initializeApp(CFG);
 var auth=firebase.auth(),fs=firebase.firestore();
-try{fs.settings({ignoreUndefinedProperties:true})}catch(e){}
+try{fs.settings({ignoreUndefinedProperties:true,cacheSizeBytes:100*1024*1024})}catch(e){}
+try{fs.enablePersistence({synchronizeTabs:true}).catch(function(e){console.warn('[VX] 기기 저장 못 씀',e&&e.code)})}catch(e){}
 var VX=window.__vx={fs:fs,auth:auth,email:'',isAdmin:false,staffAuth:null};
 
 /* Firestore는 배열 안 배열을 못 담아서 그런 배열만 글자로 바꿔 저장 */
@@ -14,17 +15,44 @@ function dec(v){if(Array.isArray(v))return v.map(dec);
   if(v&&typeof v==='object'){if(typeof v.__a==='string'&&Object.keys(v).length===1){try{return JSON.parse(v.__a)}catch(e){return []}}var o={};for(var k in v)o[k]=dec(v[k]);return o}return v}
 VX.enc=enc;VX.dec=dec;
 function E(e){var x=new Error(e&&e.message||'error');x.code=(e&&e.code||'').replace(/-/g,'_');return x}
-function docShim(ref){return {
-  set:function(x){return ref.set(enc(x)).catch(function(e){throw E(e)})},
-  update:function(x){return ref.set(enc(x),{merge:true}).catch(function(e){throw E(e)})},
-  delete:function(){return ref.delete().catch(function(e){throw E(e)})},
-  get:function(){return ref.get().then(function(d){return {id:d.id,exists:d.exists,data:function(){return d.exists?dec(d.data()):undefined}}})}}}
+var TS=function(){return firebase.firestore.FieldValue.serverTimestamp()};
+function wrap(x){var o=enc(x);o._u=TS();return o}
+function strip(d){var o=dec(d);delete o._u;return o}
+function ums(d){var u=d&&d._u;return u&&u.toMillis?u.toMillis():0}
+function docShim(c,id){var ref=fs.collection(c).doc(id);return {
+  set:function(x){return ref.set(wrap(x)).catch(function(e){throw E(e)})},
+  update:function(x){return ref.set(wrap(x),{merge:true}).catch(function(e){throw E(e)})},
+  delete:function(){var b=fs.batch();b.delete(ref);b.set(fs.collection('zdel').doc(c+'__'+id),{c:c,id:id,_u:TS()});return b.commit().catch(function(e){throw E(e)})},
+  get:function(){return ref.get().then(function(d){return {id:d.id,exists:d.exists,data:function(){return d.exists?strip(d.data()):undefined}}})}}}
+
+/* 바뀐 것만 받기: 처음 한 번 전체를 받고, 그 뒤로는 기기 저장본 + 바뀐 문서만 */
+var LK='vxsync_'+(CFG.projectId)+'_';
+function getLast(k){try{return +localStorage.getItem(LK+k)||0}catch(e){return 0}}
+function setLast(k,v){try{localStorage.setItem(LK+k,String(v))}catch(e){}}
+var HANDLERS={},tombOn=false;
+function tombListen(){if(tombOn)return;tombOn=true;var last=getLast('zdel');
+  function go(t){fs.collection('zdel').where('_u','>',firebase.firestore.Timestamp.fromMillis(t)).onSnapshot(function(s){var mx=t;
+    s.docChanges().forEach(function(ch){var d=ch.doc.data(),u=ums(d);if(u>mx)mx=u;var h=HANDLERS[d.c];if(h)h.tomb(d.id,u)});if(mx>t)setLast('zdel',mx)},function(e){console.error('[VX] zdel',e)})}
+  if(!last){last=Date.now()-600000;setLast('zdel',last)}go(last)}
+function colListen(c,cb,err){var ref=fs.collection(c),local={},lu={},last=getLast(c),unsub=null,dead=false;
+  function emit(){cb({docs:Object.keys(local).map(function(id){return {id:id,data:function(){return JSON.parse(JSON.stringify(local[id]))}}})})}
+  HANDLERS[c]={tomb:function(id,u){if(local[id]&&(lu[id]||0)<=u){delete local[id];delete lu[id];emit()}}};
+  function put(d){var x=d.data();local[d.id]=strip(x);lu[d.id]=ums(x)}
+  function delta(t){if(dead)return;unsub=ref.where('_u','>',firebase.firestore.Timestamp.fromMillis(t)).onSnapshot(function(s){var mx=t,ch=false;
+      s.docChanges().forEach(function(x){if(x.type==='removed')return;put(x.doc);ch=true;var u=lu[x.doc.id];if(u>mx)mx=u});
+      if(ch)emit();if(mx>t){setLast(c,mx)}},function(e){console.error('[VX]',c,e);if(err)err(E(e))})}
+  function full(){return ref.get().then(function(s){local={};lu={};var mx=0;s.docs.forEach(function(d){put(d);if(lu[d.id]>mx)mx=lu[d.id]});
+      var t=Math.max(mx,Date.now()-600000);setLast(c,t);emit();delta(t)})}
+  if(last){ref.get({source:'cache'}).then(function(s){if(!s.size)return full();s.docs.forEach(put);emit();delta(last)}).catch(function(){return full()}).catch(function(e){console.error(e);if(err)err(E(e))})}
+  else full().catch(function(e){console.error(e);if(err)err(E(e))});
+  tombListen();
+  return function(){dead=true;if(unsub)unsub()}}
 var dbShim={
   collection:function(c){var ref=fs.collection(c);return {
-    onSnapshot:function(cb,err){return ref.onSnapshot(function(s){cb({docs:s.docs.map(function(d){return {id:d.id,data:function(){return dec(d.data())}}})})},function(e){console.error('[VX]',c,e);if(err)err(E(e))})},
-    doc:function(id){return docShim(ref.doc(id))},
-    get:function(){return ref.get().then(function(s){return {docs:s.docs.map(function(d){return {id:d.id,data:function(){return dec(d.data())}}})}})}}},
-  doc:function(p){return docShim(fs.doc(p))}};
+    onSnapshot:function(cb,err){return colListen(c,cb,err)},
+    doc:function(id){return docShim(c,id)},
+    get:function(){return ref.get().then(function(s){return {docs:s.docs.map(function(d){return {id:d.id,data:function(){return strip(d.data())}}})}})}}},
+  doc:function(p){var a=p.split('/');return docShim(a[0],a[1])}};
 
 /* 월간 리포트: 요청문 복사 → Claude에 붙여넣기 → 답 붙여넣기 */
 function sampleShim(pr){return new Promise(function(res,rej){
@@ -51,7 +79,7 @@ VX.loadArc=function(){return fs.collection('archive').get().then(function(s){var
 
 /* 처음 한 번: 아티팩트에서 내보낸 자료 가져오기 (원장·관리자 전용) */
 VX.importRaw=async function(J,log){var raw=J.raw||J,n=0,b=fs.batch(),k=0;
-  for(var c in raw){var o=raw[c]||{};for(var id in o){b.set(fs.collection(c).doc(id),enc(o[id]));k++;n++;if(k>=400){await b.commit();b=fs.batch();k=0;log&&log(n+'개 저장…')}}}
+  for(var c in raw){var o=raw[c]||{};for(var id in o){b.set(fs.collection(c).doc(id),wrap(o[id]));k++;n++;if(k>=400){await b.commit();b=fs.batch();k=0;log&&log(n+'개 저장…')}}}
   if(k)await b.commit();return n};
 VX.importArc=async function(text){JSON.parse(text);var old=await fs.collection('archive').get();var b=fs.batch();old.docs.forEach(function(d){b.delete(d.ref)});await b.commit();
   var size=250000,parts=[];for(var i=0;i<text.length;i+=size)parts.push(text.slice(i,i+size));
@@ -62,7 +90,7 @@ function gate(html){var g=document.getElementById('vxgate');if(!g){g=document.cr
 function login(){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   auth.signInWithPopup(p).catch(function(e){if(e&&/popup/.test(e.code||''))auth.signInWithRedirect(p);else gate('<p class="vxg-e">로그인하지 못했어요. 다시 눌러 주세요.</p><button class="vxg-b" id="vxin">구글 계정으로 로그인</button>').querySelector('#vxin').onclick=login})}
 VX.signOut=function(){auth.signOut().then(function(){location.reload()})};
-VX.saveStaffAuth=function(o){return fs.doc('meta/staffAuth').set(o)};
+VX.saveStaffAuth=function(o){return fs.doc('meta/staffAuth').set(wrap(o))};
 var started=false;
 auth.onAuthStateChanged(function(u){
   if(started){if(!u)location.reload();return}
