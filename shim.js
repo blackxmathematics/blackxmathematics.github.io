@@ -1,0 +1,85 @@
+/* VX 사이트용 연결 코드: 구글 로그인 + Firestore (아티팩트 claude.use 대체) */
+(function(){
+var CFG={"apiKey":"AIzaSyDKUS5Au370DE5IZqCsdKnGEpBFSlNSH6w","authDomain":"blackx-mathematics.firebaseapp.com","projectId":"blackx-mathematics","storageBucket":"blackx-mathematics.firebasestorage.app","messagingSenderId":"632639368253","appId":"1:632639368253:web:e800bc144ed0c2ce874e54"};
+var OWNER='dbs6109@gmail.com',ADMN=['원장','부원장','실장','과학'];
+firebase.initializeApp(CFG);
+var auth=firebase.auth(),fs=firebase.firestore();
+try{fs.settings({ignoreUndefinedProperties:true})}catch(e){}
+var VX=window.__vx={fs:fs,auth:auth,email:'',isAdmin:false,staffAuth:null};
+
+/* Firestore는 배열 안 배열을 못 담아서 그런 배열만 글자로 바꿔 저장 */
+function enc(v){if(Array.isArray(v)){if(v.some(Array.isArray))return {__a:JSON.stringify(v)};return v.map(enc)}
+  if(v&&typeof v==='object'){var o={};for(var k in v){if(k==='')continue;o[k]=enc(v[k])}return o}return v}
+function dec(v){if(Array.isArray(v))return v.map(dec);
+  if(v&&typeof v==='object'){if(typeof v.__a==='string'&&Object.keys(v).length===1){try{return JSON.parse(v.__a)}catch(e){return []}}var o={};for(var k in v)o[k]=dec(v[k]);return o}return v}
+VX.enc=enc;VX.dec=dec;
+function E(e){var x=new Error(e&&e.message||'error');x.code=(e&&e.code||'').replace(/-/g,'_');return x}
+function docShim(ref){return {
+  set:function(x){return ref.set(enc(x)).catch(function(e){throw E(e)})},
+  update:function(x){return ref.set(enc(x),{merge:true}).catch(function(e){throw E(e)})},
+  delete:function(){return ref.delete().catch(function(e){throw E(e)})},
+  get:function(){return ref.get().then(function(d){return {id:d.id,exists:d.exists,data:function(){return d.exists?dec(d.data()):undefined}}})}}}
+var dbShim={
+  collection:function(c){var ref=fs.collection(c);return {
+    onSnapshot:function(cb,err){return ref.onSnapshot(function(s){cb({docs:s.docs.map(function(d){return {id:d.id,data:function(){return dec(d.data())}}})})},function(e){console.error('[VX]',c,e);if(err)err(E(e))})},
+    doc:function(id){return docShim(ref.doc(id))},
+    get:function(){return ref.get().then(function(s){return {docs:s.docs.map(function(d){return {id:d.id,data:function(){return dec(d.data())}}})}})}}},
+  doc:function(p){return docShim(fs.doc(p))}};
+
+/* 월간 리포트: 요청문 복사 → Claude에 붙여넣기 → 답 붙여넣기 */
+function sampleShim(pr){return new Promise(function(res,rej){
+  var w=document.createElement('div');w.id='vxai';
+  w.innerHTML='<div class="vxai-c"><h3>Claude로 문장 쓰기</h3><ol><li><b>요청문 복사</b>를 누르고 Claude 창에 붙여넣어 보내 주세요.</li><li>Claude가 준 답을 통째로 복사해서 아래 칸에 붙여넣어 주세요.</li></ol>'+
+   '<div class="vxai-r"><button type="button" class="btn pri" id="vxcp">요청문 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a></div>'+
+   '<textarea id="vxans" placeholder="Claude의 답을 여기에 붙여넣기"></textarea><div class="vxai-r"><span class="sp"></span><button type="button" class="btn" id="vxno">취소</button><button type="button" class="btn pri" id="vxok">넣기</button></div></div>';
+  document.body.appendChild(w);
+  function close(){w.remove()}
+  w.querySelector('#vxcp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(pr):Promise.reject()).then(function(){b.textContent='복사했어요 ✓'}).catch(function(){var t=document.createElement('textarea');t.value=pr;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='복사했어요 ✓'}catch(e){}t.remove()})};
+  w.querySelector('#vxno').onclick=function(){close();var e=new Error('cancel');e.code='cancel';rej(e)};
+  w.querySelector('#vxok').onclick=function(){var t=w.querySelector('#vxans').value;if(!/\{[\s\S]*\}/.test(t)){w.querySelector('#vxans').focus();return}close();res({text:t})};
+})}
+
+window.claude={use:function(k){
+  if(k==='db')return Promise.resolve(VX.email?dbShim:null);
+  if(k==='user')return Promise.resolve(VX.email?{canEdit:function(){return Promise.resolve(VX.isAdmin)},isOwner:function(){return Promise.resolve(VX.email===OWNER)},can:function(){return Promise.resolve(true)},id:function(){return Promise.resolve(auth.currentUser&&auth.currentUser.uid)}}:null);
+  if(k==='sample')return Promise.resolve(VX.email?sampleShim:null);
+  return Promise.resolve(null)}};
+
+/* 노션 보관 자료: archive/part0.. 에 JSON 글자를 나눠 담음 */
+VX.loadArc=function(){return fs.collection('archive').get().then(function(s){var ps=s.docs.map(function(d){return d.data()}).filter(function(d){return typeof d.t==='string'}).sort(function(a,b){return a.i-b.i});if(!ps.length)return null;return JSON.parse(ps.map(function(p){return p.t}).join(''))}).catch(function(){return null})};
+
+
+/* 처음 한 번: 아티팩트에서 내보낸 자료 가져오기 (원장·관리자 전용) */
+VX.importRaw=async function(J,log){var raw=J.raw||J,n=0,b=fs.batch(),k=0;
+  for(var c in raw){var o=raw[c]||{};for(var id in o){b.set(fs.collection(c).doc(id),enc(o[id]));k++;n++;if(k>=400){await b.commit();b=fs.batch();k=0;log&&log(n+'개 저장…')}}}
+  if(k)await b.commit();return n};
+VX.importArc=async function(text){JSON.parse(text);var old=await fs.collection('archive').get();var b=fs.batch();old.docs.forEach(function(d){b.delete(d.ref)});await b.commit();
+  var size=250000,parts=[];for(var i=0;i<text.length;i+=size)parts.push(text.slice(i,i+size));
+  for(var j=0;j<parts.length;j++)await fs.collection('archive').doc('part'+j).set({i:j,t:parts[j]});return parts.length};
+
+/* 로그인 화면 */
+function gate(html){var g=document.getElementById('vxgate');if(!g){g=document.createElement('div');g.id='vxgate';document.body.appendChild(g)}g.innerHTML='<div class="vxg-c"><img src="emb_blackx.png" alt=""><h1>학원관리</h1>'+html+'</div>';return g}
+function login(){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  auth.signInWithPopup(p).catch(function(e){if(e&&/popup/.test(e.code||''))auth.signInWithRedirect(p);else gate('<p class="vxg-e">로그인하지 못했어요. 다시 눌러 주세요.</p><button class="vxg-b" id="vxin">구글 계정으로 로그인</button>').querySelector('#vxin').onclick=login})}
+VX.signOut=function(){auth.signOut().then(function(){location.reload()})};
+VX.saveStaffAuth=function(o){return fs.doc('meta/staffAuth').set(o)};
+var started=false;
+auth.onAuthStateChanged(function(u){
+  if(started){if(!u)location.reload();return}
+  if(!u){gate('<p>선생님 구글 계정으로 로그인해 주세요.</p><button class="vxg-b" id="vxin">구글 계정으로 로그인</button>').querySelector('#vxin').onclick=login;return}
+  var em=(u.email||'').toLowerCase();
+  gate('<p>불러오는 중…</p>');
+  fs.doc('meta/staffAuth').get().then(function(d){var sa=d.exists?d.data():{};
+    var ok=em===OWNER||(sa.emails||[]).indexOf(em)>=0;
+    if(!ok){throw {code:'permission-denied'}}
+    VX.email=em;VX.staffAuth=sa;VX.isAdmin=em===OWNER||(sa.admins||[]).indexOf(em)>=0;
+    var nm=(sa.names||{})[em]||(em===OWNER?'부원장':'');
+    try{if(nm)localStorage.setItem('bx-me',nm)}catch(e){}
+    VX.name=nm;start();
+  }).catch(function(e){
+    gate('<p><b>'+em.replace(/[<>&"]/g,'')+'</b><br>이 계정은 아직 등록되지 않았어요.<br>관리자에게 이 이메일을 알려 주세요.</p><button class="vxg-b sec" id="vxout">다른 계정으로 로그인</button>').querySelector('#vxout').onclick=function(){auth.signOut()};
+  })});
+function start(){started=true;var g=document.getElementById('vxgate');if(g)g.remove();
+  if(!VX.isAdmin)document.documentElement.classList.add('vx-t');
+  var src=document.getElementById('appsrc');var s=document.createElement('script');s.textContent=src.textContent;document.body.appendChild(s)}
+})();
