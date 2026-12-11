@@ -3539,7 +3539,7 @@ V.settings=function(){var f=fees(),t=today(),Y=t.slice(0,4);
      '<div class="sth">학원 방학</div>'+(vac.length?vac.map(function(e){return '<div class="vcr"><span class="stb vac">방학</span><b>'+esc(e.title||'방학')+'</b><span class="muted">'+e.date.slice(5).replace('-','.')+(e.end&&e.end>e.date?' – '+e.end.slice(5).replace('-','.'):'')+'</span></div>'}).join(''):'<div class="muted small" style="margin:2px 0 8px">아직 등록된 방학이 없어요</div>')+
      '<button class="btn sm" data-go="events">일정에서 방학 넣기 ›</button><div class="muted small" style="margin-top:6px">일정 추가 → 종류 <b>학원 방학 (휴원)</b> → 시작일~종료일</div>')+
    stSec('원비','만원 단위예요. 학원 현황의 예상 원비 계산에 쓰여요. 과학은 수학과 같이 들으면 18, 과학만 들으면 23으로 계산해요.','<div class="f3"><div><label class="small muted">중고등</label><input type="number" class="in" id="fmid" value="'+f.mid+'"></div><div><label class="small muted">블랙엑스 초등</label><input type="number" class="in" id="fele" value="'+f.ele+'"></div><div><label class="small muted">베다</label><input type="number" class="in" id="fveda" placeholder="미입력" value="'+(f.veda||'')+'"></div></div><div class="f3" style="margin-top:8px"><div><label class="small muted">과학 (수학과 같이)</label><input type="number" class="in" id="fsciC" value="'+f.sciC+'"></div><div><label class="small muted">과학 단과</label><input type="number" class="in" id="fsciS" value="'+f.sciS+'"></div><div></div></div><div class="row" style="margin-top:10px"><button class="btn sm" id="fsave">원비 저장</button></div>')+
-   stSec('블랙엑스 시간표 열','블랙엑스 시간표 칸 위에 뜨는 이름이에요. 바꾸면 그 열의 반 담당도 같이 바뀌어요.','<div class="sttn">'+teachers().map(function(n,i){return '<div class="row"><span class="pill tc '+tcN(n)+'">'+(i+1)+'</span><input class="in" data-tn="'+i+'" value="'+esc(n)+'" style="flex:1"></div>'}).join('')+'</div><div class="row" style="margin-top:8px"><button class="btn sm" id="tsave">열 이름 저장</button></div>')+'</div>';
+   ''+'</div>';
   if(false)h+='<div class="stcol">'+stSec('사이트로 옮기기','버튼을 누르면 이 앱의 모든 자료가 복사돼요. 새 사이트 설정의 「자료 가져오기」에 붙여넣어 주세요.','<div class="row"><button class="btn sm pri" id="rawexp">전체 자료 복사</button><span class="hint" id="rawst"></span></div><textarea id="rawta" class="in" style="display:none;width:100%;height:80px;margin-top:8px" readonly></textarea>')+'</div>';
   h+='<div class="stcol">'+stSec('자동으로 되는 것','',
      '<ul class="stl"><li><b>1월 1일 학년 올리기</b><span>재원생이 한 학년씩 올라가요. 고3은 졸업으로 바뀌어요. 지난 기록의 학년·담당은 그대로 남아요.</span></li>'+
@@ -3550,7 +3550,7 @@ V.settings=function(){var f=fees(),t=today(),Y=t.slice(0,4);
   return h};
 after.settings=function(){vxStaffUI();var sc=$('#stcol');if(sc)sc.onclick=function(){colorDlg()};var rx=$('#rawexp');if(rx)rx.onclick=function(){var txt=JSON.stringify({v:1,at:new Date().toISOString(),raw:RAW});var st=$('#rawst');
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){st.textContent='복사했어요 ('+Math.round(txt.length/1024)+'KB) · 새 사이트에 붙여넣어 주세요'}).catch(function(){var ta=$('#rawta');ta.style.display='block';ta.value=txt;ta.select();try{document.execCommand('copy');st.textContent='복사했어요'}catch(e){st.textContent='아래 칸을 전체 선택(Ctrl+A)해서 복사해 주세요'}})};
-if(!$('#tsave'))return;$('#tsave').onclick=function(){var T=$$('[data-tn]').map(function(i){return i.value.trim()||'선생님'});var c=Object.assign({},S.meta.cfg||{},{teachers:T});S.meta.cfg=c;save('meta','cfg',c);render();toast('저장했어요')};
+if(!$('#fsave'))return;if($('#tsave'))$('#tsave').onclick=function(){var T=$$('[data-tn]').map(function(i){return i.value.trim()||'선생님'});var c=Object.assign({},S.meta.cfg||{},{teachers:T});S.meta.cfg=c;save('meta','cfg',c);render();toast('저장했어요')};
   $('#fsave').onclick=function(){var c=Object.assign({},S.meta.cfg||{},{fees:{mid:+$('#fmid').value||32,ele:+$('#fele').value||29,veda:+$('#fveda').value||0,sciC:+$('#fsciC').value||18,sciS:+$('#fsciS').value||23}});S.meta.cfg=c;save('meta','cfg',c);render();toast('저장했어요')}};
 
 
@@ -3711,5 +3711,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796994065"></script>
+<script src="shim.js?v=1796994185"></script>
 </body></html>
