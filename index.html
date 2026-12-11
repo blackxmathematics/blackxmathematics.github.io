@@ -236,7 +236,7 @@ table.tt{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed
 .scrim{position:fixed;inset:0;z-index:80;background:rgba(25,22,18,.34);display:none;align-items:flex-start;justify-content:center;padding:7vh 16px;overflow:auto}
 .scrim.on{display:flex}
 .dlg{zoom:var(--z);width:min(560px,100%);background:var(--sf);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.22);padding:24px 26px}
-.dlg.wide{width:min(920px,100%)}
+.dlg.wide{width:min(920px,100%)}.dlg{max-height:calc(86vh / var(--z,1));overflow-y:auto;overscroll-behavior:contain}.dlg .dacts{position:sticky;bottom:-16px;background:var(--sf);margin:22px -16px -16px;padding:12px 16px;border-top:1px solid var(--line);z-index:2}.dlg .sd-head{position:sticky;top:-18px;background:var(--sf);z-index:3;margin:-18px -16px 14px;padding:18px 16px 12px;border-bottom:1px solid var(--line)}
 .dlg h2{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.4px}
 .dlg label{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin:12px 0 6px}
 .dacts{display:flex;gap:8px;margin-top:22px;align-items:center}.dacts .sp{flex:1}
@@ -3657,5 +3657,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796984426"></script>
+<script src="shim.js?v=1796984773"></script>
 </body></html>
