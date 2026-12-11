@@ -868,6 +868,20 @@ main{padding:0 44px 80px}
 @media(max-width:1100px) and (hover:none){.cd-grid,.cd-cands{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:820px) and (hover:none){.cd-grid,.cd-cands{grid-template-columns:1fr 1fr!important}}
 .cd-st{padding:8px 10px}.cd-st .t{flex-wrap:wrap}
+.sd-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent)}
+.sd-info div{display:flex;flex-direction:column;gap:2px;min-width:0}.sd-info span{font-size:11.5px;color:var(--sub)}.sd-info b{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd-memo{margin-top:8px;padding:9px 12px;border-left:3px solid #b8913a;background:#fbf4e3;color:#5a4612;font-size:13px;border-radius:4px;white-space:pre-wrap}
+html.dark .sd-memo{background:#3a3222;color:#ead9b2}
+.sd-click{cursor:pointer;transition:box-shadow .15s,transform .15s}.sd-click:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-1px)}
+.sd-nav{display:flex;align-items:center;gap:10px;margin:0 0 12px}.sd-nav b{font-size:17px}
+.sd-ch{width:100%;max-width:620px;height:auto;display:block;margin:4px auto}.kpis.sd-k{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:700px){.kpis.sd-k{grid-template-columns:repeat(3,minmax(0,1fr))}}.sd-ch line{stroke:var(--line);stroke-dasharray:3 3}.sd-ch polyline{fill:none;stroke-width:2}.sd-ch .me{stroke:#b8913a}.sd-ch .av{stroke:#9aa3ad;stroke-dasharray:4 3}.sd-ch circle{fill:#b8913a}.sd-ch text{font-size:10px;text-anchor:middle;fill:var(--ink);font-weight:700}.sd-ch text.dt{fill:var(--sub);font-weight:500}
+.sd-lg{font-size:11.5px;color:var(--sub);display:flex;gap:6px;align-items:center;margin-bottom:6px}.sd-lg i{display:inline-block;width:14px;height:2px;background:#b8913a}.sd-lg i.av{background:#9aa3ad;margin-left:8px}
+.sd-tb{border:1px solid var(--line);border-radius:10px;overflow:hidden}.sd-tr{display:grid;grid-template-columns:78px minmax(0,1fr) 82px 92px 64px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}.sd-tr:first-child{border-top:0}.sd-th{background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:12px;color:var(--sub);font-weight:700}.sd-tr small{display:block;font-size:11.5px;color:var(--sub);font-weight:500}.sd-tr span:nth-child(n+3){text-align:right}.sd-tr span:nth-child(n+3) small{display:inline}
+.sd-tr .g,.sd-it b.g{color:#15934a}.sd-tr .r,.sd-it b.r{color:#c62828}
+.sd-ob{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.sd-ob:last-child{border-bottom:0}.sd-ob .d{flex:0 0 64px;color:var(--sub);font-size:12px;padding-top:3px}.sd-ob .row{gap:4px}.sd-obn{margin-top:4px;white-space:pre-wrap}
+.sd-co{padding:10px 0;border-bottom:1px solid var(--line)}.sd-co:last-child{border-bottom:0}.sd-coh{display:flex;gap:8px;align-items:center;margin-bottom:4px}.sd-cot{font-size:13px;white-space:pre-wrap;line-height:1.6}
+button.pill{border:0;cursor:pointer;font:inherit}
+@media(max-width:700px){.sd-tr{grid-template-columns:60px minmax(0,1fr) 60px;}.sd-tr span:nth-child(4),.sd-tr span:nth-child(5){display:none}}
 .sd-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .sd-lk{border:0;background:none;padding:0;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:baseline;gap:4px}
 .sd-lk small{font-size:12px;color:var(--sub);font-weight:700}
@@ -2871,28 +2885,56 @@ function autoPromote(){var Y=new Date().getFullYear();if(promoDone===Y||!db||Obj
   if(n||g){toast('새해라 학년을 올렸어요 · '+n+'명'+(g?' · 졸업 '+g+'명':''));rerender()}}
 function byear(g){var i=GRADES.indexOf(g);if(i<0)return 0;return new Date().getFullYear()-7-i}
 function clsGrades(c){var C=cls(c)||{},out=[],m=(C.name||'').match(/(초|중|고)(?:등)?\s*(\d)((?:\s*[\/,·]\s*\d)*)/);if(m){out.push(m[1]+m[2]);(m[3].match(/\d/g)||[]).forEach(function(d){out.push(m[1]+d)})}roster(c).forEach(function(s){var g=(stu(s)||{}).grade;if(g&&out.indexOf(g)<0)out.push(g)});return out}
-function stuDetail(id){var s=stu(id);if(!s)return;var cs=classesOf(id);
-  var all=[];Object.keys(S.att).forEach(function(d){var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][id];if(e&&(e.s||e.hw||e.note||(e.good||[]).length||(e.bad||[]).length))all.push({d:d,c:c,e:e})})});all.sort(function(a,b){return b.d.localeCompare(a.d)});
-  var cnt={출석:0,지각:0,결석:0,조퇴:0},hw={'○':0,'△':0,'✕':0},tg={};all.forEach(function(x){if(x.e.s)cnt[x.e.s]++;if(x.e.hw)hw[x.e.hw]++;(x.e.good||[]).concat(x.e.bad||[]).forEach(function(t){tg[t]=(tg[t]||0)+1})});
-  var sc=Object.keys(S.scores).map(function(k){return [k,S.scores[k]]}).filter(function(x){return x[1].scores&&x[1].scores[id]!=null&&x[1].scores[id]!==''}).sort(function(a,b){return a[1].date.localeCompare(b[1].date)}).slice(-10);
-  var co=Object.keys(S.counsel).map(function(k){return S.counsel[k]}).filter(function(c){return c.sid===id}).sort(function(a,b){return b.date.localeCompare(a.date)});
-  var aw=[];Object.keys(S.awards).forEach(function(m){var it=S.awards[m].items||{};Object.keys(it).forEach(function(k){if(it[k].sid===id)aw.push([m,it[k].award])})});
-  var h='<div class="sd-head"><div class="av">'+esc(s.name[0]||'')+'</div><div><h2>'+esc(s.name)+'</h2><div class="muted small">'+esc([s.grade,s.school,s.academy].filter(Boolean).join(' · '))+(s.start?' · '+esc(s.start)+' 등원':'')+'</div></div><span style="flex:1"></span><button class="btn sm" id="sdedit">정보 고치기</button></div>';
-  h+='<div class="row" style="margin-bottom:10px">'+cs.map(function(c){return '<span class="pill tc '+tcOfCls(c)+'">'+esc(cls(c).name)+' · '+esc(slotTxt(c))+'</span>'}).join('')+(s.memo?'<span class="muted small">메모: '+esc(s.memo)+'</span>':'')+'</div>';
-  h+='<div class="kpis">'+kpi('출석',cnt.출석,'회')+kpi('지각',cnt.지각,'회')+kpi('결석',cnt.결석,'회')+kpi('숙제 ✕',hw['✕'],'회')+'</div>';
-  h+='<div class="grid2"><div class="card"><div class="card-h"><h3>성적</h3><span class="r">막대=학생 · 숫자 아래=반 평균</span></div>';
-  if(!sc.length)h+='<div class="empty">성적 기록이 없어요</div>';else{h+='<div class="bars">'+sc.map(function(x){var v=+x[1].scores[id],mx=+x[1].max||100,avg=testAvg(x[1]);return '<div class="b" title="'+esc(x[1].title)+'"><u>'+v+'</u><i style="height:'+Math.max(4,v/mx*80)+'px"></i><em>'+esc(x[1].title.slice(0,6))+'</em><em>평균 '+avg+'</em></div>'}).join('')+'</div>'}
-  h+='</div><div class="card"><div class="card-h"><h3>자주 나온 관찰</h3><span class="r">출결 ✏️의 잘한 점·보완할 점</span></div>'+(Object.keys(tg).length?'<div class="row">'+Object.keys(tg).sort(function(a,b){return tg[b]-tg[a]}).map(function(t){return '<span class="pill '+(GOOD.indexOf(t)>=0?'green':'red')+'">'+esc(t)+' '+tg[t]+'</span>'}).join('')+'</div>':'<div class="empty">출결에서 ✏️를 눌러 「집중 좋음」「계산 실수」 같은 태그를 고르면 여기에 횟수로 모여요</div>')+'</div></div>';
-  var abs=all.filter(function(x){return x.e.s&&x.e.s!=='출석'});
-  var lk=function(go2,t,n){return '<button class="sd-lk" data-sdgo="'+go2+'">'+t+(n?' <small>'+n+'</small>':'')+' ›</button>'};
-  h+='<div class="sd-3">';
-  h+='<div class="card"><div class="card-h">'+lk('absent','결석 · 지각',abs.length)+'</div>'+(abs.length?abs.slice(0,3).map(function(x){return '<div class="sd-it"><span class="d">'+md(x.d)+'</span><b class="'+({'결석':'r','지각':'y','조퇴':'g'}[x.e.s]||'')+'">'+esc(x.e.s)+'</b><span class="t">'+esc(x.e.note||((cls(x.c)||{}).name||''))+'</span></div>'}).join(''):'<div class="muted small sd-e">결석·지각 없음</div>')+'</div>';
-  h+='<div class="card"><div class="card-h">'+lk('counsel','상담',co.length)+'</div>'+(co.length?co.slice(0,3).map(function(c){return '<div class="sd-it"><span class="d">'+md(c.date)+'</span>'+(c.method?'<b class="b">'+esc(c.method)+'</b>':'')+'<span class="t">'+esc(c.content||'')+'</span></div>'}).join(''):'<div class="muted small sd-e">상담 기록 없음</div>')+'</div>';
-  aw.sort(function(x,y){return y[0].localeCompare(x[0])});
-  h+='<div class="card"><div class="card-h">'+lk('awards','상장',aw.length)+'</div>'+(aw.length?aw.slice(0,3).map(function(a2){return '<div class="sd-it"><span class="d">'+(+a2[0].slice(5))+'월</span><b class="o">'+esc(a2[1])+'</b></div>'}).join(''):'<div class="muted small sd-e">상장 없음</div>')+'</div>';
-  h+='</div>';
-  modal(h,[['닫기']],'wide');$('#sdedit').onclick=function(){closeModal();stuEdit(id)};
-  $$('[data-sdgo]').forEach(function(b){b.onclick=function(){var g=b.dataset.sdgo;closeModal();if(g==='counsel')go('counsel',{cs:id});else if(g==='absent')go('absent',{all:1});else go('awards')}})}
+function sdData(id){var all=[];Object.keys(S.att).forEach(function(d){var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][id];if(e&&(e.s||e.hw||e.note||e.ud||e.at||(e.good||[]).length||(e.bad||[]).length||(e.score!=null&&e.score!=='')))all.push({d:d,c:c,e:e})})});all.sort(function(a,b){return b.d.localeCompare(a.d)});
+  var sc=Object.keys(S.scores).map(function(k){return [k,S.scores[k]]}).filter(function(x){return x[1].scores&&x[1].scores[id]!=null&&x[1].scores[id]!==''}).sort(function(a,b){return (b[1].date||'').localeCompare(a[1].date||'')});
+  var co=Object.keys(S.counsel).map(function(k){return S.counsel[k]}).filter(function(c){return c.sid===id}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  var aw=[];Object.keys(S.awards).forEach(function(m){var it=S.awards[m].items||{};Object.keys(it).forEach(function(k){if(it[k].sid===id)aw.push([m,it[k].award,it[k].by||''])})});aw.sort(function(x,y){return y[0].localeCompare(x[0])});
+  return {all:all,sc:sc,co:co,aw:aw}}
+function sdRank(T,id){var v=Object.keys(T.scores||{}).map(function(k){return T.scores[k]}).filter(function(x){return x!==''&&x!=null}).map(Number).sort(function(a,b){return b-a});var me=+T.scores[id];return {r:v.indexOf(me)+1,n:v.length}}
+function sdChart(sc){var pts=sc.slice(0,12).reverse();if(pts.length<2)return '';var W=560,H=120,vals=[];pts.forEach(function(x){var m=+x[1].max||100;vals.push(+x[1].scores[SDV.id]/m,testAvg(x[1])/m)});var lo=Math.max(0,Math.floor((Math.min.apply(null,vals)-.08)*10)/10),px=function(i){return 24+i*(W-48)/(pts.length-1)},py=function(v){return 18+(1-Math.max(0,Math.min(1,(v-lo)/(1-lo||1))))*(H-40)};
+  var me=pts.map(function(x,i){return px(i)+','+py(+x[1].scores[SDV.id]/(+x[1].max||100))}).join(' '),av=pts.map(function(x,i){return px(i)+','+py(testAvg(x[1])/(+x[1].max||100))}).join(' ');
+  return '<svg class="sd-ch" viewBox="0 0 '+W+' '+H+'"><line x1="0" x2="'+W+'" y1="'+py(1)+'" y2="'+py(1)+'"/><line x1="0" x2="'+W+'" y1="'+py(.5)+'" y2="'+py(.5)+'"/><polyline class="av" points="'+av+'"/><polyline class="me" points="'+me+'"/>'+pts.map(function(x,i){var v=+x[1].scores[SDV.id];return '<circle cx="'+px(i)+'" cy="'+py(v/(+x[1].max||100))+'" r="3.5"/><text x="'+px(i)+'" y="'+(py(v/(+x[1].max||100))-8)+'">'+v+'</text><text class="dt" x="'+px(i)+'" y="'+(H-4)+'">'+md(x[1].date).replace(/\(.\)/,'')+'</text>'}).join('')+'</svg><div class="sd-lg"><i class="me"></i>학생 <i class="av"></i>반 평균</div>'}
+var SDV={id:null,pg:'home'};
+function stuDetail(id,pg){var s=stu(id);if(!s)return;SDV={id:id,pg:pg||'home'};var D=sdData(id),cs=classesOf(id),all=D.all;
+  var cnt={출석:0,지각:0,결석:0,조퇴:0},hw={'○':0,'△':0,'✕':0},tg={};all.forEach(function(x){if(x.e.s&&cnt[x.e.s]!=null)cnt[x.e.s]++;if(x.e.hw&&hw[x.e.hw]!=null)hw[x.e.hw]++;(x.e.good||[]).concat(x.e.bad||[]).forEach(function(t){tg[t]=(tg[t]||0)+1})});
+  var tot=cnt.출석+cnt.지각+cnt.결석+cnt.조퇴,rate=tot?Math.round((cnt.출석+cnt.지각)/tot*100)+'':'—',avgSc=D.sc.length?Math.round(D.sc.slice(0,5).reduce(function(a,x){return a+(+x[1].scores[id])/(+x[1].max||100)*100},0)/Math.min(5,D.sc.length)):'—';
+  var abs=all.filter(function(x){return x.e.s&&x.e.s!=='출석'}),obs=all.filter(function(x){return x.e.ud||x.e.at||(x.e.good||[]).length||(x.e.bad||[]).length||(x.e.note&&x.e.s!=='결석')||x.e.hw});
+  var head='<div class="sd-head"><div class="av">'+esc(s.name[0]||'')+'</div><div><h2>'+esc(s.name)+(s.status&&s.status!=='재원'?' <span class="pill">'+esc(s.status)+'</span>':'')+'</h2><div class="muted small">'+esc([s.grade,s.school,s.academy].filter(Boolean).join(' · '))+'</div></div><span style="flex:1"></span><button class="btn sm" id="sdedit">정보 고치기</button></div>';
+  var nav=function(t,n){return '<div class="sd-nav"><button class="btn sm" data-sdpg="home">‹ '+esc(s.name)+' 요약</button><b>'+t+'</b>'+(n!=null?'<span class="muted small">'+n+'건</span>':'')+'</div>'};
+  var lk=function(p,t,n){return '<button class="sd-lk" data-sdpg="'+p+'">'+t+(n!=null?' <small>'+n+'</small>':'')+' ›</button>'};
+  var h=head,P=SDV.pg;
+  if(P==='home'){
+    var info=[['학년',s.grade],['학교',s.school],['학원',s.academy],['상태',s.status||'재원'],['생일',s.birth?(+s.birth.slice(5,7))+'월 '+(+s.birth.slice(8))+'일':''],['등원 시작',s.start],['연락처',s.phone]].filter(function(x){return x[1]});
+    h+='<div class="sd-info">'+info.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>';
+    if(s.memo)h+='<div class="sd-memo">'+esc(s.memo)+'</div>';
+    h+='<div class="row" style="margin:10px 0">'+(cs.length?cs.map(function(c){var C=cls(c);return '<button class="pill tc '+tcOfCls(c)+'" data-sdcls="'+c+'">'+esc(C.name)+(C.yr?' · '+C.yr:'')+' · '+esc(slotTxt(c))+'</button>'}).join(''):'<span class="muted small">들어간 반이 없어요</span>')+'</div>';
+    h+='<div class="kpis sd-k">'+kpi('출석률',rate,tot?'%':'')+kpi('결석',cnt.결석,'회')+kpi('지각',cnt.지각,'회')+kpi('숙제 ✕',hw['✕'],'회')+kpi('최근 성적',avgSc,D.sc.length?'점':'')+'</div>';
+    h+='<div class="grid2"><div class="card sd-click" data-sdpg="scores"><div class="card-h">'+lk('scores','성적',D.sc.length)+'<span class="r">최근 5개 시험 평균 '+avgSc+'</span></div>'+(D.sc.length?(sdChart(D.sc)||'')+D.sc.slice(0,3).map(function(x){var T=x[1],v=+T.scores[id],a=testAvg(T),R=sdRank(T,id);return '<div class="sd-it"><span class="d">'+md(T.date)+'</span><span class="t">'+esc(T.title)+'</span><b class="'+(v>=a?'g':'r')+'">'+v+'</b><span class="muted small">'+(R.n>1?R.r+'/'+R.n+'등':'')+'</span></div>'}).join(''):'<div class="empty">성적 기록이 없어요</div>')+'</div>';
+    h+='<div class="card sd-click" data-sdpg="obs"><div class="card-h">'+lk('obs','관찰',obs.length)+'<span class="r">수업 기록의 잘한 점·보완할 점</span></div>'+(Object.keys(tg).length?'<div class="row" style="margin-bottom:8px">'+Object.keys(tg).sort(function(a,b){return tg[b]-tg[a]}).slice(0,10).map(function(t){return '<span class="pill '+(GOOD.indexOf(t)>=0?'green':'red')+'">'+esc(t)+' '+tg[t]+'</span>'}).join('')+'</div>':'')+(obs.length?obs.slice(0,3).map(function(x){return sdObs(x,true)}).join(''):'<div class="empty">수업 기록에서 ✏️로 남긴 관찰이 여기 모여요</div>')+'</div></div>';
+    h+='<div class="sd-3"><div class="card sd-click" data-sdpg="absent"><div class="card-h">'+lk('absent','결석 · 지각',abs.length)+'</div>'+(abs.length?abs.slice(0,3).map(sdAbs).join(''):'<div class="muted small sd-e">결석·지각 없음</div>')+'</div>';
+    h+='<div class="card sd-click" data-sdpg="counsel"><div class="card-h">'+lk('counsel','상담',D.co.length)+'</div>'+(D.co.length?D.co.slice(0,3).map(function(c){return '<div class="sd-it"><span class="d">'+md(c.date)+'</span>'+(c.method?'<b class="b">'+esc(c.method)+'</b>':'')+'<span class="t">'+esc(c.content||'')+'</span></div>'}).join(''):'<div class="muted small sd-e">상담 기록 없음</div>')+'</div>';
+    h+='<div class="card sd-click" data-sdpg="awards"><div class="card-h">'+lk('awards','상장',D.aw.length)+'</div>'+(D.aw.length?D.aw.slice(0,3).map(function(a2){return '<div class="sd-it"><span class="d">'+(+a2[0].slice(5))+'월</span><b class="o">'+esc(a2[1])+'</b></div>'}).join(''):'<div class="muted small sd-e">상장 없음</div>')+'</div></div>';
+  }else if(P==='scores'){
+    h+=nav('성적',D.sc.length);
+    if(!D.sc.length)h+='<div class="empty">성적 기록이 없어요</div>';else{
+      h+='<div class="card">'+(sdChart(D.sc)||'<div class="muted small">시험이 2개 이상이면 그래프가 그려져요</div>')+'</div>';
+      var ty={};D.sc.forEach(function(x){ty[x[1].type||'기타']=(ty[x[1].type||'기타']||0)+1});
+      h+='<div class="row" style="margin:10px 0">'+Object.keys(ty).map(function(t){return '<span class="pill">'+esc(t)+' '+ty[t]+'</span>'}).join('')+'</div>';
+      h+='<div class="sd-tb"><div class="sd-tr sd-th"><span>날짜</span><span>시험</span><span>점수</span><span>반 평균</span><span>등수</span></div>'+D.sc.map(function(x){var T=x[1],v=+T.scores[id],mx=+T.max||100,a=testAvg(T),R=sdRank(T,id),df=Math.round((v-a)*10)/10;return '<div class="sd-tr"><span class="d">'+md(T.date)+'</span><span><b>'+esc(T.title)+'</b><small>'+esc([T.type,T.cname||((cls(T.cid)||{}).name)].filter(Boolean).join(' · '))+(T.memo?' · '+esc(T.memo):'')+'</small></span><span><b class="'+(v>=a?'g':'r')+'">'+v+'</b><small>/'+mx+'</small></span><span>'+a+'<small class="'+(df>=0?'g':'r')+'"> '+(df>=0?'+':'')+df+'</small></span><span>'+(R.n>1?R.r+' / '+R.n:'—')+'</span></div>'}).join('')+'</div>'}
+  }else if(P==='obs'){
+    h+=nav('관찰',obs.length);
+    if(Object.keys(tg).length)h+='<div class="card"><div class="card-h"><h3>자주 나온 관찰</h3></div><div class="row">'+Object.keys(tg).sort(function(a,b){return tg[b]-tg[a]}).map(function(t){return '<span class="pill '+(GOOD.indexOf(t)>=0?'green':'red')+'">'+esc(t)+' '+tg[t]+'</span>'}).join('')+'</div></div>';
+    h+='<div class="card">'+(obs.length?obs.map(function(x){return sdObs(x)}).join(''):'<div class="empty">아직 관찰 기록이 없어요</div>')+'</div>';
+  }else if(P==='absent'){h+=nav('결석 · 지각',abs.length)+'<div class="card">'+(abs.length?abs.map(sdAbs).join(''):'<div class="empty">결석·지각 없음</div>')+'</div>'}
+  else if(P==='counsel'){h+=nav('상담',D.co.length)+'<div class="card">'+(D.co.length?D.co.map(function(c){return '<div class="sd-co"><div class="sd-coh"><b>'+md(c.date)+'</b>'+(c.method?'<span class="pill">'+esc(c.method)+'</span>':'')+'<span class="muted small">'+esc(c.by||'')+'</span></div><div class="sd-cot">'+esc(c.content||'')+'</div></div>'}).join(''):'<div class="empty">상담 기록 없음</div>')+'</div>'}
+  else if(P==='awards'){h+=nav('상장',D.aw.length)+'<div class="card">'+(D.aw.length?D.aw.map(function(a2){return '<div class="sd-it"><span class="d">'+a2[0].slice(0,4)+'년 '+(+a2[0].slice(5))+'월</span><b class="o">'+esc(a2[1])+'</b><span class="muted small">'+esc(a2[2])+'</span></div>'}).join(''):'<div class="empty">상장 없음</div>')+'</div>'}
+  modal(h,[['닫기']],'wide');var dl=$('#dlg');if(dl)dl.scrollTop=0;
+  $('#sdedit').onclick=function(){closeModal();stuEdit(id)};
+  $$('[data-sdpg]').forEach(function(b){b.onclick=function(e){e.stopPropagation();stuDetail(id,b.dataset.sdpg)}});
+  $$('[data-sdcls]').forEach(function(b){b.onclick=function(){classDlg(b.dataset.sdcls)}})}
+function sdAbs(x){return '<div class="sd-it"><span class="d">'+md(x.d)+'</span><b class="'+({'결석':'r','지각':'y','조퇴':'g'}[x.e.s]||'')+'">'+esc(x.e.s)+'</b><span class="t">'+esc(x.e.note||'')+'</span><span class="muted small">'+esc((cls(x.c)||{}).name||'')+(x.e.by?' · '+esc(x.e.by):'')+'</span></div>'}
+function sdObs(x,short){var e=x.e,b=[];if(e.s&&e.s!=='출석')b.push('<span class="pill red">'+esc(e.s)+'</span>');if(e.hw)b.push('<span class="pill">숙제 '+esc(e.hw)+'</span>');if(e.ud)b.push('<span class="pill">이해도 '+esc(e.ud)+'</span>');if(e.at)b.push('<span class="pill">태도 '+esc(e.at)+'</span>');(e.good||[]).forEach(function(t){b.push('<span class="pill green">'+esc(t)+'</span>')});(e.bad||[]).forEach(function(t){b.push('<span class="pill red">'+esc(t)+'</span>')});
+  return '<div class="sd-ob"><span class="d">'+md(x.d)+'</span><div><div class="row">'+b.join('')+'</div>'+(e.note&&e.s!=='결석'?'<div class="sd-obn">'+esc(e.note)+'</div>':'')+(short?'':'<div class="muted small">'+esc((cls(x.c)||{}).name||'')+(e.by?' · '+esc(e.by):'')+'</div>')+'</div></div>'}
 
 /* ---------- 반 ---------- */
 V.classes=function(){var T=teachers(),ca=sub.a||(isAdmin()?'블랙엑스':myAc()),by={},ord=[];
@@ -3615,5 +3657,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796975746"></script>
+<script src="shim.js?v=1796984426"></script>
 </body></html>
