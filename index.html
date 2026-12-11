@@ -2642,7 +2642,7 @@ function gradeCard(c){var A=c.A,act=c.act,byG={};act.forEach(function(s){var g=s
    (gl.length?gl.map(function(g){var x=byG[g];return '<div class="hbar"><b>'+g+'</b><div class="tr"><i class="vd" style="width:'+(x.v/mx*100)+'%"></i><i class="bx" style="width:'+(x.b/mx*100)+'%"></i></div><em>'+(x.b+x.v)+'</em></div>'}).join(''):'<div class="empty">학생이 없어요</div>')+'</div></section>'}
 
 /* ---------- 시간표 ---------- */
-var TTS=[['me','쌤별'],['tt','블랙엑스 2027'],['ttv27','베다 2027']],TTA=[['tt26','블랙엑스 2026'],['tt12','블랙엑스 2026 12월'],['ttv','베다 2026']],TTK='',TTVIS={},TTME='',TTEDIT=false;
+var TTS=[['me','쌤별'],['tt','블랙엑스 2027'],['ttv27','베다 2027']],TTA=[['tt26','블랙엑스 2026'],['tt12','블랙엑스 2026 12월'],['ttv','베다 2026']],TTK='',TTVIS={},TTME='',TTEDIT=false,TTMEY='';
 function ttDoc(k){if(k==='tt')return {cols:teachers(),times:times(),grid:grid(),tray:(S.meta.tt||{}).tray||[]};var d=S.meta[k]||{};return {cols:d.cols||[],times:d.times||[],grid:d.grid||[],tray:d.tray||[],daily:!!d.daily,note:d.note||''}}
 function ttDays(D){return D.daily?['월~금']:DAYS}
 function ttCell(D,d,r,c){return ((D.grid[d]||[])[r]||[])[c]}
@@ -2692,14 +2692,15 @@ function ttRO(D,c,title,sub){var DY=ttDays(D),h='<section class="ttme"><div clas
     DY.forEach(function(_,d){var its=items(ttCell(D,d,r,c)).filter(function(x){return x!=='BRK'});h+='<td class="tk-'+tKey(D.cols[c])+' d0'+(its.length?'':' emp')+'">'+(its.length?'<div class="ccs'+(its.length>1?' multi':'')+'">'+its.map(function(x,i){return ccell(x,i,its.length>1)}).join('')+'</div>':'')+'</td>'});h+='</tr>'});
   return h+'</tbody></table></div></section>'}
 function ttMe(){var who=isAdmin()?(TTME||(ME&&ME!=='과학'?ME:'')||staff()[0]):ME;TTME=who;
-  var h='<div class="toolbar">'+ttMeTabs()+'<span class="sp"></span></div>';
+  var Y27=TTMEY==='27'||(TTMEY===''&&CY()>2026);
+  var h='<div class="toolbar">'+ttMeTabs()+'<span class="sp"></span><div class="tabs2 yr"><button data-tmy="now" class="'+(Y27?'':'on')+'">지금 ('+(new Date().getMonth()+1)+'월)</button><button data-tmy="27" class="'+(Y27?'on':'')+'">2027 1월~</button></div></div>';
   if(isAdmin())h+='<div class="tchips">'+staff().map(function(n){return '<button class="tchip tk-'+tKey(n)+(n===who?' on':'')+'" data-tme="'+esc(n)+'"><i></i>'+esc(n)+'</button>'}).join('')+'</div>';
   if(!who)return h+'<div class="card"><div class="empty">왼쪽 아래 「나는」에서 이름을 골라 주세요</div></div>';
-  var _n=new Date(),MK=monthTT(),DEC=!!MK;var any=false,L=MK||liveK(),B=ttDoc(L),bi=B.cols.indexOf(who),V=ttDoc(CY()>2026&&S.meta.ttv27&&(S.meta.ttv27.grid||[]).length?'ttv27':'ttv'),vi=V.cols.indexOf(who);
+  var _n=new Date(),MK=Y27?'':monthTT(),DEC=!!MK;var any=false,L=Y27?'tt':(MK||liveK()),B=ttDoc(L),bi=B.cols.indexOf(who),V=ttDoc((Y27||CY()>2026)&&S.meta.ttv27&&(S.meta.ttv27.grid||[]).length?'ttv27':'ttv'),vi=V.cols.indexOf(who);
   if(bi>=0){var cnt=0;B.grid.forEach(function(dd){dd.forEach(function(rr){if(items(rr[bi]).length)cnt++})});var tr=(B.tray||[]).filter(function(x){return x.col===bi});
-    if(cnt){any=true;h+=ttRO(B,bi,'블랙엑스',L==='tt12'?'12월 · 예비고1 특강 포함':(L==='tt26'?'2026':'2027')+' · 지금 적용 중')}
+    if(cnt){any=true;h+=ttRO(B,bi,'블랙엑스',L==='tt12'?'12월 · 예비고1 특강 포함':L==='tt26'?'2026 · 지금 적용 중':(Y27&&CY()<2027?'2027 · 1월부터 적용':'2027 · 지금 적용 중'))}
     if(tr.length){any=true;h+='<section class="card tray"><div class="card-h"><h3>블랙엑스 · 요일 미정</h3><span class="r">시간표 칸에 아직 안 넣은 반이에요'+(isAdmin()?' · 「블랙엑스 '+(L==='tt12'?'12월':L==='tt26'?'2026':'2027')+'」 탭에서 끌어 넣어 주세요':'')+'</span></div><div class="chips">'+tr.map(function(x){return '<div class="trayit tk-'+tKey(who)+'"><b>'+esc(x.id&&cls(x.id)?cls(x.id).name:x.n)+'</b><span>'+(x.c?x.c+'명':'')+(x.h?' · '+esc(x.h):'')+'</span></div>'}).join('')+'</div></section>'}}
-  if(vi>=0){any=true;h+=ttRO(V,vi,'베다','40분 수업 · 월~금')}
+  if(vi>=0){any=true;h+=ttRO(V,vi,'베다',(V===null?'':'')+((Y27||CY()>2026)&&S.meta.ttv27&&(S.meta.ttv27.grid||[]).length?'2027 · 40분 수업 · 1:20 타임은 월·금':'40분 수업 · 월~금'))}
   if(!any)h+='<div class="card"><div class="empty">'+esc(who)+' 선생님 시간표에 들어간 반이 없어요</div></div>';
   return h}
 function ccell(x,i,multi){var nm=itName(x).trim(),sp=/특강/.test(nm),parts=nm.replace(/\s*특강$/,'').replace(/\s*\([^)]*\)$/,'').split(/\s+/),g=parts.shift(),n=itCnt(x);
@@ -2707,7 +2708,7 @@ function ccell(x,i,multi){var nm=itName(x).trim(),sp=/특강/.test(nm),parts=nm.
   return '<div class="cc" data-i="'+i+'">'+(sp?'<span class="p sp">특강</span>':'')+'<b>'+esc(g)+'</b>'+(parts.length?'<span>'+esc(parts.join(' '))+'</span>':'')+(n?'<span class="p">'+n+'명</span>':'')+'</div>'}
 after.tt=function(){var k=TTK,dr=null,gh=null,ov=null;
   $$('[data-tk]').forEach(function(b){b.onclick=function(){TTK=b.dataset.tk;render()}});if($('#ttarc'))$('#ttarc').onchange=function(){if(this.value){TTK=this.value;render()}};
-  $$('[data-tme]').forEach(function(b){b.onclick=function(){TTME=b.dataset.tme;render()}});if(k==='me')return;
+  $$('[data-tme]').forEach(function(b){b.onclick=function(){TTME=b.dataset.tme;render()}});$$('[data-tmy]').forEach(function(b){b.onclick=function(){TTMEY=b.dataset.tmy;render()}});if(k==='me')return;
   $$('[data-vt]').forEach(function(b){b.onclick=function(){var T=ttDoc(k).cols,v=(TTVIS[k]||T.map(function(_,i){return i})).slice(),i=+b.dataset.vt,p=v.indexOf(i);if(p>=0)v.splice(p,1);else v.push(i);v.sort();TTVIS[k]=v;render()}});
   if($('#ttedit'))$('#ttedit').onclick=function(){TTEDIT=!TTEDIT;render();toast(TTEDIT?'편집 모드예요 · 블록을 끌어서 옮겨 보세요':'편집을 마쳤어요')};
   var tb=$('.tt');if(!tb)return;var ED=TTEDIT&&isAdmin();
@@ -3710,5 +3711,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796986612"></script>
+<script src="shim.js?v=1796994034"></script>
 </body></html>
