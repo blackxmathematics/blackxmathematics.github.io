@@ -2343,7 +2343,7 @@ var HELP={
  absent:['결석 · 보강','결석한 학생의 보강을 잡고 처리해요.',['<b>보강 필요</b> — 보강 잡기 / 안 함을 골라요.','<b>보강 예정</b> — 잡힌 보강. 끝나면 완료에 체크해요.','<b>처리 끝</b> — 보강 완료나 보강 안 함으로 정리된 결석이에요.','위에서 학원과 기간(최근 30일/전체)을 고를 수 있어요.']],
  events:['일정','베다·블랙엑스 학원 일정 달력이에요.',['빨강 베다 · 노랑 블랙엑스 · 초록 공통 · 파랑 기타.','일정을 누르면 그날 일정이 먼저 뜨고, 연필 버튼을 누르면 고칠 수 있어요.','일정 막대를 끌어서 다른 날로 옮길 수 있어요.','날짜를 누르면 새 일정을 넣어요.']],
  students:['학생 명단','베다·블랙엑스 전체 학생 정보예요.',['학생을 누르면 반·출결·성적·상담·상장을 한눈에 볼 수 있어요.','+ 학생 등록에서 학년·학원을 고르면 들어갈 수 있는 반만 떠요.','생일은 월·일만 넣고, 몇 년생인지는 학년으로 자동 계산돼요.','매년 1월 1일에 학년이 자동으로 올라가고 고3은 졸업으로 바뀌어요.']],
- classes:['반 관리','반별 학생 명단과 특징을 관리해요.',['반을 누르면 학생 수·출석률·최근 시험·반 특징이 보여요.','학생 넣기 — 그 반 학년에 맞는 학생이 카드로 떠요. 여러 명 골라 한 번에 넣어요.','김T(ICE)는 베다 초3~초6 학생을 학년별로 관리해요.']],
+ classes:['반 관리','반별 학생 명단과 특징을 관리해요.',['반을 누르면 학생 수·출석률·최근 시험·반 특징이 보여요.','학생 넣기 — 반 창의 「+ 학생 넣기」를 누르면 그 반 학년 학생이 카드로 떠요. 여러 명 골라 한 번에 넣어요.','김T(ICE)는 베다 초3~초6 학생을 학년별로 관리해요.']],
  scores:['성적','시험별 점수와 반 평균을 봐요.',['위 탭으로 시험 종류를, 월 버튼으로 달을 골라요.','+ 시험 추가 — 선생님 → 반 순서로 고르고 점수를 넣어요.','「맞은 개수로」를 고르고 문항 수를 넣으면 점수가 자동 계산돼요. 18/20처럼 써도 돼요.','저장할 때의 반·담당·학년이 기록으로 남아요.']],
  counsel:['상담','학부모 상담과 코멘트 기록이에요.',['반을 고르면 학생이 뜨고, 학생을 누르면 상담이 달력으로 보여요.','상담을 누르면 내용이 먼저 뜨고, 「수정」을 눌러야 고쳐요.','상담할 때의 학년·담당 선생님·상담자가 함께 남아요.']],
  awards:['상장','이달의 상장 수상자를 입력해요.',['매달 중순 회의로 정하고 다음 달 첫째 주에 입력해요.','학생 이름을 치면 「김○○ (윤T)」처럼 떠요. 눌러서 고르세요.','넣을 때의 학년·담당 선생님이 기록으로 고정돼요.']],
@@ -2911,11 +2911,11 @@ function classDlg(id){var C=cls(id),src=C.link&&cls(C.link)?C.link:id,ro=roster(
   var h='<div class="cd-head"><div><h2>'+esc(C.name)+'</h2><div class="muted small">'+esc(tn)+' · '+esc((C.academy==='베다'?(C.time||'시간 미정'):slotTxt(id)))+'</div></div></div>';
   h+='<div class="cd-kpi"><div><span>학생</span><b>'+ro.length+'<small>명</small></b><em>'+Object.keys(gd).map(function(g){return esc(g)+' '+gd[g]}).join(' · ')+'</em></div><div><span>최근 30일 출석률</span><b>'+(n30?Math.round(p30/n30*100):'—')+(n30?'<small>%</small>':'')+'</b><em>'+n30+'건 기준</em></div><div><span>최근 시험</span><b>'+(lt?testAvg(lt):'—')+(lt?'<small>점</small>':'')+'</b><em>'+(lt?esc(lt.title||'')+' · '+md(lt.date):'기록 없음')+'</em></div><div><span>숙제 ✕ (30일)</span><b>'+hwx+'<small>회</small></b><em>&nbsp;</em></div></div>';
   h+='<label>반 특징 <span class="muted">(진도·분위기·주의할 점 — 누르면 고칠 수 있어요)</span></label><textarea class="in cd-memo" id="cmemo" placeholder="예) 2단원 진행 중 · 계산 실수 잦음 · 숙제 꼼꼼히 확인">'+esc(C.memo||'')+'</textarea>';
-  h+='<div class="cd-sh"><b>학생</b><span class="muted small">이름을 누르면 학생 정보가 떠요</span></div><div class="cd-grid">'+(ro.length?ro.map(function(x){var st=stu(x),hs=(hist[x]||[]).filter(function(r){return r.s}).slice(0,5),ls=null;tests.some(function(T){var v=(T.scores||{})[x];if(v!=null&&v!==''){ls=[v,T];return true}return false});
+  h+='<div class="cd-sh"><b>학생</b><span class="muted small">이름을 누르면 학생 정보가 떠요</span><span style="flex:1"></span><button class="btn sm" id="cadopen">'+ic('plus',14)+'학생 넣기</button></div><div class="cd-grid">'+(ro.length?ro.map(function(x){var st=stu(x),hs=(hist[x]||[]).filter(function(r){return r.s}).slice(0,5),ls=null;tests.some(function(T){var v=(T.scores||{})[x];if(v!=null&&v!==''){ls=[v,T];return true}return false});
       var dots=hs.map(function(r){return '<i class="dt '+({'출석':'s1','지각':'s2','결석':'s3','조퇴':'s4'}[r.s]||'')+'" title="'+md(r.d)+' '+r.s+'"></i>'}).join('');
       return '<div class="cd-st" data-open="'+x+'"><div class="t"><b>'+esc(sname(x))+'</b><small>'+esc(st.grade||'')+(st.school?' · '+esc(st.school):'')+'</small><button class="x" data-out="'+x+'" title="반에서 빼기">×</button></div><div class="m"><span class="dots">'+(dots||'<em>출결 기록 없음</em>')+'</span>'+(ls?'<span class="sc">'+esc(ls[0])+'점</span>':'')+'</div>'+(st.memo?'<div class="memo">'+esc(st.memo)+'</div>':'')+'</div>'}).join(''):'<div class="empty">학생이 없어요</div>')+'</div>';
   var cAc=C.academy||'블랙엑스',cG=clsGrades(id);
-  h+='<div class="cd-add"><div class="cd-ah"><b>학생 넣기</b><span class="muted small" id="cadh"></span><span style="flex:1"></span><input class="in" id="cadq" placeholder="이름 검색 (다른 학년도)"><button class="btn pri" id="caddb" disabled>넣기</button></div><div class="cd-cands" id="cadl"></div></div>';
+  h+='<div class="cd-add" id="cadw" hidden><div class="cd-ah"><b>학생 넣기</b><span class="muted small" id="cadh"></span><span style="flex:1"></span><input class="in" id="cadq" placeholder="이름 검색 (다른 학년도)"><button class="btn pri" id="caddb" disabled>넣기</button></div><div class="cd-cands" id="cadl"></div></div>';
   modal(h,[['반 정보 고치기','',function(){closeModal();classEdit(id);return false}],['닫기']],true);$('#dlg').dataset.live='1';
   var setIds=function(ids){var S2=cls(src);S2.studentIds=ids;save('classes',src,S2);render();classDlg(id)};
   var pick={};
@@ -2924,7 +2924,7 @@ function classDlg(id){var C=cls(id),src=C.link&&cls(C.link)?C.link:id,ro=roster(
     $('#cadl').innerHTML=L.length?L.map(function(x){var oc=classesOf(x).filter(function(c){return !cls(c).clinic&&!cls(c).link}).map(function(c){return cls(c).name});return '<button class="cand'+(pick[x]?' on':'')+'" data-pk="'+x+'"><b>'+esc(sname(x))+'</b><small>'+esc(stu(x).grade||'')+'</small>'+(oc.length?'<em>'+esc(oc.join(', '))+'</em>':'<em class="none">반 없음</em>')+'</button>'}).join(''):'<div class="muted small" style="padding:8px">넣을 수 있는 학생이 없어요</div>';
     var n=Object.keys(pick).length,bb=$('#caddb');bb.disabled=!n;bb.textContent=n?n+'명 넣기':'넣기';
     $$('[data-pk]').forEach(function(b){b.onclick=function(){var x=b.dataset.pk;if(pick[x])delete pick[x];else pick[x]=1;drawC()}})};
-  $('#cadq').oninput=drawC;drawC();
+  $('#cadq').oninput=drawC;$('#cadopen').onclick=function(){var w=$('#cadw');w.hidden=!w.hidden;this.classList.toggle('on',!w.hidden);if(!w.hidden){drawC();$('#cadq').focus()}};
   $('#caddb').onclick=function(){var add=Object.keys(pick);if(!add.length)return;setIds((cls(src).studentIds||[]).concat(add.filter(function(x){return (cls(src).studentIds||[]).indexOf(x)<0})));toast(add.length+'명을 넣었어요')};
   $('#cmemo').onchange=function(){var v=this.value.trim();var C2=cls(id);C2.memo=v;patch('classes',id,{memo:v})};
   $$('[data-out]').forEach(function(b){b.onclick=function(e){e.stopPropagation();if(!confirmDel(sname(b.dataset.out)+' 학생을 이 반에서 뺄까요?'))return;setIds((cls(src).studentIds||[]).filter(function(x){return x!==b.dataset.out}))}});
@@ -3611,5 +3611,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1796963514"></script>
+<script src="shim.js?v=1796964937"></script>
 </body></html>
