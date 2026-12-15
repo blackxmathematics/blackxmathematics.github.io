@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로그인 · 베다 · 블랙엑스</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="emb_blackx.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#faf7f1;--sf:#fffdf9;--ink:#2b2622;--sub:#6f665c;--line:#e8e0d2;--gold:#b8913a;--bur:#870717;--ok:#2f7a3d;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+/* auth */
+#auth{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.lc{width:100%;max-width:420px;background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:30px 28px 24px;box-shadow:0 20px 50px rgba(40,30,20,.08)}
+.lc .top{text-align:center}
+.lc .top svg{width:60px;height:52px}
+.lc h1{font-size:21px;margin:10px 0 2px;letter-spacing:-.02em}
+.lc .top p{margin:0 0 18px;color:var(--sub);font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f1ece2;border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px;font-weight:700;color:var(--sub);cursor:pointer;font-size:14.5px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+label.l{display:block;font-size:13px;font-weight:600;color:#5a534a;margin:10px 0 5px}
+label.l small{font-weight:500;color:#9a9084}
+.in{width:100%;border:1px solid #ddd3c2;background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;color:var(--ink);outline:none}
+.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,145,58,.18)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;background:var(--ink);color:#fbf6ea;font-weight:700;padding:13px 18px;border-radius:12px;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.w{width:100%}.btn.sm{padding:7px 14px;font-size:13.5px;border-radius:999px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #ddd3c2}
+.btn:disabled{opacity:.55;cursor:default}
+.gbtn{width:100%;background:#fff;color:#2b2622;border:1px solid #ddd3c2}
+.gbtn svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:10px;color:#a99f92;font-size:12.5px;margin:16px 0 6px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.roles button{border:1px solid #ddd3c2;background:#fff;border-radius:12px;padding:12px 6px;cursor:pointer;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:14.5px;color:var(--ink)}
+.roles button i{font-style:normal;font-size:22px}
+.roles button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin-top:8px;text-align:center}
+.note{font-size:12.5px;color:#9a9084;margin-top:6px}
+.back{display:block;text-align:center;margin-top:14px;color:var(--sub);font-size:13.5px}
+.gnote{background:#f6f1e7;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:4px 0 6px}
+/* wait */
+.wait{text-align:center}.wait .ic{font-size:40px}.wait h2{margin:6px 0 4px;font-size:20px}.wait p{color:var(--sub);margin:0 0 18px;font-size:14.5px}
+.kv{display:grid;gap:6px;text-align:left;background:#f6f1e7;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14px}.kv span{color:var(--sub);display:inline-block;width:64px}
+/* app */
+#app{display:none}
+header{position:sticky;top:0;z-index:5;background:rgba(250,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;height:60px}
+.hd svg{width:36px;height:31px}
+.hd b{font-size:16px}.hd .who{margin-left:auto;font-size:14px;color:var(--sub)}
+.hi{padding:28px 0 8px}
+.hi h2{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}.hi p{margin:0;color:var(--sub);font-size:14.5px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
+.bar .in{width:auto;flex:1;min-width:180px;padding:10px 14px;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;color:#4a433c}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grp{margin:26px 0 8px}
+.grp h3{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.grp h3 small{font-weight:600;color:var(--sub);font-size:13px}
+.unit{margin:16px 0 6px;font-size:13.5px;font-weight:700;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.lv{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .15s,box-shadow .15s}
+.lv:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(40,30,20,.1)}
+.lv .th{aspect-ratio:16/9;background:#e9e2d5 center/cover no-repeat;position:relative}
+.lv .th:after{content:"▶";position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:16px;padding-left:3px}
+.lv .tt{padding:12px 14px 14px}
+.lv b{display:block;font-size:15px;line-height:1.4}
+.lv small{color:var(--sub);font-size:12.5px}
+.lv.seen .tt b:after{content:" ✓";color:var(--ok);font-size:13px}
+.empty{padding:50px 20px;text-align:center;color:var(--sub)}
+/* parent */
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+.card h3{margin:0 0 12px;font-size:16.5px;display:flex;align-items:center;gap:8px}.card h3 .r{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi div{background:#f6f1e7;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:22px}.kpi span{font-size:12.5px;color:var(--sub)}
+.kpi .y b{color:#a36a00}.kpi .r b{color:var(--bad)}
+.ln{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.ln:last-child{border:0}
+.ln .d{width:84px;color:var(--sub);flex:none;font-size:13.5px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eee}
+.tag.결석{background:#fbe5e3;color:var(--bad)}.tag.지각{background:#fdf0d5;color:#8a5a00}.tag.조퇴{background:#e3efe5;color:var(--ok)}.tag.출석{background:#eef2ea;color:#4d6a45}
+.sc{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.sc:last-child{border:0}
+.sc .t b{display:block;font-size:14.5px}.sc .t small{color:var(--sub);font-size:12.5px}
+.sc .v{text-align:right}.sc .v b{font-size:18px}.sc .v small{display:block;color:var(--sub);font-size:12px}
+.bar2{height:6px;background:#efe8db;border-radius:9px;position:relative;margin-top:6px;overflow:hidden}.bar2 i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:9px}
+.nt{padding:12px 0;border-bottom:1px solid var(--line)}.nt:last-child{border:0}.nt b{font-size:15px}.nt small{color:var(--sub);margin-left:6px}.nt p{margin:6px 0 0;white-space:pre-wrap;font-size:14.5px;color:#4a433c}
+.mo{display:flex;gap:6px;align-items:center}.mo button{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer}
+.upd{font-size:12.5px;color:#9a9084;margin:4px 0 30px}
+/* player */
+#pl{position:fixed;inset:0;z-index:30;background:rgba(15,12,10,.86);display:none;align-items:center;justify-content:center;padding:20px}
+#pl.on{display:flex}
+.pb{width:min(1000px,100%)}
+.pv{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pt{display:flex;align-items:center;gap:12px;color:#fff;margin-top:12px}
+.pt b{font-size:16px}.pt small{color:#c9bfb2}
+.pt .sp{flex:1}
+.pt .btn{background:#fff;color:var(--ink)}
+@media(max-width:560px){.kpi{grid-template-columns:repeat(2,1fr)}.r2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="auth">
+  <div class="lc">
+    <div class="top"><svg class="vxlogo" xmlns="http://www.w3.org/2000/svg" width="46" height="40" viewBox="0 0 46 40" aria-label="VX"><defs><linearGradient id="vxv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a3a47"/><stop offset="1" stop-color="#6a1c28"/></linearGradient><linearGradient id="vxx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c579"/><stop offset=".6" stop-color="#c29a45"/><stop offset="1" stop-color="#a07c2e"/></linearGradient><linearGradient id="vxl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c29a45" stop-opacity="0"/><stop offset=".5" stop-color="#c29a45"/><stop offset="1" stop-color="#c29a45" stop-opacity="0"/></linearGradient></defs><path fill="url(#vxv)" d="M13.1494140625 31.2900390625 3.4814453125 10.7939453125Q3.2236328125 10.0849609375 2.75634765625 9.851318359375Q2.2890625 9.61767578125 1.78955078125 9.6015625Q1.2900390625 9.58544921875 0.88720703125 9.55322265625Q0.548828125 9.52099609375 0.427978515625 9.416259765625Q0.30712890625 9.3115234375 0.30712890625 8.95703125Q0.30712890625 8.77978515625 0.4521484375 8.45751953125Q0.59716796875 8.13525390625 0.85498046875 8.13525390625H11.4091796875Q11.68310546875 8.13525390625 11.820068359375 8.45751953125Q11.95703125 8.77978515625 11.95703125 8.95703125Q11.95703125 9.48876953125 11.42529296875 9.55322265625Q10.4423828125 9.6015625 9.7978515625 9.6337890625Q9.1533203125 9.666015625 9.1533203125 10.052734375Q9.1533203125 10.13330078125 9.20166015625 10.26220703125L15.6953125 25.40869140625L21.44775390625 10.74560546875Q21.47998046875 10.61669921875 21.47998046875 10.568359375Q21.47998046875 10.0849609375 20.6904296875 9.851318359375Q19.90087890625 9.61767578125 18.90185546875 9.55322265625Q18.3701171875 9.48876953125 18.3701171875 8.95703125Q18.3701171875 8.77978515625 18.507865716120936 8.45751953125Q18.64561424474187 8.13525390625 18.921111301983746 8.13525390625H26.294709010516254Q26.57020606775813 8.13525390625 26.707954596379064 8.45751953125Q26.845703125 8.77978515625 26.845703125 8.95703125Q26.845703125 9.3115234375 26.724853515625 9.42431640625Q26.60400390625 9.537109375 26.265625 9.55322265625Q25.36328125 9.58544921875 24.855712890625 9.722412109375Q24.34814453125 9.859375 24.07421875 10.1171875Q23.80029296875 10.375 23.623046875 10.7939453125L15.13134765625 31.2900390625Z"/><path fill="url(#vxx)" d="M22.11181640625 31.0Q21.85400390625 31.0 21.708984375 30.677734375Q21.56396484375 30.35546875 21.56396484375 30.17822265625Q21.56396484375 29.8076171875 21.684814453125 29.7109375Q21.8056640625 29.6142578125 22.14404296875 29.58203125Q22.546875 29.53369140625 23.054443359375 29.453125Q23.56201171875 29.37255859375 24.085693359375 29.122802734375Q24.609375 28.873046875 25.060546875 28.34130859375L31.84423828125 20.41357421875L24.81884765625 10.7939453125Q24.416015625 10.1494140625 23.863636363636363 9.915771484375Q23.311257102272727 9.68212890625 22.767933238636363 9.6337890625Q22.224609375 9.58544921875 21.82177734375 9.55322265625Q21.4833984375 9.52099609375 21.362548828125 9.416259765625Q21.24169921875 9.3115234375 21.24169921875 8.95703125Q21.24169921875 8.77978515625 21.38671875 8.45751953125Q21.53173828125 8.13525390625 21.78955078125 8.13525390625H32.983073535527566Q33.26220703125 8.13525390625 33.399169921875 8.45751953125Q33.5361328125 8.77978515625 33.5361328125 8.95703125Q33.5361328125 9.48876953125 33.00439453125 9.55322265625Q31.58642578125 9.61767578125 31.111083984375 9.74658203125Q30.6357421875 9.87548828125 30.6357421875 10.2138671875Q30.6357421875 10.29443359375 30.71630859375 10.42333984375L35.45361328125 16.96533203125L40.1748046875 10.74560546875Q40.28759765625 10.592145647321427 40.28759765625 10.42333984375Q40.28759765625 10.052734375 39.715576171875 9.8271484375Q39.1435546875 9.6015625 38.2734375 9.55322265625Q37.74169921875 9.48876953125 37.74169921875 8.95703125Q37.74169921875 8.77978515625 37.878662109375 8.45751953125Q38.015625 8.13525390625 38.28955078125 8.13525390625H45.62109375Q45.89501953125 8.13525390625 46.031982421875 8.45751953125Q46.1689453125 8.77978515625 46.1689453125 8.95703125Q46.1689453125 9.3115234375 46.048095703125 9.416259765625Q45.92724609375 9.52099609375 45.5888671875 9.55322265625Q45.2021484375 9.58544921875 44.694580078125 9.641845703125Q44.18701171875 9.6982421875 43.663330078125 9.93994140625Q43.1396484375 10.181640625 42.67236328125 10.7939453125L36.42041015625 18.3349609375L43.96142578125 28.34130859375Q44.38037109375 28.98583984375 44.90617290296053 29.219482421875Q45.431974712171055 29.453125 45.95777652138158 29.493408203125Q46.48357833059211 29.53369140625 46.8779296875 29.58203125Q47.21630859375 29.6142578125 47.337158203125 29.7109375Q47.4580078125 29.8076171875 47.4580078125 30.17822265625Q47.4580078125 30.35546875 47.321044921875 30.677734375Q47.18408203125 31.0 46.91015625 31.0H35.55029296875Q35.2763671875 31.0 35.139404296875 30.677734375Q35.00244140625 30.35546875 35.00244140625 30.17822265625Q35.00244140625 29.646484375 35.5341796875 29.58203125Q36.6298828125 29.6142578125 37.3388671875 29.477294921875Q38.0478515625 29.34033203125 38.0478515625 29.08251953125Q38.0478515625 28.82470703125 37.6611328125 28.2607421875L32.7626953125 21.654296875L27.59033203125 28.3896484375Q27.49365234375 28.53208984375 27.49365234375 28.66357421875Q27.49365234375 29.05029296875 28.1865234375 29.2919921875Q28.87939453125 29.53369140625 29.81396484375 29.58203125Q30.345703125 29.646484375 30.345703125 30.17822265625Q30.345703125 30.35546875 30.208740234375 30.677734375Q30.07177734375 31.0 29.7978515625 31.0Z"/><rect x="3" y="36" width="40" height="1.1" fill="url(#vxl)"/></svg><h1 id="atitle">로그인</h1><p id="asub">베다수학과학학원 · 블랙엑스수학학원</p></div>
+
+    <div id="box-main">
+      <div class="seg"><button type="button" data-seg="in" class="on">로그인</button><button type="button" data-seg="join">회원가입</button></div>
+
+      <form id="f-in" autocomplete="on">
+        <button class="btn gbtn" type="button" id="g-in"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> 구글 계정으로 로그인</button>
+        <div class="or">또는 아이디로</div>
+        <input class="in" id="uid" placeholder="아이디" autocomplete="username" autocapitalize="off" style="margin-bottom:8px">
+        <input class="in" id="upw" type="password" placeholder="비밀번호" autocomplete="current-password">
+        <button class="btn w" id="b-in" type="submit" style="margin-top:12px">로그인</button>
+        <p class="note" style="text-align:center">비밀번호를 잊었다면 학원에 말씀해 주세요.</p>
+      </form>
+
+      <form id="f-join" class="hide" autocomplete="off">
+        <label class="l" style="margin-top:0">어떤 분이신가요?</label>
+        <div class="roles"><button type="button" data-role="student"><i>🎓</i>학생</button><button type="button" data-role="parent"><i>👪</i>학부모</button><button type="button" data-role="teacher"><i>🧑‍🏫</i>선생님</button></div>
+        <div id="jf" class="hide">
+          <label class="l" id="l-name">이름</label><input class="in" id="j-name" maxlength="20">
+          <div data-for="student"><label class="l">학년</label><select class="in" id="j-grade"><option value="">선택</option></select></div>
+          <div data-for="parent"><label class="l">자녀 이름과 학년 <small>여러 명이면 쉼표로</small></label><input class="in" id="j-child" maxlength="60" placeholder="예) 김민준 중2, 김서연 초5"></div>
+          <div data-for="teacher"><label class="l">학원</label><select class="in" id="j-acad"><option value="블랙엑스">블랙엑스</option><option value="베다">베다</option><option value="둘 다">둘 다</option></select></div>
+          <label class="l" id="l-phone">연락처</label><input class="in" id="j-phone" inputmode="tel" maxlength="13" placeholder="010-0000-0000">
+          <div id="j-g" class="hide"><div class="gnote" id="j-gmail"></div></div>
+          <div id="j-id">
+            <div class="or">로그인 방법</div>
+            <button class="btn gbtn" type="button" id="g-join"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> 구글 계정으로 가입</button>
+            <div class="or">또는 아이디 만들기</div>
+            <label class="l" style="margin-top:0">아이디 <small>2~20자 · 한글·영문·숫자</small></label><input class="in" id="j-uid" maxlength="20" autocapitalize="off" autocomplete="off">
+            <div class="r2"><div><label class="l">비밀번호 <small>6자 이상</small></label><input class="in" id="j-pw" type="password" autocomplete="new-password"></div><div><label class="l">비밀번호 확인</label><input class="in" id="j-pw2" type="password" autocomplete="new-password"></div></div>
+          </div>
+          <button class="btn w" id="b-join" type="submit" style="margin-top:16px">가입 신청하기</button>
+          <p class="note">가입 신청 뒤 학원에서 확인하고 승인하면 이용할 수 있어요.</p>
+        </div>
+      </form>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div id="box-wait" class="wait hide"></div>
+    <a class="back" href="./">← 학원 홈페이지</a>
+  </div>
+</section>
+
+<div id="app">
+  <header><div class="wrap hd"><svg class="vxlogo" xmlns="http://www.w3.org/2000/svg" width="46" height="40" viewBox="0 0 46 40" aria-label="VX"><defs><linearGradient id="vxv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a3a47"/><stop offset="1" stop-color="#6a1c28"/></linearGradient><linearGradient id="vxx1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c579"/><stop offset=".6" stop-color="#c29a45"/><stop offset="1" stop-color="#a07c2e"/></linearGradient><linearGradient id="vxl1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c29a45" stop-opacity="0"/><stop offset=".5" stop-color="#c29a45"/><stop offset="1" stop-color="#c29a45" stop-opacity="0"/></linearGradient></defs><path fill="url(#vxv1)" d="M13.1494140625 31.2900390625 3.4814453125 10.7939453125Q3.2236328125 10.0849609375 2.75634765625 9.851318359375Q2.2890625 9.61767578125 1.78955078125 9.6015625Q1.2900390625 9.58544921875 0.88720703125 9.55322265625Q0.548828125 9.52099609375 0.427978515625 9.416259765625Q0.30712890625 9.3115234375 0.30712890625 8.95703125Q0.30712890625 8.77978515625 0.4521484375 8.45751953125Q0.59716796875 8.13525390625 0.85498046875 8.13525390625H11.4091796875Q11.68310546875 8.13525390625 11.820068359375 8.45751953125Q11.95703125 8.77978515625 11.95703125 8.95703125Q11.95703125 9.48876953125 11.42529296875 9.55322265625Q10.4423828125 9.6015625 9.7978515625 9.6337890625Q9.1533203125 9.666015625 9.1533203125 10.052734375Q9.1533203125 10.13330078125 9.20166015625 10.26220703125L15.6953125 25.40869140625L21.44775390625 10.74560546875Q21.47998046875 10.61669921875 21.47998046875 10.568359375Q21.47998046875 10.0849609375 20.6904296875 9.851318359375Q19.90087890625 9.61767578125 18.90185546875 9.55322265625Q18.3701171875 9.48876953125 18.3701171875 8.95703125Q18.3701171875 8.77978515625 18.507865716120936 8.45751953125Q18.64561424474187 8.13525390625 18.921111301983746 8.13525390625H26.294709010516254Q26.57020606775813 8.13525390625 26.707954596379064 8.45751953125Q26.845703125 8.77978515625 26.845703125 8.95703125Q26.845703125 9.3115234375 26.724853515625 9.42431640625Q26.60400390625 9.537109375 26.265625 9.55322265625Q25.36328125 9.58544921875 24.855712890625 9.722412109375Q24.34814453125 9.859375 24.07421875 10.1171875Q23.80029296875 10.375 23.623046875 10.7939453125L15.13134765625 31.2900390625Z"/><path fill="url(#vxx1)" d="M22.11181640625 31.0Q21.85400390625 31.0 21.708984375 30.677734375Q21.56396484375 30.35546875 21.56396484375 30.17822265625Q21.56396484375 29.8076171875 21.684814453125 29.7109375Q21.8056640625 29.6142578125 22.14404296875 29.58203125Q22.546875 29.53369140625 23.054443359375 29.453125Q23.56201171875 29.37255859375 24.085693359375 29.122802734375Q24.609375 28.873046875 25.060546875 28.34130859375L31.84423828125 20.41357421875L24.81884765625 10.7939453125Q24.416015625 10.1494140625 23.863636363636363 9.915771484375Q23.311257102272727 9.68212890625 22.767933238636363 9.6337890625Q22.224609375 9.58544921875 21.82177734375 9.55322265625Q21.4833984375 9.52099609375 21.362548828125 9.416259765625Q21.24169921875 9.3115234375 21.24169921875 8.95703125Q21.24169921875 8.77978515625 21.38671875 8.45751953125Q21.53173828125 8.13525390625 21.78955078125 8.13525390625H32.983073535527566Q33.26220703125 8.13525390625 33.399169921875 8.45751953125Q33.5361328125 8.77978515625 33.5361328125 8.95703125Q33.5361328125 9.48876953125 33.00439453125 9.55322265625Q31.58642578125 9.61767578125 31.111083984375 9.74658203125Q30.6357421875 9.87548828125 30.6357421875 10.2138671875Q30.6357421875 10.29443359375 30.71630859375 10.42333984375L35.45361328125 16.96533203125L40.1748046875 10.74560546875Q40.28759765625 10.592145647321427 40.28759765625 10.42333984375Q40.28759765625 10.052734375 39.715576171875 9.8271484375Q39.1435546875 9.6015625 38.2734375 9.55322265625Q37.74169921875 9.48876953125 37.74169921875 8.95703125Q37.74169921875 8.77978515625 37.878662109375 8.45751953125Q38.015625 8.13525390625 38.28955078125 8.13525390625H45.62109375Q45.89501953125 8.13525390625 46.031982421875 8.45751953125Q46.1689453125 8.77978515625 46.1689453125 8.95703125Q46.1689453125 9.3115234375 46.048095703125 9.416259765625Q45.92724609375 9.52099609375 45.5888671875 9.55322265625Q45.2021484375 9.58544921875 44.694580078125 9.641845703125Q44.18701171875 9.6982421875 43.663330078125 9.93994140625Q43.1396484375 10.181640625 42.67236328125 10.7939453125L36.42041015625 18.3349609375L43.96142578125 28.34130859375Q44.38037109375 28.98583984375 44.90617290296053 29.219482421875Q45.431974712171055 29.453125 45.95777652138158 29.493408203125Q46.48357833059211 29.53369140625 46.8779296875 29.58203125Q47.21630859375 29.6142578125 47.337158203125 29.7109375Q47.4580078125 29.8076171875 47.4580078125 30.17822265625Q47.4580078125 30.35546875 47.321044921875 30.677734375Q47.18408203125 31.0 46.91015625 31.0H35.55029296875Q35.2763671875 31.0 35.139404296875 30.677734375Q35.00244140625 30.35546875 35.00244140625 30.17822265625Q35.00244140625 29.646484375 35.5341796875 29.58203125Q36.6298828125 29.6142578125 37.3388671875 29.477294921875Q38.0478515625 29.34033203125 38.0478515625 29.08251953125Q38.0478515625 28.82470703125 37.6611328125 28.2607421875L32.7626953125 21.654296875L27.59033203125 28.3896484375Q27.49365234375 28.53208984375 27.49365234375 28.66357421875Q27.49365234375 29.05029296875 28.1865234375 29.2919921875Q28.87939453125 29.53369140625 29.81396484375 29.58203125Q30.345703125 29.646484375 30.345703125 30.17822265625Q30.345703125 30.35546875 30.208740234375 30.677734375Q30.07177734375 31.0 29.7978515625 31.0Z"/><rect x="3" y="36" width="40" height="1.1" fill="url(#vxl1)"/></svg><b id="apptitle"></b><span class="who" id="who"></span><button class="btn sm ghost" id="out">로그아웃</button></div></header>
+  <main class="wrap" id="main"></main>
+</div>
+
+<div id="pl" role="dialog" aria-modal="true"><div class="pb"><div class="pv" id="pv"></div><div class="pt"><div><b id="ptt"></b><br><small id="pts"></small></div><span class="sp"></span><span id="plink"></span><button class="btn sm" id="pc">닫기</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+var cfg={"apiKey":"AIzaSyDKUS5Au370DE5IZqCsdKnGEpBFSlNSH6w","authDomain":"blackx-mathematics.firebaseapp.com","projectId":"blackx-mathematics","storageBucket":"blackx-mathematics.firebasestorage.app","messagingSenderId":"632639368253","appId":"1:632639368253:web:e800bc144ed0c2ce874e54"};
+firebase.initializeApp(cfg);var auth=firebase.auth(),fs=firebase.firestore(),TS=function(){return firebase.firestore.FieldValue.serverTimestamp()};
+var OWNERS=['dbs6109@gmail.com','blackxmathematics@gmail.com'],MAILDOM='@members.blackx-mathematics.firebaseapp.com';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var ROLE={student:'학생',parent:'학부모',teacher:'선생님'},ROLEI={student:'🎓',parent:'👪',teacher:'🧑‍🏫'};
+var GRADES=['초1','초2','초3','초4','초5','초6','중1','중2','중3','고1','고2','고3'];
+$('#j-grade').innerHTML+=GRADES.map(function(g){return '<option>'+g+'</option>'}).join('');
+var JROLE='',GUSER=null,BUSY=false;
+function err(m){$('#err').textContent=m||''}
+function seg(k){$$('[data-seg]').forEach(function(b){b.classList.toggle('on',b.dataset.seg===k)});$('#f-in').classList.toggle('hide',k!=='in');$('#f-join').classList.toggle('hide',k!=='join');$('#atitle').textContent=k==='in'?'로그인':'회원가입';err('')}
+$$('[data-seg]').forEach(function(b){b.onclick=function(){seg(b.dataset.seg)}});
+if(location.hash==='#join')seg('join');
+$$('[data-role]').forEach(function(b){b.onclick=function(){JROLE=b.dataset.role;$$('[data-role]').forEach(function(x){x.classList.toggle('on',x===b)});$('#jf').classList.remove('hide');
+  $$('[data-for]').forEach(function(d){d.classList.toggle('hide',d.dataset.for!==JROLE)});
+  $('#l-name').textContent=JROLE==='parent'?'학부모 성함':JROLE==='teacher'?'선생님 성함':'학생 이름';
+  $('#l-phone').innerHTML=JROLE==='student'?'학부모 연락처 <small>(선택)</small>':'연락처';err('')}});
+$('#j-phone').oninput=function(){var d=this.value.replace(/\D/g,'').slice(0,11);this.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)};
+function gProv(){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p}
+function gSign(){return auth.signInWithPopup(gProv()).catch(function(e){if(e&&/popup-blocked|operation-not-supported/.test(e.code||'')){try{sessionStorage.setItem('vx-join',JSON.stringify(form()))}catch(_){}return auth.signInWithRedirect(gProv())}throw e})}
+$('#g-in').onclick=function(){err('');gSign().catch(function(e){if(!/cancelled|closed/.test(e.code||''))err('구글 로그인에 실패했어요. 다시 해 주세요.')})};
+$('#f-in').onsubmit=function(e){e.preventDefault();var id=$('#uid').value.trim(),pw=$('#upw').value;err('');if(!id||!pw){err('아이디와 비밀번호를 넣어 주세요.');return}
+  var b=$('#b-in');b.disabled=true;b.textContent='확인 중…';
+  fs.doc('logins/'+id.toLowerCase()).get().then(function(d){if(!d.exists)throw {code:'noid'};return auth.signInWithEmailAndPassword(d.data().email,pw)})
+  .catch(function(e){err(e&&e.code==='noid'?'없는 아이디예요. 회원가입을 먼저 해 주세요.':/too-many/.test(e&&e.code||'')?'여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.':'아이디나 비밀번호가 맞지 않아요.')})
+  .finally(function(){b.disabled=false;b.textContent='로그인'})};
+function form(){return {role:JROLE,name:$('#j-name').value.trim(),grade:$('#j-grade').value,child:$('#j-child').value.trim(),acad:$('#j-acad').value,phone:$('#j-phone').value.trim()}}
+function check(f){if(!f.role)return '학생 · 학부모 · 선생님 중에서 골라 주세요.';if(!f.name)return '이름을 적어 주세요.';if(f.role==='student'&&!f.grade)return '학년을 골라 주세요.';if(f.role==='parent'&&!f.child)return '자녀 이름과 학년을 적어 주세요.';if(f.role!=='student'&&f.phone.replace(/\D/g,'').length<9)return '연락처를 적어 주세요.';if(f.phone&&f.phone.replace(/\D/g,'').length<9)return '연락처를 확인해 주세요.';return ''}
+function userDoc(f,u,method,loginId){var o={role:f.role,status:'pending',name:f.name,phone:f.phone||'',method:method,email:u.email,at:TS()};
+  if(f.role==='student')o.grade=f.grade;if(f.role==='parent')o.child=f.child;if(f.role==='teacher')o.acad=f.acad;if(loginId)o.loginId=loginId;return o}
+$('#g-join').onclick=function(){var f=form(),m=check(f);if(m){err(m);return}err('');BUSY=true;gSign().then(function(r){if(r&&r.user)return joinGoogle(r.user,f);BUSY=false}).catch(function(e){BUSY=false;if(!/cancelled|closed/.test(e.code||''))err('구글 가입에 실패했어요. 다시 해 주세요.')})};
+function joinGoogle(u,f){BUSY=true;return fs.doc('users/'+u.uid).get().then(function(d){if(d.exists){BUSY=false;return route(u)}return fs.doc('users/'+u.uid).set(userDoc(f,u,'google')).then(function(){BUSY=false;return route(u)})}).catch(function(){BUSY=false;err('가입하지 못했어요. 다시 해 주세요.')})}
+$('#f-join').onsubmit=function(e){e.preventDefault();var f=form(),m=check(f);if(m){err(m);return}
+  if(GUSER){joinGoogle(GUSER,f);return}
+  var id=$('#j-uid').value.trim(),pw=$('#j-pw').value;
+  if(!/^[가-힣A-Za-z0-9_-]{2,20}$/.test(id)){err('아이디는 2~20자의 한글·영문·숫자로 만들어 주세요.');return}
+  if(pw.length<6){err('비밀번호는 6자 이상으로 해 주세요.');return}if(pw!==$('#j-pw2').value){err('비밀번호 확인이 달라요.');return}
+  err('');var b=$('#b-join');b.disabled=true;b.textContent='가입하는 중…';BUSY=true;var key=id.toLowerCase(),U=null;
+  fs.doc('logins/'+key).get().then(function(d){if(d.exists)throw {code:'taken'};
+    var em='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+MAILDOM;return auth.createUserWithEmailAndPassword(em,pw)})
+  .then(function(c){U=c.user;return fs.doc('logins/'+key).set({email:U.email,uid:U.uid})})
+  .then(function(){return fs.doc('users/'+U.uid).set(userDoc(f,U,'id',id))})
+  .then(function(){BUSY=false;route(U)})
+  .catch(function(e){BUSY=false;if(U&&e.code!=='taken'){var u2=U;U=null;u2.delete().catch(function(){});}
+    err(e&&e.code==='taken'||/permission/.test(e&&e.code||'')?'이미 있는 아이디예요. 다른 아이디로 해 주세요.':/weak-password/.test(e&&e.code||'')?'비밀번호를 더 길게 해 주세요.':'가입하지 못했어요. 다시 해 주세요.')})
+  .finally(function(){b.disabled=false;b.textContent='가입 신청하기'})};
+function wait(html){$('#atitle').textContent='';$('#box-main').classList.add('hide');var w=$('#box-wait');w.classList.remove('hide');w.innerHTML=html;var o=w.querySelector('[data-out]');if(o)o.onclick=function(){auth.signOut()}}
+function route(u){if(BUSY)return;var em=(u.email||'').toLowerCase();
+  if(OWNERS.indexOf(em)>=0){location.replace('admin');return}
+  return fs.doc('users/'+u.uid).get().then(function(d){
+    if(!d.exists){if(u.email&&!/@members\./.test(u.email)){GUSER=u;var p=null;try{p=JSON.parse(sessionStorage.getItem('vx-join')||'null');sessionStorage.removeItem('vx-join')}catch(_){}
+        if(p&&p.role){return joinGoogle(u,p)}
+        seg('join');$$('.seg,#j-id').forEach(function(x){x.classList.add('hide')});$('#j-g').classList.remove('hide');$('#j-gmail').innerHTML='<b>'+esc(u.email)+'</b> 계정으로 가입해요. <a href="#" id="j-other">다른 계정</a>';$('#j-other').onclick=function(e){e.preventDefault();auth.signOut()};err('');$('#atitle').textContent='처음 오셨네요';return}
+      wait('<div class="ic">⚠️</div><h2>가입 정보가 없어요</h2><p>학원에 문의해 주세요.</p><button class="btn ghost" data-out>로그아웃</button>');return}
+    var M=d.data();
+    if(M.status==='pending'){wait('<div class="ic">⏳</div><h2>승인을 기다리고 있어요</h2><p>학원에서 확인하면 바로 이용할 수 있어요.<br>승인 뒤에 다시 로그인해 주세요.</p><div class="kv"><div><span>구분</span>'+ROLE[M.role]+'</div><div><span>이름</span>'+esc(M.name)+'</div><div><span>로그인</span>'+esc(M.loginId||M.email)+'</div></div><button class="btn ghost" data-out>로그아웃</button>');return}
+    if(M.status!=='ok'){wait('<div class="ic">🔒</div><h2>사용이 멈춘 계정이에요</h2><p>학원에 문의해 주세요.</p><button class="btn ghost" data-out>로그아웃</button>');return}
+    if(M.role==='teacher'){location.replace('admin');return}
+    $('#auth').style.display='none';$('#app').style.display='block';$('#who').textContent=M.name+(M.role==='parent'?' 학부모님':'');
+    if(M.role==='student')studentView(M);else parentView(M)
+  }).catch(function(){err('불러오지 못했어요. 새로고침해 주세요.')})}
+$('#out').onclick=function(){auth.signOut()};
+auth.onAuthStateChanged(function(u){if(!u){GUSER=null;$('#app').style.display='none';$('#auth').style.display='grid';$('#box-wait').classList.add('hide');$('#box-main').classList.remove('hide');$('#atitle').textContent=$('[data-seg=join]').classList.contains('on')?'회원가입':'로그인';$$('.seg,#j-id').forEach(function(x){x.classList.remove('hide')});$('#j-g').classList.add('hide');return}route(u)});
+
+/* ---------- 학생: 강의 ---------- */
+var LECS=[],TAB='all',SEEN={};try{SEEN=JSON.parse(localStorage.getItem('vx_seen')||'{}')}catch(_){}
+function ytId(u){u=String(u||'');var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:'')}
+function studentView(M){$('#apptitle').textContent='강의실';
+  $('#main').innerHTML='<div class="hi"><h2>'+esc(M.name)+' 학생, 반가워요</h2><p>내 반 강의만 보여요. 다시 보고 싶은 단원을 골라 보세요.</p></div><div class="bar"><input class="in" id="q" placeholder="강의 찾기 (예: 일차방정식, 3단원)"><div class="tabs" id="tabs"></div></div><div id="list"><div class="empty">불러오는 중…</div></div>';
+  $('#q').oninput=draw;
+  fs.collection('lectures').get().then(function(q){LECS=[];q.forEach(function(x){var L=x.data();L.id=x.id;if(L.hidden)return;var t=L.targets||[];
+    if(t.indexOf('all')>=0||t.some(function(k){return (M.classIds||[]).indexOf(k)>=0||k==='g:'+M.grade||k==='a:'+M.academy}))LECS.push(L)});
+    LECS.sort(function(a,b){return (a.book||'').localeCompare(b.book||'','ko')||(a.unit||'').localeCompare(b.unit||'','ko',{numeric:true})||(a.title||'').localeCompare(b.title||'','ko',{numeric:true})});draw()})
+  .catch(function(){$('#list').innerHTML='<div class="empty">강의를 불러오지 못했어요.</div>'})}
+function draw(){var q=$('#q').value.trim().toLowerCase(),books={};LECS.forEach(function(L){books[L.book||'기타']=1});var bk=Object.keys(books);if(TAB!=='all'&&bk.indexOf(TAB)<0)TAB='all';
+  $('#tabs').innerHTML=bk.length>1?'<button data-t="all" class="'+(TAB==='all'?'on':'')+'">전체</button>'+bk.map(function(k){return '<button data-t="'+esc(k)+'" class="'+(TAB===k?'on':'')+'">'+esc(k)+'</button>'}).join(''):'';
+  $$('#tabs button').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;draw()}});
+  var L=LECS.filter(function(x){return (TAB==='all'||(x.book||'기타')===TAB)&&(!q||[x.title,x.unit,x.book,x.note].join(' ').toLowerCase().indexOf(q)>=0)});
+  if(!LECS.length){$('#list').innerHTML='<div class="empty">아직 올라온 강의가 없어요.<br>선생님이 강의를 올리면 여기에 보여요.</div>';return}
+  if(!L.length){$('#list').innerHTML='<div class="empty">찾는 강의가 없어요.</div>';return}
+  var h='',G={};L.forEach(function(x){(G[x.book||'기타']=G[x.book||'기타']||[]).push(x)});
+  Object.keys(G).forEach(function(k){h+='<div class="grp"><h3>'+esc(k)+' <small>'+G[k].length+'개</small></h3>';var cu=null;
+    G[k].forEach(function(x){if((x.unit||'')!==cu){if(cu!==null)h+='</div>';cu=x.unit||'';h+=(cu?'<div class="unit">'+esc(cu)+'</div>':'')+'<div class="grid">'}
+      h+='<button class="lv'+(SEEN[x.id]?' seen':'')+'" data-id="'+x.id+'"><div class="th" style="background-image:url(https://i.ytimg.com/vi/'+ytId(x.yt)+'/hqdefault.jpg)"></div><div class="tt"><b>'+esc(x.title)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div></button>'});
+    h+='</div></div>'});
+  $('#list').innerHTML=h;$$('.lv').forEach(function(b){b.onclick=function(){play(b.dataset.id)}})}
+function play(id){var L=LECS.filter(function(x){return x.id===id})[0];if(!L)return;
+  $('#pv').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ytId(L.yt)+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+esc(L.title)+'"></iframe>';
+  $('#ptt').textContent=L.title||'';$('#pts').textContent=[L.book,L.unit].filter(Boolean).join(' · ');
+  $('#plink').innerHTML=L.link&&/^https?:\/\//.test(L.link)?'<a class="btn sm" href="'+esc(L.link)+'" target="_blank" rel="noopener">자료 보기</a>':'';
+  $('#pl').classList.add('on');SEEN[id]=1;try{localStorage.setItem('vx_seen',JSON.stringify(SEEN))}catch(_){}}
+function closeP(){$('#pl').classList.remove('on');$('#pv').innerHTML='';draw()}
+$('#pc').onclick=closeP;$('#pl').onclick=function(e){if(e.target.id==='pl')closeP()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#pl').classList.contains('on'))closeP()});
+
+/* ---------- 학부모: 자녀 출결 · 성적 · 공지 ---------- */
+var PV={},KID=null,MON=null,NOTES=[];
+function ym(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+function md(s){var p=String(s||'').split('-');if(p.length<3)return s||'';var d=new Date(+p[0],+p[1]-1,+p[2]);return (+p[1])+'/'+(+p[2])+' ('+'일월화수목금토'[d.getDay()]+')'}
+function parentView(M){$('#apptitle').textContent='학부모 페이지';var sids=M.sids||[];
+  $('#main').innerHTML='<div class="hi"><h2>'+esc(M.name)+' 학부모님, 안녕하세요</h2><p>자녀의 출결과 성적, 학원 안내를 확인하실 수 있어요.</p></div><div class="bar"><div class="tabs" id="kids"></div></div><div id="pbody"><div class="empty">불러오는 중…</div></div>';
+  if(!sids.length){$('#pbody').innerHTML='<div class="empty">연결된 자녀가 없어요. 학원에 말씀해 주세요.</div>'}
+  Promise.all(sids.map(function(s){return fs.doc('pv/'+s).get().then(function(d){if(d.exists)PV[s]=d.data()}).catch(function(){})})
+    .concat([fs.collection('pnotices').get().then(function(q){NOTES=q.docs.map(function(d){var x=d.data();x.id=d.id;return x})}).catch(function(){NOTES=[]})]))
+  .then(function(){KID=sids.filter(function(s){return PV[s]})[0]||sids[0];MON=ym(new Date());pdraw()})}
+function pdraw(){var ks=Object.keys(PV);
+  $('#kids').innerHTML=ks.length>1?ks.map(function(s){return '<button data-k="'+s+'" class="'+(s===KID?'on':'')+'">'+esc(PV[s].name)+'</button>'}).join(''):'';
+  $$('#kids button').forEach(function(b){b.onclick=function(){KID=b.dataset.k;pdraw()}});
+  var P=PV[KID],h='';
+  if(!P)h+='<div class="card"><div class="empty">아직 정리된 자료가 없어요. 잠시 뒤 다시 확인해 주세요.</div></div>';
+  else{
+    var att=(P.att||[]).filter(function(a){return a.d.slice(0,7)===MON}),c={출석:0,지각:0,결석:0,조퇴:0};att.forEach(function(a){if(c[a.s]!=null)c[a.s]++});
+    var mm=MON.split('-');
+    h+='<div class="card"><h3>📅 출결<span class="r mo"><button data-mo="-1" aria-label="이전 달">‹</button>'+(+mm[0])+'년 '+(+mm[1])+'월<button data-mo="1" aria-label="다음 달">›</button></span></h3>'+
+      '<div class="kpi"><div><b>'+c.출석+'</b><span>출석</span></div><div class="y"><b>'+c.지각+'</b><span>지각</span></div><div class="r"><b>'+c.결석+'</b><span>결석</span></div><div><b>'+c.조퇴+'</b><span>조퇴</span></div></div>';
+    var odd=att.filter(function(a){return a.s!=='출석'});
+    h+=odd.length?'<div style="margin-top:10px">'+odd.map(function(a){return '<div class="ln"><span class="d">'+md(a.d)+'</span><span class="tag '+esc(a.s)+'">'+esc(a.s)+'</span><span>'+esc(a.c||'')+'</span></div>'}).join('')+'</div>':(att.length?'<p class="note" style="margin:10px 0 0">이번 달은 모두 출석했어요 👏</p>':'<p class="note" style="margin:10px 0 0">이 달 출결 기록이 없어요.</p>');
+    h+='</div>';
+    var sc=P.sc||[];
+    h+='<div class="card"><h3>📝 성적<span class="r">최근 '+sc.length+'건</span></h3>'+(sc.length?sc.map(function(x){var p=Math.max(0,Math.min(100,x.v/(x.m||100)*100));return '<div class="sc"><span class="d" style="color:var(--sub);font-size:13.5px">'+md(x.d)+'</span><div class="t"><b>'+esc(x.t)+'</b><small>'+esc([x.ty,x.c].filter(Boolean).join(' · '))+'</small><div class="bar2"><i style="width:'+p+'%"></i></div></div><div class="v"><b>'+esc(x.v)+'</b><small>/ '+esc(x.m||100)+(x.a!=null?' · 반 평균 '+esc(x.a):'')+'</small></div></div>'}).join(''):'<div class="empty" style="padding:20px">아직 성적 기록이 없어요.</div>')+'</div>';
+  }
+  var acad=P&&P.academy,N=NOTES.filter(function(n){return !n.hidden&&(!n.acad||n.acad==='all'||n.acad===acad)}).sort(function(a,b){return (b.d||'').localeCompare(a.d||'')});
+  h+='<div class="card"><h3>📢 공지 · 안내</h3>'+(N.length?N.map(function(n){return '<div class="nt"><b>'+esc(n.title)+'</b><small>'+md(n.d)+'</small><p>'+esc(n.body||'')+'</p></div>'}).join(''):'<div class="empty" style="padding:20px">새 공지가 없어요.</div>')+'</div>';
+  if(P&&P.upd)h+='<p class="upd">'+new Date(P.upd).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' 기준 자료예요.</p>';
+  $('#pbody').innerHTML=h;
+  $$('[data-mo]').forEach(function(b){b.onclick=function(){var p=MON.split('-'),d=new Date(+p[0],+p[1]-1+(+b.dataset.mo),1);if(d>new Date())return;MON=ym(d);pdraw()}})}
+})();
+</script>
+</body>
+</html>
