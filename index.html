@@ -86,9 +86,6 @@ section.sec{padding:84px 0}
 /* books */
 .books{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .bk{text-align:left}
-.bk .cv{aspect-ratio:420/594;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px rgba(40,30,20,.18),0 2px 6px rgba(40,30,20,.08);transform:translateZ(0);transition:transform .3s}
-.bk:hover .cv{transform:translateY(-6px)}
-.bk .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .bk h4{font-family:Gelasio,serif;font-size:24px;margin:20px 0 2px;letter-spacing:.04em}
 .bk .tl{font-size:14px;color:var(--gold);font-weight:700;margin:0 0 8px}
 .bk p{margin:0;color:var(--sub);font-size:15px}
@@ -129,11 +126,34 @@ footer .fr{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;al
  nav.mn.on{display:flex}.mtog{display:block}
  .lgm{position:static;box-shadow:none;margin-top:6px}
  .acads,.two,.flow,.books,.cform{grid-template-columns:1fr}
- .books{grid-template-columns:repeat(3,1fr);gap:12px}.bk h4{font-size:17px}.bk p{display:none}
+ .books{grid-template-columns:repeat(3,1fr);gap:12px}.bk h4{font-size:17px}.bk p{display:none}.books{grid-template-columns:1fr 1fr 1fr}.fan i{width:62%;margin-left:-31%}.peek{padding:6px 12px;font-size:12px;white-space:nowrap}.fan .cnt{display:none}
  .f{grid-template-columns:1fr}
  section.sec{padding:60px 0}.hero{padding:50px 0 40px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.fan{position:relative;aspect-ratio:1/1.02;margin-bottom:22px;cursor:pointer;outline:none;perspective:1400px}
+.fan i{position:absolute;left:50%;bottom:4%;width:54%;aspect-ratio:420/594;margin-left:-27%;border-radius:6px;background:#ddd center/cover no-repeat;box-shadow:0 10px 26px rgba(40,30,20,.22),0 1px 3px rgba(40,30,20,.12);transform-origin:50% 120%;transform:rotate(var(--r)) translateX(var(--x));transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.fan i:after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 7%,rgba(255,255,255,.06) 9%,rgba(0,0,0,0) 14%)}
+.fan:hover i,.fan:focus-visible i{transform:rotate(calc(var(--r)*1.3)) translateX(calc(var(--x)*1.35)) translateY(-6px)}
+.fan:hover i.top,.fan:focus-visible i.top{transform:rotate(0) translateY(-10px) scale(1.04);box-shadow:0 22px 44px rgba(40,30,20,.3)}
+.fan i.top{transform:rotate(0) translateY(-2px)}
+.fan .cnt{position:absolute;right:6%;top:4%;font-size:12px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;z-index:30}
+.bk h4{position:relative;z-index:25}.peek{margin-top:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);font-family:inherit}
+.peek:hover{border-color:var(--gold);color:var(--gold)}
+.fb{position:fixed;inset:0;z-index:80;background:rgba(24,19,15,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.fb.on{display:flex}
+.fb-tt{color:#f3ead7;font-family:Gelasio,serif;font-size:22px;letter-spacing:.06em;margin-bottom:14px;text-align:center}
+.fb-tt small{display:block;font-family:inherit;font-size:13px;letter-spacing:0;color:#c9bca3;margin-top:2px}
+.fb-stage{perspective:2200px;height:min(74vh,calc((100vw - 140px)*1.414));aspect-ratio:420/594;position:relative}
+.fb-pg{position:absolute;inset:0;border-radius:4px 8px 8px 4px;background:#fff center/contain no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.45);transform-origin:0 50%;transition:transform .85s cubic-bezier(.45,.05,.25,1),box-shadow .85s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fb-pg:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 6%);pointer-events:none}
+.fb-pg.turned{transform:rotateY(-178deg);box-shadow:0 10px 20px rgba(0,0,0,.1)}
+.fb-ctl{display:flex;align-items:center;gap:16px;margin-top:16px;color:#e9dfca;font-size:14px;font-weight:600}
+.fb-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+.fb-ctl button:disabled{opacity:.3;cursor:default}
+.fb-x{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.fb-hint{color:#a99d86;font-size:12.5px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -193,9 +213,9 @@ footer .fr{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;al
 <section class="sec" id="books"><div class="wrap">
   <div class="sh rv"><div class="eyebrow">Black X Series</div><h2>개념에서 시험까지,<br>학원이 직접 만든 세 권</h2><p>블랙엑스의 수업은 학원이 직접 집필하고 디자인한 교재로 진행됩니다. 학년마다 개념 → 연산 → 시험 대비 순서로 이어집니다.</p></div>
   <div class="books">
-    <div class="bk rv"><div class="cv"><img src="cv_AURUM_m11.jpg" alt="AURUM 표지"></div><h4>AURUM</h4><div class="tl">개념을 아우르다 · 개념서</div><p>한 단원의 개념을 빠짐없이 정리하고, 확인문제와 유제로 바로 익힙니다.</p></div>
-    <div class="bk rv"><div class="cv"><img src="cv_DARUM_m21.jpg" alt="DARUM 표지"></div><h4>DARUM</h4><div class="tl">기본을 다루다 · 연산</div><p>꼭 필요한 계산을 충분한 반복으로 손에 익혀 실수를 줄입니다.</p></div>
-    <div class="bk rv"><div class="cv"><img src="cv_IRUM_m11.jpg" alt="IRUM 표지"></div><h4>IRUM</h4><div class="tl">목표를 이루다 · 시험 대비</div><p>시험에 나올 수 있는 의미 있는 유형을 모은 파이널 교재입니다.</p></div>
+    <div class="bk rv" data-bk="AURUM"><div class="fan" role="button" tabindex="0" aria-label="AURUM 넘겨보기"></div><h4>AURUM</h4><div class="tl">개념을 아우르다 · 개념서</div><p>한 단원의 개념을 빠짐없이 정리하고, 확인문제와 유제로 바로 익힙니다.</p><button class="peek" type="button">▶ 넘겨보기</button></div>
+    <div class="bk rv" data-bk="DARUM"><div class="fan" role="button" tabindex="0" aria-label="DARUM 넘겨보기"></div><h4>DARUM</h4><div class="tl">기본을 다루다 · 연산</div><p>꼭 필요한 계산을 충분한 반복으로 손에 익혀 실수를 줄입니다.</p><button class="peek" type="button">▶ 넘겨보기</button></div>
+    <div class="bk rv" data-bk="IRUM"><div class="fan" role="button" tabindex="0" aria-label="IRUM 넘겨보기"></div><h4>IRUM</h4><div class="tl">목표를 이루다 · 시험 대비</div><p>시험에 나올 수 있는 의미 있는 유형을 모은 파이널 교재입니다.</p><button class="peek" type="button">▶ 넘겨보기</button></div>
   </div>
   <p class="bnote rv">재원생은 로그인 후 교재 단원별 강의 영상을 다시 볼 수 있습니다.</p>
 </div></section>
@@ -274,6 +294,30 @@ $('#cf').onsubmit=function(e){e.preventDefault();out.className='fmsg';
   .then(function(){try{localStorage.setItem('vx_inq',Date.now())}catch(_){}$('#cf').reset();out.textContent='상담 신청이 접수됐어요. 확인 후 연락드릴게요.';out.classList.add('ok')})
   .catch(function(){out.textContent='보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';out.classList.add('err')})
   .finally(function(){b.disabled=false;b.textContent='상담 신청 보내기'})};
+})();
+</script>
+<div class="fb" id="fb" role="dialog" aria-modal="true" aria-label="교재 넘겨보기"><button class="fb-x" id="fbx" aria-label="닫기">✕</button><div class="fb-tt" id="fbt"></div><div class="fb-stage" id="fbs"></div><div class="fb-ctl"><button id="fbp" aria-label="이전 쪽">‹</button><span id="fbn"></span><button id="fbnx" aria-label="다음 쪽">›</button></div><div class="fb-hint">화면을 누르거나 옆으로 밀어 넘겨 보세요</div></div>
+<script>
+(function(){
+var G=['m11','m12','m21','m22','m31','m32','cm1','cm2'],GN={m11:'중1-1',m12:'중1-2',m21:'중2-1',m22:'중2-2',m31:'중3-1',m32:'중3-2',cm1:'공통수학1',cm2:'공통수학2'};
+var B={AURUM:{top:'m22',pages:['cv_AURUM_m22.jpg','pg_au_1.jpg','pg_au_2.jpg','pg_au_3.jpg','pg_au_4.jpg','pg_au_5.jpg'],sub:'중2-2 개념서 · 속지 일부'},
+DARUM:{top:'m21',pages:['cv_DARUM_m21.jpg','pg_da_1.jpg','pg_da_2.jpg','pg_da_3.jpg','pg_da_4.jpg','pg_da_5.jpg'],sub:'중2-1 연산 · 속지 일부'},
+IRUM:{top:'m11',pages:G.map(function(g){return 'cv_IRUM_'+g+'.jpg'}),sub:'학년별 시험 대비 교재'}};
+document.querySelectorAll('[data-bk]').forEach(function(el){var k=el.dataset.bk,cf=B[k],f=el.querySelector('.fan'),order=G.filter(function(g){return g!==cf.top}).concat([cf.top]),n=order.length,h='';
+  order.forEach(function(g,i){var top=g===cf.top,c=top?0:i-(n-2)/2;h+='<i class="'+(top?'top':'')+'" style="--r:'+(top?0:c*5)+'deg;--x:'+(top?0:c*5.5)+'%;z-index:'+(top?20:10-Math.abs(Math.round(c)))+';background-image:url(cv_'+k+'_'+g+'.jpg)" title="'+k+' '+GN[g]+'"></i>'});
+  f.innerHTML=h+'<span class="cnt">'+n+'권</span>';
+  var go=function(){open(k)};f.onclick=go;f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};el.querySelector('.peek').onclick=go});
+var fb=document.getElementById('fb'),st=document.getElementById('fbs'),P=[],cur=0,K='';
+function open(k){K=k;var cf=B[k];document.getElementById('fbt').innerHTML=k+'<small>'+cf.sub+'</small>';
+  st.innerHTML=cf.pages.map(function(u,i){return '<div class="fb-pg" style="background-image:url('+u+');z-index:'+(100-i)+'"></div>'}).join('');P=[].slice.call(st.children);cur=0;upd();fb.classList.add('on');document.body.style.overflow='hidden'}
+function upd(){P.forEach(function(p,i){p.classList.toggle('turned',i<cur)});document.getElementById('fbn').textContent=(cur+1)+' / '+P.length;document.getElementById('fbp').disabled=cur===0;document.getElementById('fbnx').disabled=cur>=P.length-1}
+function nx(){if(cur<P.length-1){cur++;upd()}}function pv(){if(cur>0){cur--;upd()}}
+function close(){fb.classList.remove('on');document.body.style.overflow='';st.innerHTML=''}
+document.getElementById('fbnx').onclick=nx;document.getElementById('fbp').onclick=pv;document.getElementById('fbx').onclick=close;
+st.onclick=function(e){var r=st.getBoundingClientRect();(e.clientX-r.left<r.width*0.3)?pv():nx()};
+fb.onclick=function(e){if(e.target===fb)close()};
+document.addEventListener('keydown',function(e){if(!fb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft')pv()});
+var sx=null;st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){d<0?nx():pv();e.preventDefault()}sx=null});
 })();
 </script>
 </body>
