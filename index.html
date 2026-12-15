@@ -300,9 +300,9 @@ $('#cf').onsubmit=function(e){e.preventDefault();out.className='fmsg';
 <script>
 (function(){
 var G=['m11','m12','m21','m22','m31','m32','cm1','cm2'],GN={m11:'중1-1',m12:'중1-2',m21:'중2-1',m22:'중2-2',m31:'중3-1',m32:'중3-2',cm1:'공통수학1',cm2:'공통수학2'};
-var B={AURUM:{top:'m22',pages:['cv_AURUM_m22.jpg','pg_au_1.jpg','pg_au_2.jpg','pg_au_3.jpg','pg_au_4.jpg','pg_au_5.jpg','bk_au.jpg'],sub:'중2-2 개념서 · 속지 일부'},
-DARUM:{top:'m21',pages:['cv_DARUM_m21.jpg','pg_da_1.jpg','pg_da_2.jpg','pg_da_3.jpg','pg_da_4.jpg','pg_da_5.jpg','bk_da.jpg'],sub:'중2-1 연산 · 속지 일부'},
-IRUM:{top:'m11',pages:G.map(function(g){return 'cv_IRUM_'+g+'.jpg'}).concat(['bk_ir.jpg']),sub:'학년별 시험 대비 교재'}};
+var B={AURUM:{top:'m22',pages:['cv_AURUM_m22.jpg','pg_au_c.jpg','pg_au_y.jpg','bk_au.jpg'],sub:'중2-2 개념서 · 표지 · 개념 · 유제 · 뒷표지'},
+DARUM:{top:'m21',pages:['cv_DARUM_m21.jpg','pg_da_c.jpg','pg_da_y.jpg','bk_da.jpg'],sub:'중2-1 연산 · 표지 · 개념 · 연습 · 뒷표지'},
+IRUM:{top:'m11',pages:['cv_IRUM_m11.jpg','bk_ir.jpg'],sub:'중1-1 시험 대비 · 표지 · 뒷표지'}};
 var RB=['cm1','m11','m12','m21','m22','m31','m32','cm2'];
 document.querySelectorAll('[data-bk]').forEach(function(el){var k=el.dataset.bk,f=el.querySelector('.fan'),n=RB.length,h='';
   RB.forEach(function(g,i){var c=i-(n-1)/2,z=20-Math.floor(Math.abs(c))*2+(c<0?1:0);h+='<i style="--r:'+(c*5)+'deg;--x:'+(c*6)+'%;z-index:'+z+';background-image:url(cv_'+k+'_'+g+'.jpg)" title="'+k+' '+GN[g]+'"></i>'});
