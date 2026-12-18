@@ -2209,30 +2209,41 @@ html.dark .sch-h{background:#35302a}html.dark table.sct th{background:#2c2a27}ht
 .sltg label{display:inline-flex;gap:4px;align-items:center;font-size:13px;cursor:pointer}
 .sacc{display:grid}.sa{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line)}.sa:last-child{border:0}
 .accbox{display:grid;gap:8px;margin:12px 0;padding:14px;border-radius:12px;background:#f6f1e7}.accbox div{display:flex;gap:12px;align-items:baseline}.accbox span{width:64px;color:var(--sub);font-size:13px}.accbox b{font-size:17px;letter-spacing:.02em;word-break:break-all}
-.fee-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.fee-kpi div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.fee-kpi span{display:block;font-size:12px;color:var(--sub)}.fee-kpi b{font-size:18px}.fee-kpi small{font-size:12px;color:var(--sub);font-weight:600}.fee-kpi .warn b{color:#c0392b}.fee-kpi .ok b{color:#2f7a3d}
-.fee-only{display:inline-flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;cursor:pointer}
-.fee-card{padding:0;overflow:hidden}.fee-wrap{overflow:auto;max-height:68vh}
-table.fxt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;min-width:980px}
-table.fxt th{position:sticky;top:0;background:var(--bg,#f7f4ee);z-index:2;font-weight:700;padding:8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
-table.fxt th.now{color:#b8913a}
-table.fxt td{border-bottom:1px solid var(--line);padding:0;height:34px;text-align:center;white-space:nowrap}
-table.fxt .fst{position:sticky;left:0;background:var(--card,#fff);z-index:1;width:44px;text-align:left;padding-left:12px}table.fxt th.fst{z-index:3}
-table.fxt .fst2{left:56px;width:76px;border-right:1px solid var(--line)}
-table.fxt td.fg{color:var(--sub);font-weight:700;font-size:12px}table.fxt td.fn{font-weight:700}table.fxt td.fn small{color:#c0392b;font-weight:600}
-table.fxt td.fc{cursor:pointer;position:relative;min-width:52px;transition:background .15s}table.fxt td.fc:hover{background:#f3ecdd}
-table.fxt td.fc.now{box-shadow:inset 2px 0 0 #e2c27a,inset -2px 0 0 #e2c27a}
-table.fxt td.paid{background:#eef5ec}table.fxt td.paid b{color:#2f6a39}
-table.fxt td.due span{color:#c0392b;font-size:11px;font-weight:700;opacity:.8}table.fxt td.due{background:#fdf1ef}
+.fee-grs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fee-grs button{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:6px 14px;font:700 13px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}.fee-grs button span{color:var(--sub);font-weight:600;margin-left:2px}.fee-grs button.on{background:#2b241c;border-color:#2b241c;color:#fff}.fee-grs button.on span{color:#e2c27a}
+.fee-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.fee-kpi div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.fee-kpi span{display:block;font-size:12px;color:var(--sub)}.fee-kpi b{font-size:18px}.fee-kpi small{font-size:12px;color:var(--sub);font-weight:600}
+.fee-lay{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}.fee-main{min-width:0}
+.fee-card{padding:0;overflow:hidden;margin-bottom:12px}.fee-wrap{overflow:auto;max-height:66vh}
+table.fxt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;min-width:820px}
+table.fxt th{position:sticky;top:0;background:#f7f4ee;z-index:2;font-weight:700;padding:9px 4px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--sub)}
+table.fxt th.now{color:#9a7424;background:#f6ecd4}
+table.fxt td{border-bottom:1px solid #eee9df;padding:0;height:36px;text-align:center;white-space:nowrap}
+table.fxt .fst{position:sticky;left:0;background:var(--card,#fff);z-index:1;min-width:82px;text-align:left;padding-left:14px;border-right:1px solid var(--line)}table.fxt th.fst{z-index:3;background:#f7f4ee}
+table.fxt td.fn{font-weight:700}table.fxt td.fn small{color:#c0392b;font-weight:600}
+table.fxt tr.fsec td{background:#30281f;color:#fff;text-align:left;padding:0 14px;height:30px;position:sticky;left:0}table.fxt tr.fsec b{color:#e2c27a;font-size:13.5px}table.fxt tr.fsec span{color:#cfc5b4;font-size:12px;margin-left:4px}
+table.fxt td.fc{cursor:pointer;position:relative;min-width:50px;transition:background .15s}table.fxt td.fc:hover{background:#f3ecdd}
+table.fxt td.fc.now{background:#fcf7ea}
+table.fxt td.paid{background:#eef5ec}table.fxt td.paid b{color:#2f6a39;font-size:12.5px}
+table.fxt td.miss::after{content:'·';color:#d8d0c2}
+table.fxt td.due{background:#fdf0ee}table.fxt td.due span{color:#c0392b;font-size:11.5px;font-weight:800}
 table.fxt .pm{font-style:normal;font-size:9.5px;font-weight:700;margin-left:3px;padding:0 3px;border-radius:4px;vertical-align:1px}table.fxt .pm.cd{background:#e3ecf8;color:#3b5f93}table.fxt .pm.ac{background:#f6ead2;color:#8a6400}
+table.fxt td u{position:absolute;left:3px;top:1px;text-decoration:none;font-size:8.5px;font-weight:800;color:#3b7d8c}
 table.fxt td em{position:absolute;right:2px;top:1px;font-style:normal;font-size:9px;font-weight:800;color:#b8913a}
 table.fxt .fsum{font-weight:700;padding:0 10px;background:#faf7f0}table.fxt tfoot td{font-weight:800;background:#f7f4ee;position:sticky;bottom:0}
 table.fxt tr.out td{opacity:.55}
-table.fxm{min-width:900px}table.fxm td{padding:0 6px}table.fxm td.fn{text-align:left;padding-left:12px;font-weight:700}table.fxm tr.ft td{font-weight:800;background:#faf7f0}
+.fee-more{padding:0}.fee-more summary{padding:12px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+table.fxm{min-width:760px}table.fxm td{padding:0 6px}table.fxm td.fn{text-align:left;padding-left:14px;font-weight:700}table.fxm tr.ft td{font-weight:800;background:#faf7f0}
+.fee-side{position:sticky;top:12px;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:14px;max-height:calc(100vh - 40px);overflow:auto}
+.fs-top{display:flex;align-items:center;gap:8px}.fs-top select{width:auto;padding:5px 8px}.fs-top b{font-size:15px}.fs-n{margin-left:auto;font-weight:800;font-size:15px;color:#2f7a3d}.fs-n.bad{color:#c0392b}
+.fs-bar{height:6px;border-radius:9px;background:#f2e3e0;margin:10px 0 4px;overflow:hidden}.fs-bar i{display:block;height:100%;background:#5a9a64;border-radius:9px}.fs-sub{font-size:11.5px;color:var(--sub);margin-bottom:8px}
+.fs-ok{padding:18px 0;text-align:center;font-weight:700;color:#2f7a3d}
+.fs-g,.fs-pre{border-top:1px solid #eee9df;padding:9px 0 4px}.fs-gh{font-weight:800;font-size:13px;margin-bottom:6px;cursor:pointer}.fs-gh span{display:inline-block;min-width:18px;text-align:center;background:#fdf0ee;color:#c0392b;border-radius:9px;font-size:11px;padding:1px 5px;margin-left:3px}
+.fs-ns{display:flex;flex-wrap:wrap;gap:5px}.fs-ns button{border:1px solid #f0d3ce;background:#fdf6f4;color:#8f2b20;border-radius:8px;padding:4px 9px;font:700 12.5px/1.2 inherit;font-family:inherit;cursor:pointer}.fs-ns button:hover{background:#f9e4e0}
+.fs-pre .fs-gh span{background:#e6f1e7;color:#2f6a39}.fs-ns button.ok{border-color:#cfe3d2;background:#f1f8f2;color:#2f6a39}
 .fe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fe-b{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fe-b[hidden]{display:none}.fe-h{font-weight:800;font-size:13.5px;margin-bottom:6px}
 .fe-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fe-r .in.sm{width:auto;flex:1;min-width:110px;padding:7px 10px;font-size:13.5px}.fe-r .fe-d{flex:0 0 150px}
 .seg2{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg2 button{border:0;background:#fff;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--sub);font-family:inherit}.seg2 button.on{background:#2b241c;color:#fff}
-html.dark .fee-kpi div,html.dark table.fxt .fst{background:#2a2826}html.dark table.fxt th,html.dark table.fxt tfoot td,html.dark table.fxt .fsum{background:#2f2c28}html.dark table.fxt td.paid{background:#263526}html.dark table.fxt td.due{background:#3a2826}html.dark .seg2 button{background:#2a2826}
-@media(max-width:760px){.fee-kpi{grid-template-columns:1fr 1fr}.fe{grid-template-columns:1fr}}
+html.dark .fee-kpi div,html.dark table.fxt .fst,html.dark .fee-side,html.dark .fee-grs button{background:#2a2826}html.dark table.fxt th,html.dark table.fxt th.fst,html.dark table.fxt tfoot td,html.dark table.fxt .fsum{background:#2f2c28}html.dark table.fxt td.paid{background:#263526}html.dark table.fxt td.due{background:#3a2826}html.dark table.fxt td.fc.now{background:#302b22}html.dark .fs-ns button{background:#3a2826;border-color:#5a3a34;color:#f0b8ad}html.dark .fs-ns button.ok{background:#263526;border-color:#35503a;color:#a9d6b0}html.dark .seg2 button{background:#2a2826}
+@media(max-width:1100px){.fee-lay{grid-template-columns:1fr}.fee-side{position:static;order:-1}}@media(max-width:760px){.fee-kpi{grid-template-columns:1fr 1fr}.fe{grid-template-columns:1fr}}
 .sbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#c0392b;color:#fff;font-size:11px;padding:0 5px;margin-left:3px}
 .smem{display:grid;gap:10px}.sm-r{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.sm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sm-h b{font-size:15px}
 .sm-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.sm-a .in.sm,.kpick .in.sm{width:auto;min-width:170px;padding:6px 10px;font-size:13px}.kpick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.kpick a{color:inherit;text-decoration:none;opacity:.6}
@@ -2417,7 +2428,7 @@ var NAV=[{g:'',items:[['today','home','홈']]},
  {g:'원장',admin:true,items:[['overview','chart','학원 현황'],['fees','won','원비 체크'],['site','globe','홈페이지']]},
  {g:'',items:[['settings','sliders','설정']]}];
 ICONS.won='<path d="M4 7l3 11 3-9 2 0 3 9 3-11"/><path d="M3 11h18M3 14h18"/>';ICONS.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/>';
-var HELP={fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐요.',['위 탭으로 베다·블랙엑스, 초등·중고등을 바꿔요.','칸을 누르면 그 달 수학·과학 원비와 교재비를 넣어요. 카드/계좌, 금액, 결제일, 교재명.','지난 달까지 원비가 없으면 「미납」으로 빨갛게 보여요.','「엑셀로 받기」로 지금 보는 표를 내려받을 수 있어요.']],site:['홈페이지','홈페이지 상담 신청, 회원 가입 승인, 학생 강의, 학부모 공지, 홈페이지 정보를 관리해요.',['<b>상담 신청</b> — 홈페이지에서 들어온 신청이에요. 연락한 뒤 「연락 완료」, 끝나면 지워 주세요.','<b>강의</b> — 유튜브에 「일부 공개」로 올린 영상 링크를 붙이고, 볼 수 있는 반·학년을 골라요.','<b>회원</b> — 학생·학부모·선생님이 가입하면 여기에 떠요. 학생은 명단의 학생, 학부모는 자녀, 선생님은 이름을 고르고 승인해요.','<b>학부모 공지</b> — 승인된 학부모님 페이지에 보여요. 출결·성적은 선생님이 관리 페이지를 열 때 자동으로 정리돼요.','<b>홈페이지 정보</b> — 주소·전화·상담 시간·알림 띠를 바꾸면 바로 반영돼요.']],
+var HELP={fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐요.',['위 탭으로 베다·블랙엑스, 초등·중고등을 바꿔요.','칸을 누르면 그 달 수학·과학 원비와 교재비를 넣어요. 카드/계좌, 금액, 결제일, 교재명.','매월 1일 납부 기준이에요. 이번 달 1일이 지났는데 원비가 없으면 「미납」으로 보이고, 오른쪽에 학년별로 모여요.','다음 달 원비를 미리 받으면 그 다음 달 칸에 넣어요. 1일 전에 낸 건 「선납」으로 보여요.','학년 버튼으로 한 학년만 볼 수 있어요.','「엑셀로 받기」로 지금 보는 표를 내려받을 수 있어요.']],site:['홈페이지','홈페이지 상담 신청, 회원 가입 승인, 학생 강의, 학부모 공지, 홈페이지 정보를 관리해요.',['<b>상담 신청</b> — 홈페이지에서 들어온 신청이에요. 연락한 뒤 「연락 완료」, 끝나면 지워 주세요.','<b>강의</b> — 유튜브에 「일부 공개」로 올린 영상 링크를 붙이고, 볼 수 있는 반·학년을 골라요.','<b>회원</b> — 학생·학부모·선생님이 가입하면 여기에 떠요. 학생은 명단의 학생, 학부모는 자녀, 선생님은 이름을 고르고 승인해요.','<b>학부모 공지</b> — 승인된 학부모님 페이지에 보여요. 출결·성적은 선생님이 관리 페이지를 열 때 자동으로 정리돼요.','<b>홈페이지 정보</b> — 주소·전화·상담 시간·알림 띠를 바꾸면 바로 반영돼요.']],
 
  today:['홈','오늘 해야 할 일을 한 화면에 모아 보여 줘요.',['<b>요약 카드</b> — 오늘 출결 입력 현황, 결석, 내 할 일, 이번 주 일정. 카드를 누르면 그 페이지로 가요.','<b>지금·다음 수업</b> — 내 수업 기준으로 남은 시간이 1분마다 바뀌어요.','<b>공지·할 일</b> — 확인했어요/완료를 바로 누를 수 있어요. 관리자는 「모두 완료」도 가능해요.','<b>생일</b> — 베다·블랙엑스 초등만 보여요. 🎁 선물 증정을 누르면 줬는지 기록돼요.']],
  tt:['시간표','블랙엑스 2027·2026과 베다 시간표를 봐요.',['위 탭으로 시간표를 바꿔요.','칸을 끌어서 옮기고, 빈 칸을 누르면 반을 넣어요.','출결 화면의 오늘 수업 목록은 이 시간표를 따라가요.']],
@@ -3797,52 +3808,72 @@ after.site=function(){
 };
 
 /* ---------- 원비 체크 (사이트 전용 · 관리자) ---------- */
-var FEE={y:new Date().getFullYear(),g:'bx-mid',q:'',only:false,data:{},ld:{},busy:false};
+var FEE={y:new Date().getFullYear(),g:'bx-mid',gr:'',q:'',pm:0,data:{},ld:false,busy:false};
 var FEE_G=[['veda-el','베다 초등'],['veda-mid','베다 중고등'],['bx-el','블랙엑스 초등'],['bx-mid','블랙엑스 중고등']];
 var FEE_K=[['mt','수학 원비'],['mb','수학 교재비'],['st','과학 원비'],['sb','과학 교재비']];
+var FEE_M=[1,2,3,4,5,6,7,8,9,10,11,12];
 function feeGrp(s){var a=(s.academy||'블랙엑스')==='베다'?'veda':'bx';return a+'-'+(/^초/.test(s.grade||'')?'el':'mid')}
-function feeLoad(y,force){if(FEE.busy||(FEE.ld[y]&&!force))return;FEE.busy=true;
-  __vx.fs.collection('fees').get().then(function(q){var D={};q.docs.forEach(function(d){var x=d.data();if(+x.y===+y)D[x.sid]=x});FEE.data[y]=D;FEE.ld[y]=true;FEE.busy=false;if(view==='fees')render()})
+function feeLoad(force){if(FEE.busy||(FEE.ld&&!force))return;FEE.busy=true;
+  __vx.fs.collection('fees').get().then(function(q){var D={};q.docs.forEach(function(d){var x=d.data(),y=+x.y;(D[y]=D[y]||{})[x.sid]=x});FEE.data=D;FEE.ld=true;FEE.busy=false;if(view==='fees')render()})
   .catch(function(e){FEE.busy=false;console.error(e);toast('원비 자료를 불러오지 못했어요')})}
-function feeCell(y,sid,m){var D=(FEE.data[y]||{})[sid];return D&&D.m&&D.m[m]||null}
+function feeCell(y,sid,m){if(m<1){y--;m=12}if(m>12){y++;m=1}var D=(FEE.data[y]||{})[sid];return D&&D.m&&D.m[m]||null}
 function feeSum(c,which){var t=0;if(!c)return 0;FEE_K.forEach(function(k){if(c[k[0]]&&c[k[0]].a&&(!which||(which==='t'?k[0][1]==='t':k[0][1]==='b')))t+=+c[k[0]].a||0});return t}
 function fwon(n){n=+n||0;return n.toLocaleString('ko-KR')}
 function fman(n){n=+n||0;if(!n)return '';return n%10000===0?(n/10000)+'만':(Math.round(n/1000)/10)+'만'}
-function feeStudents(){var y=FEE.y,D=FEE.data[y]||{},L=Object.keys(S.students).filter(function(id){var s=stu(id);if(!s)return false;if(feeGrp(s)!==FEE.g)return false;return s.status!=='퇴원'||D[id]});
-  if(FEE.q)L=L.filter(function(id){return stu(id).name.indexOf(FEE.q)>=0});
-  var cm=new Date().getMonth()+1;if(FEE.only&&y===new Date().getFullYear())L=L.filter(function(id){return !feeSum(feeCell(y,id,cm),'t')});
+function feeEarly(c,y,m){var x=c&&(c.mt||c.st);if(!x||!x.d)return false;return x.d<y+'-'+(m<10?'0':'')+m+'-01'}
+/* 매월 1일 납부: 그 달 1일이 지났는데 원비가 없으면 미납 */
+function feeDueM(y){var n=new Date(),cy=n.getFullYear();return y<cy?12:y>cy?0:n.getMonth()+1}
+function feeAll(){var y=FEE.y,D=FEE.data[y]||{};return Object.keys(S.students).filter(function(id){var s=stu(id);return s&&feeGrp(s)===FEE.g&&(s.status!=='퇴원'||D[id])})}
+function feeByGrade(L){var G={};L.forEach(function(id){var g=stu(id).grade||'기타';(G[g]=G[g]||[]).push(id)});var ks=Object.keys(G).sort(function(a,b){return gradeOrd(a)-gradeOrd(b)});ks.forEach(function(k){G[k].sort(function(a,b){return stu(a).name.localeCompare(stu(b).name,'ko')})});return {ks:ks,G:G}}
+function feeStudents(){var L=feeAll();if(FEE.gr)L=L.filter(function(id){return (stu(id).grade||'기타')===FEE.gr});if(FEE.q)L=L.filter(function(id){return stu(id).name.indexOf(FEE.q)>=0});
   return L.sort(function(a,b){var A=stu(a),B=stu(b);return gradeOrd(A.grade)-gradeOrd(B.grade)||A.name.localeCompare(B.name,'ko')})}
-V.fees=function(){var y=FEE.y;if(!FEE.ld[y]){feeLoad(y);return '<div class="card"><div class="empty">불러오는 중이에요…</div></div>'}
-  var now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1,L=feeStudents(),D=FEE.data[y]||{};
+V.fees=function(){if(!FEE.ld){feeLoad();return '<div class="card"><div class="empty">불러오는 중이에요…</div></div>'}
+  var y=FEE.y,cy=new Date().getFullYear(),dm=feeDueM(y),D=FEE.data[y]||{},all=feeAll(),BG=feeByGrade(all);
+  if(FEE.gr&&BG.ks.indexOf(FEE.gr)<0)FEE.gr='';
   var cnt={};Object.keys(S.students).forEach(function(id){var s=stu(id);if(s&&s.status!=='퇴원'){var g=feeGrp(s);cnt[g]=(cnt[g]||0)+1}});
   var h='<div class="toolbar"><div class="tabs2">'+FEE_G.map(function(g){return '<button data-fg="'+g[0]+'" class="'+(FEE.g===g[0]?'on':'')+'">'+g[1]+' <span class="muted">'+(cnt[g[0]]||0)+'</span></button>'}).join('')+'</div><span class="sp"></span>'+
-    '<select class="in sm" id="fy" style="width:auto">'+[cy-1,cy,cy+1].map(function(v){return '<option'+(v===y?' selected':'')+'>'+v+'</option>'}).join('')+'</select>'+
-    '<input class="in sm" id="fq" placeholder="이름 찾기" value="'+esc(FEE.q)+'" style="width:130px">'+
-    (y===cy?'<label class="fee-only"><input type="checkbox" id="fonly"'+(FEE.only?' checked':'')+'> '+cm+'월 미납만</label>':'')+
+    '<select class="in sm" id="fy" style="width:auto">'+[cy-1,cy,cy+1].map(function(v){return '<option value="'+v+'"'+(v===y?' selected':'')+'>'+v+'년</option>'}).join('')+'</select>'+
+    '<input class="in sm" id="fq" placeholder="이름 찾기" value="'+esc(FEE.q)+'" style="width:120px">'+
     '<button class="btn sm" id="fcsv">엑셀로 받기</button></div>';
-  // summary
-  var all=Object.keys(S.students).filter(function(id){var s=stu(id);return s&&feeGrp(s)===FEE.g&&(s.status!=='퇴원'||D[id])});
-  var yt=0,yb=0,card=0,acct=0,paidNow=0,act=0;all.forEach(function(id){for(var m=1;m<=12;m++){var c=feeCell(y,id,m);if(!c)continue;yt+=feeSum(c,'t');yb+=feeSum(c,'b');FEE_K.forEach(function(k){var x=c[k[0]];if(x&&x.a){if(x.p==='계좌')acct+=+x.a;else card+=+x.a}})}
-    var s=stu(id);if(s.status!=='퇴원'){act++;if(feeSum(feeCell(y,id,cm),'t'))paidNow++}});
-  h+='<div class="fee-kpi"><div><span>'+y+' 원비 합계</span><b>'+fwon(yt)+'원</b></div><div><span>교재비 합계</span><b>'+fwon(yb)+'원</b></div><div><span>카드 / 계좌</span><b>'+fwon(card)+' <small>/ '+fwon(acct)+'</small></b></div>'+(y===cy?'<div class="'+(paidNow<act?'warn':'ok')+'"><span>'+cm+'월 원비 납부</span><b>'+paidNow+' <small>/ '+act+'명</small></b></div>':'')+'</div>';
-  if(!L.length)return h+'<div class="card"><div class="empty">'+(FEE.only?'미납한 학생이 없어요 👏':'학생이 없어요')+'</div></div>';
-  var tot={};for(var m=1;m<=12;m++)tot[m]={t:0,b:0,c:0,a:0};var gt=0,gb=0;
-  h+='<div class="card fee-card"><div class="fee-wrap"><table class="fxt"><thead><tr><th class="fst">학년</th><th class="fst fst2">이름</th>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<th class="'+(y===cy&&m===cm?'now':'')+'">'+m+'월</th>'}).join('')+'<th class="fsum">원비</th><th class="fsum">교재비</th></tr></thead><tbody>';
-  var lastG='';
-  L.forEach(function(id){var s=stu(id),rt=0,rb=0;h+='<tr'+(s.status==='퇴원'?' class="out"':'')+'><td class="fst fg">'+(s.grade!==lastG?esc(s.grade||''):'')+'</td><td class="fst fst2 fn">'+esc(s.name)+(s.status==='퇴원'?' <small>퇴원</small>':'')+'</td>';lastG=s.grade;
-    for(var m=1;m<=12;m++){var c=feeCell(y,id,m),t=feeSum(c,'t'),b=feeSum(c,'b');rt+=t;rb+=b;tot[m].t+=t;tot[m].b+=b;
-      if(c)FEE_K.forEach(function(k){var x=c[k[0]];if(x&&x.a){if(x.p==='계좌')tot[m].a+=+x.a;else tot[m].c+=+x.a}});
-      var past=y<cy||(y===cy&&m<=cm),cls2=t?'paid':(past&&s.status!=='퇴원'?'due':''),pm=c&&(c.mt||c.st)?((c.mt||c.st).p==='계좌'?'계':'카'):'';
-      var tip=c?FEE_K.filter(function(k){return c[k[0]]&&c[k[0]].a}).map(function(k){var x=c[k[0]];return k[1]+' '+fwon(x.a)+'원 · '+(x.p||'')+(x.d?' · '+x.d:'')+(x.n?' · '+x.n:'')}).join('\n'):'';
-      h+='<td class="fc '+cls2+(y===cy&&m===cm?' now':'')+'" data-fc="'+id+'|'+m+'" title="'+esc(tip)+'">'+(t?'<b>'+fman(t)+'</b><i class="pm '+(pm==='계'?'ac':'cd')+'">'+pm+'</i>':(cls2==='due'?'<span>미납</span>':''))+(b?'<em>교</em>':'')+'</td>'}
-    gt+=rt;gb+=rb;h+='<td class="fsum">'+(rt?fwon(rt):'')+'</td><td class="fsum">'+(rb?fwon(rb):'')+'</td></tr>'});
-  h+='</tbody><tfoot><tr><td class="fst" colspan="2" style="position:sticky;left:0">월 합계</td>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){var T=tot[m];return '<td title="카드 '+fwon(T.c)+'원 · 계좌 '+fwon(T.a)+'원">'+(T.t+T.b?fman(T.t+T.b):'')+'</td>'}).join('')+'<td class="fsum">'+fwon(gt)+'</td><td class="fsum">'+fwon(gb)+'</td></tr></tfoot></table></div></div>';
-  // monthly breakdown
-  h+='<div class="card"><div class="card-h"><h3>월별 결제 합계</h3><span class="r">원비 + 교재비</span></div><div class="fee-wrap"><table class="fxt fxm"><thead><tr><th></th>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<th>'+m+'월</th>'}).join('')+'</tr></thead><tbody>'+
-    [['카드','c'],['계좌','a']].map(function(r){return '<tr><td class="fn">'+r[0]+'</td>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<td>'+(tot[m][r[1]]?fwon(tot[m][r[1]]):'')+'</td>'}).join('')+'</tr>'}).join('')+
-    '<tr class="ft"><td class="fn">합계</td>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){var v=tot[m].c+tot[m].a;return '<td>'+(v?fwon(v):'')+'</td>'}).join('')+'</tr></tbody></table></div></div>';
-  return h+'<div class="hint">칸을 누르면 그 달 결제를 넣거나 고칠 수 있어요. 금액은 「만」 단위로 줄여 보이고, 칸에 마우스를 올리면 자세히 보여요. 「교」는 교재비가 있다는 뜻이에요.</div>'};
-function feeEdit(sid,m){var y=FEE.y,s=stu(sid),c=JSON.parse(JSON.stringify(feeCell(y,sid,m)||{})),prev=feeCell(y,sid,m-1)||(m===1?feeCell(y-1,sid,12):null);
+  // 학년 칩
+  h+='<div class="fee-grs"><button data-fgr="" class="'+(!FEE.gr?'on':'')+'">전체 <span>'+all.length+'</span></button>'+BG.ks.map(function(g){return '<button data-fgr="'+esc(g)+'" class="'+(FEE.gr===g?'on':'')+'">'+esc(g)+' <span>'+BG.G[g].length+'</span></button>'}).join('')+'</div>';
+  // KPI
+  var yt=0,yb=0,card=0,acct=0;all.forEach(function(id){FEE_M.forEach(function(m){var c=feeCell(y,id,m);if(!c)return;yt+=feeSum(c,'t');yb+=feeSum(c,'b');FEE_K.forEach(function(k){var x=c[k[0]];if(x&&x.a){if(x.p==='계좌')acct+=+x.a;else card+=+x.a}})})});
+  h+='<div class="fee-kpi"><div><span>'+y+'년 원비</span><b>'+fwon(yt)+'원</b></div><div><span>교재비</span><b>'+fwon(yb)+'원</b></div><div><span>카드 / 계좌</span><b>'+fwon(card)+' <small>/ '+fwon(acct)+'</small></b></div></div>';
+  // 표
+  var L=feeStudents(),single=!!FEE.gr,tot={};FEE_M.forEach(function(m){tot[m]={t:0,b:0,c:0,a:0}});var gt=0,gb=0;
+  var main='';
+  if(!L.length)main='<div class="card"><div class="empty">학생이 없어요</div></div>';
+  else{main='<div class="card fee-card"><div class="fee-wrap"><table class="fxt"><thead><tr><th class="fst">이름</th>'+FEE_M.map(function(m){return '<th class="'+(m===dm?'now':'')+'">'+m+'월</th>'}).join('')+'<th class="fsum">원비</th><th class="fsum">교재비</th></tr></thead><tbody>';
+    var lastG=null;
+    L.forEach(function(id){var s=stu(id),g=s.grade||'기타',rt=0,rb=0;
+      if(!single&&g!==lastG){var n=L.filter(function(x){return (stu(x).grade||'기타')===g}).length;main+='<tr class="fsec"><td colspan="15"><b>'+esc(g)+'</b> <span>'+n+'명</span></td></tr>'}lastG=g;
+      main+='<tr'+(s.status==='퇴원'?' class="out"':'')+'><td class="fst fn">'+esc(s.name)+(s.status==='퇴원'?' <small>퇴원</small>':'')+'</td>';
+      FEE_M.forEach(function(m){var c=feeCell(y,id,m),t=feeSum(c,'t'),b=feeSum(c,'b');rt+=t;rb+=b;tot[m].t+=t;tot[m].b+=b;
+        if(c)FEE_K.forEach(function(k){var x=c[k[0]];if(x&&x.a){if(x.p==='계좌')tot[m].a+=+x.a;else tot[m].c+=+x.a}});
+        var due=!t&&m===dm&&s.status!=='퇴원',pm=c&&(c.mt||c.st)?((c.mt||c.st).p==='계좌'?'계':'카'):'',early=t&&feeEarly(c,y,m);
+        var tip=c?FEE_K.filter(function(k){return c[k[0]]&&c[k[0]].a}).map(function(k){var x=c[k[0]];return k[1]+' '+fwon(x.a)+'원 · '+(x.p||'')+(x.d?' · '+x.d:'')+(x.n?' · '+x.n:'')}).join('\n'):'';
+        main+='<td class="fc'+(t?' paid':due?' due':(m<dm&&s.status!=='퇴원'?' miss':''))+(m===dm?' now':'')+'" data-fc="'+id+'|'+m+'|'+y+'" title="'+esc(tip)+'">'+(t?'<b>'+fman(t)+'</b><i class="pm '+(pm==='계'?'ac':'cd')+'">'+pm+'</i>'+(early?'<u>선납</u>':''):(due?'<span>미납</span>':''))+(b?'<em>교</em>':'')+'</td>'});
+      gt+=rt;gb+=rb;main+='<td class="fsum">'+(rt?fwon(rt):'')+'</td><td class="fsum">'+(rb?fwon(rb):'')+'</td></tr>'});
+    main+='</tbody><tfoot><tr><td class="fst">합계</td>'+FEE_M.map(function(m){var T=tot[m];return '<td title="카드 '+fwon(T.c)+'원 · 계좌 '+fwon(T.a)+'원">'+(T.t+T.b?fman(T.t+T.b):'')+'</td>'}).join('')+'<td class="fsum">'+fwon(gt)+'</td><td class="fsum">'+fwon(gb)+'</td></tr></tfoot></table></div></div>';
+    main+='<details class="card fee-more"><summary>월별 카드·계좌 합계</summary><div class="fee-wrap"><table class="fxt fxm"><thead><tr><th></th>'+FEE_M.map(function(m){return '<th>'+m+'월</th>'}).join('')+'</tr></thead><tbody>'+
+      [['카드','c'],['계좌','a']].map(function(r){return '<tr><td class="fn">'+r[0]+'</td>'+FEE_M.map(function(m){return '<td>'+(tot[m][r[1]]?fwon(tot[m][r[1]]):'')+'</td>'}).join('')+'</tr>'}).join('')+
+      '<tr class="ft"><td class="fn">합계</td>'+FEE_M.map(function(m){var v=tot[m].c+tot[m].a;return '<td>'+(v?fwon(v):'')+'</td>'}).join('')+'</tr></tbody></table></div></details>'}
+  // 오른쪽: 미납 학생
+  var pm=FEE.pm||dm||1,unp=[],paidN=0,act=0;
+  BG.ks.forEach(function(g){var arr=BG.G[g].filter(function(id){var s=stu(id);if(s.status==='퇴원')return false;act++;if(feeSum(feeCell(y,id,pm),'t')){paidN++;return false}return true});if(arr.length)unp.push([g,arr])});
+  var nun=act-paidN,started=pm<=dm;
+  var side='<aside class="fee-side"><div class="fs-top"><select class="in sm" id="fpm">'+FEE_M.map(function(m){return '<option value="'+m+'"'+(m===pm?' selected':'')+'>'+m+'월</option>'}).join('')+'</select><b>'+(started?'미납':'아직 안 낸 학생')+'</b><span class="fs-n'+(nun&&started?' bad':'')+'">'+nun+'명</span></div>'+
+    '<div class="fs-bar"><i style="width:'+(act?Math.round(paidN/act*100):0)+'%"></i></div><div class="fs-sub">'+paidN+' / '+act+'명 냈어요 · 매월 1일 납부</div>';
+  if(!unp.length)side+='<div class="fs-ok">모두 냈어요 👏</div>';
+  else side+=unp.map(function(r){return '<div class="fs-g"><div class="fs-gh" data-fgr="'+esc(r[0])+'">'+esc(r[0])+' <span>'+r[1].length+'</span></div><div class="fs-ns">'+r[1].map(function(id){return '<button data-fc="'+id+'|'+pm+'|'+y+'">'+esc(stu(id).name)+'</button>'}).join('')+'</div></div>'}).join('');
+  // 다음 달 미리 낸 학생 (12월이면 다음 해 1월)
+  var ny=pm===12?y+1:y,nm=pm===12?1:pm+1,pre=[];
+  all.forEach(function(id){var c=feeCell(ny,id,nm);if(feeSum(c,'t'))pre.push(id)});
+  if(pre.length)side+='<div class="fs-pre"><div class="fs-gh">'+(ny!==y?ny+'년 ':'')+nm+'월 미리 낸 학생 <span>'+pre.length+'</span></div><div class="fs-ns">'+pre.map(function(id){return '<button class="ok" data-fc="'+id+'|'+nm+'|'+ny+'">'+esc(stu(id).name)+'</button>'}).join('')+'</div></div>';
+  side+='</aside>';
+  return h+'<div class="fee-lay"><div class="fee-main">'+main+'</div>'+side+'</div><div class="hint">칸이나 이름을 누르면 그 달 결제를 넣거나 고칠 수 있어요. 「선납」은 그 달 1일 전에 미리 낸 거예요. 다음 달 원비를 미리 받았으면 그 다음 달 칸에 넣어 주세요(12월에 받은 1월 원비는 다음 해 1월 칸).</div>'};
+function feeEdit(sid,m,y){y=y||FEE.y;var s=stu(sid),c=JSON.parse(JSON.stringify(feeCell(y,sid,m)||{})),prev=feeCell(y,sid,m-1);
   var showSci=!!(c.st||c.sb||(prev&&(prev.st||prev.sb)));
   var blk=function(k,lab){var x=c[k]||{},bk=k[1]==='b';return '<div class="fe-b'+(k[0]==='s'?' sci':'')+'" data-k="'+k+'"'+(k[0]==='s'&&!showSci?' hidden':'')+'><div class="fe-h">'+lab+'</div><div class="fe-r">'+
     '<div class="seg2"><button type="button" data-p="카드" class="'+((x.p||'카드')==='카드'&&x.a?'on':'')+'">카드</button><button type="button" data-p="계좌" class="'+(x.p==='계좌'?'on':'')+'">계좌</button></div>'+
@@ -3850,13 +3881,13 @@ function feeEdit(sid,m){var y=FEE.y,s=stu(sid),c=JSON.parse(JSON.stringify(feeCe
     '<input class="in sm fe-d" type="date" value="'+esc(x.d||'')+'"></div></div>'};
   modal('<h2>'+esc(s.name)+' · '+y+'년 '+m+'월</h2><p class="muted small">'+esc([s.academy,s.grade].filter(Boolean).join(' · '))+'</p><div class="fe">'+FEE_K.map(function(k){return blk(k[0],k[1])}).join('')+'</div>'+
     '<div class="row" style="gap:6px;margin-top:10px">'+(prev&&prev.mt?'<button class="btn sm" id="fe-prev">지난달과 같게</button>':'')+(!showSci?'<button class="btn sm" id="fe-sci">+ 과학 넣기</button>':'')+'<button class="btn sm" id="fe-today">결제일 오늘로</button></div>',
-    [['지우기','del',function(){if(!confirm('이 달 결제 기록을 지울까요?'))return false;feeSave(sid,m,null)}],['취소'],['저장','pri',function(){var o={};$$('.fe-b').forEach(function(b){var k=b.dataset.k,a=+String($('.fe-a',b).value).replace(/[^0-9]/g,''),on=$('[data-p].on',b);if(!a)return;var x={a:a,p:on?on.dataset.p:'카드',d:$('.fe-d',b).value||today()};var n=$('.fe-n',b);if(n&&n.value.trim())x.n=n.value.trim();o[k]=x});feeSave(sid,m,Object.keys(o).length?o:null)}]],true);
+    [['지우기','del',function(){if(!confirm('이 달 결제 기록을 지울까요?'))return false;feeSave(sid,m,null,y)}],['취소'],['저장','pri',function(){var o={};$$('.fe-b').forEach(function(b){var k=b.dataset.k,a=+String($('.fe-a',b).value).replace(/[^0-9]/g,''),on=$('[data-p].on',b);if(!a)return;var x={a:a,p:on?on.dataset.p:'카드',d:$('.fe-d',b).value||today()};var n=$('.fe-n',b);if(n&&n.value.trim())x.n=n.value.trim();o[k]=x});feeSave(sid,m,Object.keys(o).length?o:null,y)}]],true);
   $$('.fe-b').forEach(function(b){$$('[data-p]',b).forEach(function(x){x.onclick=function(){$$('[data-p]',b).forEach(function(z){z.classList.toggle('on',z===x)})}});
     var a=$('.fe-a',b);a.oninput=function(){var v=a.value.replace(/[^0-9]/g,'');a.value=v?(+v).toLocaleString('ko-KR'):'';if(v&&!$('[data-p].on',b))$('[data-p="카드"]',b).classList.add('on');var d=$('.fe-d',b);if(v&&!d.value)d.value=today()}});
   if($('#fe-sci'))$('#fe-sci').onclick=function(){$$('.fe-b.sci').forEach(function(b){b.hidden=false});this.remove()};
   if($('#fe-today'))$('#fe-today').onclick=function(){$$('.fe-b').forEach(function(b){if($('.fe-a',b).value)$('.fe-d',b).value=today()})};
   if($('#fe-prev'))$('#fe-prev').onclick=function(){['mt','st'].forEach(function(k){var x=prev[k],b=$('.fe-b[data-k="'+k+'"]');if(!x||!b)return;b.hidden=false;$('.fe-a',b).value=fwon(x.a);$$('[data-p]',b).forEach(function(z){z.classList.toggle('on',z.dataset.p===(x.p||'카드'))});$('.fe-d',b).value=today()})}}
-function feeSave(sid,m,cell){var y=FEE.y,s=stu(sid),D=FEE.data[y]=FEE.data[y]||{},doc=D[sid]||{sid:sid,y:y,m:{}};doc.m=doc.m||{};
+function feeSave(sid,m,cell,y){y=y||FEE.y;var s=stu(sid),D=FEE.data[y]=FEE.data[y]||{},doc=D[sid]||{sid:sid,y:y,m:{}};doc.m=doc.m||{};
   if(cell)doc.m[m]=cell;else delete doc.m[m];doc.name=s?s.name:doc.name;doc.by=ME||'';doc._u=firebase.firestore.FieldValue.serverTimestamp();
   var ref=__vx.fs.doc('fees/'+y+'_'+sid);var p=Object.keys(doc.m).length?ref.set(doc):ref.delete();
   p.then(function(){if(Object.keys(doc.m).length)D[sid]=doc;else delete D[sid];render();toast(cell?'저장했어요':'지웠어요')}).catch(function(e){console.error(e);toast('저장하지 못했어요')})}
@@ -3865,12 +3896,13 @@ function feeCsv(){var y=FEE.y,L=feeStudents(),rows=[['학년','이름']];var hdr
   var csv='\ufeff'+rows.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=y+'_원비_'+FEE_G.filter(function(g){return g[0]===FEE.g})[0][1]+'.csv';document.body.appendChild(a);a.click();a.remove()}
 after.fees=function(){
-  $$('[data-fg]').forEach(function(b){b.onclick=function(){FEE.g=b.dataset.fg;render()}});
-  if($('#fy'))$('#fy').onchange=function(){FEE.y=+this.value;render()};
+  $$('[data-fg]').forEach(function(b){b.onclick=function(){FEE.g=b.dataset.fg;FEE.gr='';render()}});
+  $$('[data-fgr]').forEach(function(b){b.onclick=function(){FEE.gr=b.dataset.fgr;render()}});
+  if($('#fy'))$('#fy').onchange=function(){FEE.y=+this.value;FEE.pm=0;render()};
+  if($('#fpm'))$('#fpm').onchange=function(){FEE.pm=+this.value;render()};
   if($('#fq'))$('#fq').oninput=function(){FEE.q=this.value.trim();var p=this.selectionStart;render();var e=$('#fq');e.focus();e.setSelectionRange(p,p)};
-  if($('#fonly'))$('#fonly').onchange=function(){FEE.only=this.checked;render()};
   if($('#fcsv'))$('#fcsv').onclick=feeCsv;
-  $$('[data-fc]').forEach(function(td){td.onclick=function(){var p=td.dataset.fc.split('|');feeEdit(p[0],+p[1])}})};
+  $$('[data-fc]').forEach(function(td){td.onclick=function(){var p=td.dataset.fc.split('|');feeEdit(p[0],+p[1],+p[2])}})};
 
 /* ---------- 원장실 ---------- */
 function acad(sid){return (stu(sid)||{}).academy||'블랙엑스'}
@@ -4009,5 +4041,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797590917"></script>
+<script src="shim.js?v=1797596780"></script>
 </body></html>
