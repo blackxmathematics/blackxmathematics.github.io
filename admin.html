@@ -2316,7 +2316,9 @@ function fees(){var f=(S.meta.cfg&&S.meta.cfg.fees)||{};return {mid:f.mid||32,el
 function stu(id){return S.students[id]}
 function cls(id){return S.classes[id]||CALL[id]}
 function sname(id){var s=stu(id);return s?s.name:'(삭제됨)'}
-function roster(cid){var c=cls(cid);if(!c)return [];if(c.auto==='mid')return Object.keys(S.students).filter(function(i){var t=S.students[i];return t&&t.status!=='퇴원'&&(t.academy||'블랙엑스')!=='베다'&&/^중/.test(t.grade||'')});var src=c.link&&cls(c.link)?cls(c.link):c;return (src.studentIds||[]).filter(function(i){var s=stu(i);return s&&s.status!=='퇴원'})}
+function roster0(cid){var c=cls(cid);if(!c)return [];if(c.auto==='mid')return Object.keys(S.students).filter(function(i){var t=S.students[i];return t&&t.status!=='퇴원'&&(t.academy||'블랙엑스')!=='베다'&&/^중/.test(t.grade||'')});var src=c.link&&cls(c.link)?cls(c.link):c;return (src.studentIds||[]).filter(function(i){var s=stu(i);return s&&s.status!=='퇴원'})}
+function myStuSet(){var set={},n=0;Object.keys(S.classes).forEach(function(k){var C=S.classes[k];if(!C||C.clinic||C.auto)return;if(clsTn(k)===ME||(C.link&&clsTn(C.link)===ME)){roster0(k).forEach(function(i){if(!set[i]){set[i]=1;n++}})}});return n?set:null}
+function roster(cid){var r=roster0(cid),c=cls(cid);if(c&&(c.clinic||c.auto==='mid')&&ME){var M=myStuSet();if(M)r=r.filter(function(i){return M[i]})}return r}
 function active(){return Object.keys(S.students).filter(function(i){return S.students[i].status!=='퇴원'})}
 function byName(a,b){return sname(a).localeCompare(sname(b),'ko')}
 function classesOf(sid){return Object.keys(S.classes).filter(function(c){return (S.classes[c].studentIds||[]).indexOf(sid)>=0})}
@@ -3864,5 +3866,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797322814"></script>
+<script src="shim.js?v=1797590381"></script>
 </body></html>
