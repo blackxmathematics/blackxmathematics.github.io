@@ -100,7 +100,7 @@ VX.saveStaffAuth=function(o){return fs.doc('meta/staffAuth').set(wrap(o))};
 var started=false;
 function idLogin(){var g=document.getElementById('vxgate'),id=g.querySelector('#vxid').value.trim(),pw=g.querySelector('#vxpw').value,e=g.querySelector('#vxerr');e.textContent='';if(!id||!pw){e.textContent='아이디와 비밀번호를 넣어 주세요.';return}
   fs.doc('logins/'+id.toLowerCase()).get().then(function(d){if(!d.exists)throw {code:'noid'};return auth.signInWithEmailAndPassword(d.data().email,pw)}).catch(function(x){e.textContent=x&&x.code==='noid'?'없는 아이디예요.':/too-many/.test(x&&x.code||'')?'여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.':'아이디나 비밀번호가 맞지 않아요.'})}
-function loginGate(){var g=gate('<h3>선생님, 반가워요</h3><p>구글 계정이나 아이디로 로그인해 주세요.</p><button class="vxg-b" id="vxin">'+GICON+' 구글 계정으로 로그인</button><div class="vxg-or">또는</div><form id="vxidf"><input class="vxg-i" id="vxid" placeholder="아이디" autocomplete="username" autocapitalize="off"><input class="vxg-i" id="vxpw" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="vxg-b vxg-dk" type="submit">아이디로 로그인</button></form><div class="vxg-n vxg-e" id="vxerr"></div><div class="vxg-n"><a href="login#join">처음이신가요? 회원가입</a> · <a href="./">홈페이지</a></div>');
+function loginGate(){var g=gate('<div class="vxg-tag">선생님 · 관리자 전용</div><h3>관리 페이지 로그인</h3><p>구글 계정이나 아이디로 로그인해 주세요.</p><button class="vxg-b" id="vxin">'+GICON+' 구글 계정으로 로그인</button><div class="vxg-or">또는</div><form id="vxidf"><input class="vxg-i" id="vxid" placeholder="아이디" autocomplete="username" autocapitalize="off"><input class="vxg-i" id="vxpw" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="vxg-b vxg-dk" type="submit">아이디로 로그인</button></form><div class="vxg-n vxg-e" id="vxerr"></div><div class="vxg-n"><a href="login#teacher">처음이신가요? 선생님 가입</a> · <a href="login">학생·학부모 로그인</a> · <a href="./">홈페이지</a></div>');
   g.querySelector('#vxin').onclick=login;g.querySelector('#vxidf').onsubmit=function(ev){ev.preventDefault();idLogin()}}
 function denyGate(t,m){gate('<h3>'+t+'</h3><p>'+m+'</p><button class="vxg-b" id="vxout">다른 계정으로 로그인</button>').querySelector('#vxout').onclick=function(){auth.signOut()}}
 auth.onAuthStateChanged(function(u){
@@ -113,7 +113,7 @@ auth.onAuthStateChanged(function(u){
       VX.email=em;VX.staffAuth=sa;VX.isAdmin=true;var nm=(sa.names||{})[em]||(em===OWNER?'부원장':'');try{if(nm)localStorage.setItem('bx-me',nm)}catch(e){}VX.name=nm;start()});return}
   fs.doc('users/'+u.uid).get().then(function(d){var M=d.exists?d.data():null,who=(M&&(M.loginId||M.email))||em;who=String(who).replace(/[<>&"]/g,'');
     if(!M){denyGate('가입 정보가 없어요','<b>'+who+'</b><br><a href="login#join">회원가입</a>을 먼저 해 주세요.');return}
-    if(M.role!=='teacher'){denyGate('선생님 계정이 아니에요','학생·학부모님은 <a href="login">이 페이지</a>에서 이용해 주세요.');return}
+    if(M.role!=='teacher'){location.replace('login');return}
     if(M.status==='pending'){denyGate('승인을 기다리고 있어요','<b>'+who+'</b><br>관리자가 승인하면 들어올 수 있어요.');return}
     if(M.status!=='ok'){denyGate('사용이 멈춘 계정이에요','관리자에게 문의해 주세요.');return}
     VX.email=M.loginId||em;VX.uid=u.uid;VX.staffAuth={};VX.isAdmin=!!M.admin;var nm=M.tname||'';try{if(nm)localStorage.setItem('bx-me',nm)}catch(e){}VX.name=nm;start();
