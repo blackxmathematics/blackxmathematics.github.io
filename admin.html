@@ -2429,7 +2429,7 @@ var NAV=[{g:'',items:[['today','home','홈']]},
  {g:'원장',admin:true,items:[['overview','chart','학원 현황'],['fees','won','원비 체크'],['site','globe','홈페이지']]},
  {g:'',items:[['settings','sliders','설정']]}];
 ICONS.mail='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>';ICONS.won='<path d="M4 7l3 11 3-9 2 0 3 9 3-11"/><path d="M3 11h18M3 14h18"/>';ICONS.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/>';
-var HELP={pmsg:['학부모 메시지','학부모님이 학부모 페이지에서 남긴 메모·문의를 봐요.',['선생님은 내 반 학생의 메시지만 보여요. 원장님은 전체가 보여요.','「확인했어요」를 누르면 학부모님 화면에 확인 표시가 떠요.','답장을 쓰면 학부모님 페이지에 바로 보여요.']],fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐요.',['위 탭으로 베다·블랙엑스, 초등·중고등을 바꿔요.','칸을 누르면 그 달 수학·과학 원비와 교재비를 넣어요. 카드/계좌, 금액, 결제일, 교재명.','매월 1일 납부 기준이에요. 이번 달 1일이 지났는데 원비가 없으면 「미납」으로 보이고, 오른쪽에 학년별로 모여요.','다음 달 원비를 미리 받으면 그 다음 달 칸에 넣어요. 1일 전에 낸 건 「선납」으로 보여요.','학년 버튼으로 한 학년만 볼 수 있어요.','「엑셀로 받기」로 지금 보는 표를 내려받을 수 있어요.']],site:['홈페이지','홈페이지 상담 신청, 회원 가입 승인, 학생 강의, 학부모 공지, 홈페이지 정보를 관리해요.',['<b>상담 신청</b> — 홈페이지에서 들어온 신청이에요. 연락한 뒤 「연락 완료」, 끝나면 지워 주세요.','<b>강의</b> — 유튜브에 「일부 공개」로 올린 영상 링크를 붙이고, 볼 수 있는 반·학년을 골라요.','<b>회원</b> — 학생·학부모·선생님이 가입하면 여기에 떠요. 학생은 명단의 학생, 학부모는 자녀, 선생님은 이름을 고르고 승인해요.','<b>학부모 공지</b> — 승인된 학부모님 페이지에 보여요. 출결·성적은 선생님이 관리 페이지를 열 때 자동으로 정리돼요.','<b>홈페이지 정보</b> — 주소·전화·상담 시간·알림 띠를 바꾸면 바로 반영돼요.']],
+var HELP={pmsg:['학부모 메시지','학부모님이 학부모 페이지에서 남긴 문의를 봐요.',['선생님은 내 반 학생의 메시지만 보여요. 원장님은 전체가 보여요.','「확인했어요」를 누르면 학부모님 화면에 확인 표시가 떠요.','답장을 쓰면 학부모님 페이지에 바로 보여요.']],fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐요.',['위 탭으로 베다·블랙엑스, 초등·중고등을 바꿔요.','칸을 누르면 그 달 수학·과학 원비와 교재비를 넣어요. 카드/계좌, 금액, 결제일, 교재명.','매월 1일 납부 기준이에요. 이번 달 1일이 지났는데 원비가 없으면 「미납」으로 보이고, 오른쪽에 학년별로 모여요.','다음 달 원비를 미리 받으면 그 다음 달 칸에 넣어요. 1일 전에 낸 건 「선납」으로 보여요.','학년 버튼으로 한 학년만 볼 수 있어요.','「엑셀로 받기」로 지금 보는 표를 내려받을 수 있어요.']],site:['홈페이지','홈페이지 상담 신청, 회원 가입 승인, 학생 강의, 학부모 공지, 홈페이지 정보를 관리해요.',['<b>상담 신청</b> — 홈페이지에서 들어온 신청이에요. 연락한 뒤 「연락 완료」, 끝나면 지워 주세요.','<b>강의</b> — 유튜브에 「일부 공개」로 올린 영상 링크를 붙이고, 볼 수 있는 반·학년을 골라요.','<b>회원</b> — 학생·학부모·선생님이 가입하면 여기에 떠요. 학생은 명단의 학생, 학부모는 자녀, 선생님은 이름을 고르고 승인해요.','<b>학부모 공지</b> — 승인된 학부모님 페이지에 보여요. 출결·성적은 선생님이 관리 페이지를 열 때 자동으로 정리돼요.','<b>홈페이지 정보</b> — 주소·전화·상담 시간·알림 띠를 바꾸면 바로 반영돼요.']],
 
  today:['홈','오늘 해야 할 일을 한 화면에 모아 보여 줘요.',['<b>요약 카드</b> — 오늘 출결 입력 현황, 결석, 내 할 일, 이번 주 일정. 카드를 누르면 그 페이지로 가요.','<b>지금·다음 수업</b> — 내 수업 기준으로 남은 시간이 1분마다 바뀌어요.','<b>공지·할 일</b> — 확인했어요/완료를 바로 누를 수 있어요. 관리자는 「모두 완료」도 가능해요.','<b>생일</b> — 베다·블랙엑스 초등만 보여요. 🎁 선물 증정을 누르면 줬는지 기록돼요.']],
  tt:['시간표','블랙엑스 2027·2026과 베다 시간표를 봐요.',['위 탭으로 시간표를 바꿔요.','칸을 끌어서 옮기고, 빈 칸을 누르면 반을 넣어요.','출결 화면의 오늘 수업 목록은 이 시간표를 따라가요.']],
@@ -3753,7 +3753,7 @@ function guessStu(n,g){var L=stuList().filter(function(id){return stu(id).name==
 function guessKids(t){var out=[];String(t||'').split(/[,，\/]+/).forEach(function(p){var m=p.trim().match(/^([가-힣A-Za-z]+)\s*(.*)$/);if(!m)return;var g=(m[2].match(/(초|중|고)\s*(\d)/)||[]);var k=guessStu(m[1],g[1]?g[1]+g[2]:'');if(k&&out.indexOf(k)<0)out.push(k)});return out}
 function accClasses(sid){return Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&(C.studentIds||[]).indexOf(sid)>=0})}
 function pvBuild(sid){var s=stu(sid);if(!s)return null;var lim=new Date();lim.setMonth(lim.getMonth()-5);var L=lim.toISOString().slice(0,10),att=[];
-  Object.keys(S.att).forEach(function(d){if(d<L)return;var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(e&&e.s){var o={d:d,s:e.s,c:(cls(c)||{}).name||''};if(e.s!=='출석'&&e.note)o.n=String(e.note).slice(0,200);att.push(o)}})});att.sort(function(a,b){return b.d.localeCompare(a.d)});
+  Object.keys(S.att).forEach(function(d){if(d<L)return;var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(e&&e.s){var o={d:d,s:e.s,c:(cls(c)||{}).name||''};att.push(o)}})});att.sort(function(a,b){return b.d.localeCompare(a.d)});
   var sc=Object.keys(S.scores).map(function(k){return S.scores[k]}).filter(function(T){return T.scores&&T.scores[sid]!=null&&T.scores[sid]!==''}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).slice(0,30)
     .map(function(T){return {t:T.title||'',ty:T.type||'',d:T.date||'',v:+T.scores[sid],m:+T.max||100,a:testAvg(T),c:T.cname||''}});
   var tns=[];accClasses(sid).forEach(function(c){var t=clsTn(c);if(t&&tns.indexOf(t)<0)tns.push(t)});return {name:s.name,grade:s.grade||'',academy:s.academy||'',cls:accClasses(sid).map(function(c){return cls(c).name}),tns:tns,att:att,sc:sc}}
@@ -3928,7 +3928,7 @@ V.pmsg=function(){if(!PM.ld){pmLoad();return '<div class="card"><div class="empt
       (m.reply?'<div class="pm-r"><span>'+esc(m.rby||'')+' 답장 · '+esc(m.rat||'')+'</span>'+esc(m.reply).replace(/\n/g,'<br>')+'</div>':'')+
       '<div class="pm-a">'+(PM.open[m.id]?'<textarea class="in" id="pr-'+m.id+'" rows="3" placeholder="학부모님께 보낼 답장">'+esc(m.reply||'')+'</textarea><div class="row" style="gap:6px;margin-top:6px"><span class="sp"></span><button class="btn sm" data-pc="'+m.id+'">취소</button><button class="btn sm pri" data-ps="'+m.id+'">답장 보내기</button></div>'
         :'<button class="btn sm" data-po="'+m.id+'">'+(m.reply?'답장 고치기':'답장하기')+'</button>'+(m.st==='new'?'<button class="btn sm" data-pr="'+m.id+'">확인했어요</button>':'<span class="muted small">'+(m.reply?'답장함':'확인함')+'</span>')+(isAdmin()?'<span class="sp"></span><button class="btn sm ghost" data-pd="'+m.id+'">지우기</button>':''))+'</div></div>'}).join('')+'</div>';
-  return h+'<div class="hint">학부모님 페이지에서 보낸 메모·문의예요. 「확인했어요」를 누르면 학부모님 화면에 「선생님이 확인했어요」로 보이고, 답장을 쓰면 답장이 보여요.</div>'};
+  return h+'<div class="hint">학부모님 페이지에서 보낸 문의예요. 「확인했어요」를 누르면 학부모님 화면에 「선생님이 확인했어요」로 보이고, 답장을 쓰면 답장이 보여요.</div>'};
 function pmUpd(id,o,msg){var m=PM.list.filter(function(x){return x.id===id})[0];if(!m)return;
   __vx.fs.doc('pmsg/'+id).set(o,{merge:true}).then(function(){Object.assign(m,o);delete PM.open[id];render();if(msg)toast(msg)}).catch(function(e){console.error(e);toast('저장하지 못했어요')})}
 after.pmsg=function(){
@@ -4077,5 +4077,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797837996"></script>
+<script src="shim.js?v=1797838367"></script>
 </body></html>
