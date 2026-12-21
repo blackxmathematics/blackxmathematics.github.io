@@ -2232,7 +2232,7 @@ body.is-home .mhi .mhi-m textarea{height:78px;resize:vertical;font-size:13.5px!i
 html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3631}html.dark .habi{border-color:#3a3631}
 @media(max-width:1100px){body.is-home .mhi .mhi-m{flex-basis:300px}}
 @media(max-width:820px) and (hover:none){body.is-home .mhi{display:block!important}body.is-home .mhi .mhi-m{display:none}}
-.hgrid.hg3{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:stretch}.hgrid.hg3>.card:only-child{grid-column:1/-1}
+.hgrid.hg3{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);align-items:stretch}.hgrid.hg3>.haw{order:-1}.hgrid.hg3>.card:only-child{grid-column:1/-1}
 @media(max-width:1100px){.hgrid.hg3{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 @media(max-width:820px) and (hover:none){.hgrid.hg3{grid-template-columns:1fr}}
 .hbd-stack{display:flex;flex-direction:column;gap:12px;min-width:0}.hbd-stack .hbd{flex:1}.hbd-stack .hbd-l{max-height:150px}
@@ -2240,7 +2240,7 @@ html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3
 .hbd.ev .hlk{color:#2f7a3d}.hbd.ev .hbd-l{max-height:none}.hbi.hev{display:flex;gap:9px;align-items:flex-start}.hbi.hev>div{min-width:0;flex:1}.hbi.hev .dchip{flex:0 0 auto;margin-top:1px}
 @media(max-width:1100px){.hboard.c3{grid-template-columns:1fr 1fr!important}.hboard.c3>.hbd.ev{grid-column:1/-1}}
 @media(max-width:700px){.hboard.c3,.hboard.c2{grid-template-columns:1fr!important}}
-.haw .awv{flex-direction:row!important;flex-wrap:wrap;align-items:flex-start;gap:12px!important}.haw .awv>.awvg{flex:1 1 180px;min-width:160px}
+.haw .awv{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;gap:10px!important}.haw .awv>.awvg{min-width:0}
 .haw .acb{margin-bottom:0}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
@@ -4129,5 +4129,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797840515"></script>
+<script src="shim.js?v=1797840613"></script>
 </body></html>
