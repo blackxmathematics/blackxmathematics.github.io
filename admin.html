@@ -2243,9 +2243,9 @@ html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3
 .haw .awv{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;gap:10px!important}.haw .awv>.awvg{min-width:0}
 .haw .acb{margin-bottom:0}
 .hcal-card{margin-top:0!important}
-.hsect{display:flex;align-items:center;gap:12px;margin:38px 0 16px;padding:13px 18px;background:linear-gradient(90deg,#2b241c 0%,#3a3024 55%,#5a4a30 100%);border-radius:14px;box-shadow:0 6px 18px -10px rgba(40,30,10,.5)}
-.hsect i{font-style:normal;font-size:20px;width:36px;height:36px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:10px}
-.hsect b{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.2px}.hsect small{font-size:12.5px;color:#e2c27a;font-weight:600;margin-left:4px}
+.hsect{display:flex;align-items:baseline;gap:10px;margin:40px 0 14px;padding:0}
+.hsect i{font-style:normal;font-size:24px;line-height:1;align-self:center}
+.hsect b{font-size:25px;font-weight:900;letter-spacing:-.6px;line-height:1.1;color:#2a241a;background:linear-gradient(transparent 62%,#f3dfa8 62%,#f3dfa8 92%,transparent 92%);padding:0 3px}.hsect small{font-size:13px;color:#a07d34;font-weight:700}
 .hem{font-style:normal;margin-right:5px;font-size:1.05em}
 .hbd-h .hlk,.hab-h .hlk,.hgrid>.card>.card-h .hlk{border-radius:9px;padding:4px 9px 4px 6px!important;margin-left:-6px;transition:background .15s,transform .15s}
 .hbd-h .hlk:hover,.hab-h .hlk:hover,.hgrid>.card>.card-h .hlk:hover{background:#f6efe1;transform:translateX(2px)}
@@ -2254,7 +2254,7 @@ html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3
 .hgrid>.card{transition:box-shadow .2s,transform .2s!important}.hgrid>.card:hover{transform:translateY(-2px)}
 .hs{transition:transform .2s,box-shadow .2s}.hs:hover{transform:translateY(-3px)}
 .hbi{border-radius:7px;transition:background .15s}.hbi:hover{background:#fbf7ee}
-html.dark .hsect{background:linear-gradient(90deg,#3a3631,#4a4236)}html.dark .hbd-h .hlk:hover,html.dark .hab-h .hlk:hover,html.dark .hgrid>.card>.card-h .hlk:hover,html.dark .hbi:hover{background:#3a3631}
+html.dark .hsect b{color:#ecebe8;background:linear-gradient(transparent 62%,#5a4a2a 62%,#5a4a2a 92%,transparent 92%)}html.dark .hbd-h .hlk:hover,html.dark .hab-h .hlk:hover,html.dark .hgrid>.card>.card-h .hlk:hover,html.dark .hbi:hover{background:#3a3631}
 .hs em.hem,.hs span em.hem{display:inline!important;font-style:normal!important;font-size:inherit!important;color:inherit!important;margin:0 4px 0 0!important;padding:0!important;background:none!important}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
@@ -3441,7 +3441,7 @@ function heroHtml(){var c=clockTxt(),t=today(),d=parse(t),y=d.getFullYear(),mo=d
   var cover='<div class="hcover"><div class="hcv-t"><div class="hcv-d">'+(mo+1)+'월 '+d.getDate()+'일 <i id="hdate">'+WK[d.getDay()]+'요일</i></div><div class="hcv-c"><span class="hap2" id="hap">'+c.ap+'</span><span id="htime">'+c.time+'</span><span class="sec" id="hsec">'+c.sec+'</span></div></div></div><div class="hicon"><div class="vxm hvx"><span class="v">V</span><span class="x">X</span></div></div>';
   var AE=(S.att[t]||{}).entries||{},ab=[];Object.keys(AE).forEach(function(c){Object.keys(AE[c]).forEach(function(s){var e=AE[c][s];if(e&&e.s==='결석'&&stu(s))ab.push([c,s,e])})});ab.sort(function(a,b){return stuCmp(a[1],b[1])});
   var abH='<div class="hab"><div class="hab-h"><button class="hlk" data-go="absent"><em class="hem">🙅</em>오늘 결석 <i>›</i></button><span class="n">'+(ab.length?ab.length+'명':'')+'</span><button class="hab-go" data-go="absent">보강 잡기 ›</button></div><div class="hab-l">'+(ab.length?ab.map(function(a){return '<div class="habi">'+emb(a[1])+'<b>'+esc(sname(a[1]))+'</b><span class="gr">'+esc(stu(a[1]).grade||'')+'</span><small>'+esc((cls(a[0])||{}).name||'')+'</small></div>'}).join(''):'<div class="hab-e">오늘 결석자가 없어요 👏</div>')+'</div></div>';
-  return cover+'<div class="mhi"><div class="mhi-g">'+hi+'<div class="hnow m">'+nowTxt()+'</div></div>'+(ME?'<div class="hmemo mhi-m"><div class="hmh">MEMO</div><textarea id="hmemo" spellcheck="false" placeholder="메모를 적어 두세요"></textarea></div>':'')+'</div><section class="hero"><div class="hclock"><div class="hclk">'+abH+'</div><div class="hi">'+hi+'</div><div class="hbot">'+todayBox(t,evs)+'<div class="hnow d">'+nowTxt()+'</div></div></div>'+
+  return cover+'<div class="mhi"><div class="mhi-g">'+hi+'<div class="hnow m">'+nowTxt()+'</div></div>'+(ME?'<div class="hmemo mhi-m"><div class="hmh">MEMO</div><textarea id="hmemo" spellcheck="false" placeholder="메모를 적어 두세요"></textarea></div>':'')+'</div><div class="hsect"><i>📋</i><b>오늘 한눈에</b><small>결석 · 공지 · 할 일 · 다가오는 일정</small></div><section class="hero"><div class="hclock"><div class="hclk">'+abH+'</div><div class="hi">'+hi+'</div><div class="hbot">'+todayBox(t,evs)+'<div class="hnow d">'+nowTxt()+'</div></div></div>'+
     '<div class="mcal hbd-wrap">'+wxHtml()+hboardHtml(t)+'</div></section>';}
 function homeCalHtml(){var t=today(),d=parse(t),y=d.getFullYear(),mo=d.getMonth(),first=new Date(y,mo,1).getDay(),nd=new Date(y,mo+1,0).getDate(),evs=evKeys().map(function(k){return S.events[k]}),g='';for(var i=0;i<first;i++)g+='<span class="mx"></span>';
   for(var dd=1;dd<=nd;dd++){var ds=ymd(new Date(y,mo,dd)),dw=(first+dd-1)%7,es=evs.filter(function(e){return evHits(e,ds)}).sort(function(a,b){return a.date.localeCompare(b.date)});
@@ -4143,5 +4143,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797840991"></script>
+<script src="shim.js?v=1797841367"></script>
 </body></html>
