@@ -84,7 +84,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(250,247,241,.92);backdrop
 .ln{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.ln:last-child{border:0}
 .ln .d{width:84px;color:var(--sub);flex:none;font-size:13.5px}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eee}
-.tag.결석{background:#fbe5e3;color:var(--bad)}.tag.지각{background:#fdf0d5;color:#8a5a00}.tag.조퇴{background:#e3efe5;color:var(--ok)}.tag.출석{background:#eef2ea;color:#4d6a45}
+.tag.결석{background:#fbe5e3;color:var(--bad)}.tag.지각{background:#fdf0d5;color:#8a5a00}.tag.조퇴{background:#e3efe5;color:var(--ok)}.tag.출석{background:#e3ecf8;color:#3b5f93}
 .sc{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.sc:last-child{border:0}
 .sc .t b{display:block;font-size:14.5px}.sc .t small{color:var(--sub);font-size:12.5px}
 .sc .v{text-align:right}.sc .v b{font-size:18px}.sc .v small{display:block;color:var(--sub);font-size:12px}
@@ -113,6 +113,11 @@ header{position:sticky;top:0;z-index:5;background:rgba(250,247,241,.92);backdrop
 .pmc{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px}.pmc.q{background:#fdf0ee;color:#b0352a}.pmc.m{background:#eef3fa;color:#3b5f93}.pst{font-size:12px;font-weight:700;color:var(--sub)}.pst.ok{color:#2f7a3d}
 .prp{margin-top:8px;background:#f6efe1;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.55}.prp b{display:block;font-size:12px;color:#8a6a2a;margin-bottom:2px}
 .pmi-h .sp{flex:1}
+.calbtn{display:block;width:100%;margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font:700 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.calbtn:hover{background:#faf6ee}
+.pcal{margin-top:12px}.pch,.pcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.pch span{font-size:12px;color:var(--sub);font-weight:700;padding:2px 0}.pch span:first-child{color:#c0392b}
+.pcg span{min-height:46px;border-radius:9px;background:#faf7f1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.pcg span.e{background:none}.pcg b{font-size:13px;font-weight:600;color:var(--sub)}.pcg i{font-style:normal;font-size:11px;font-weight:800}
+.pcg span.출석{background:#e3ecf8}.pcg span.출석 i{color:#3b5f93}.pcg span.지각{background:#fdf0d5}.pcg span.지각 i{color:#8a5a00}.pcg span.결석{background:#fbe5e3}.pcg span.결석 i{color:var(--bad)}.pcg span.조퇴{background:#e3efe5}.pcg span.조퇴 i{color:#2f7a3d}.pcg span.s b{color:var(--ink)}
+.pcl{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:12px;color:var(--sub)}.pcl span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:#ddd}.pcl .출석::before{background:#a9c0e3}.pcl .지각::before{background:#f2cf86}.pcl .결석::before{background:#eeaaa3}.pcl .조퇴::before{background:#9fcaa8}.pcl button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -283,6 +288,12 @@ function parentView(M){$('#apptitle').textContent='학부모 페이지';PNAME=M.
   Promise.all(sids.map(function(s){return fs.doc('pv/'+s).get().then(function(d){if(d.exists)PV[s]=d.data()}).catch(function(){})})
     .concat([fs.collection('pnotices').get().then(function(q){NOTES=q.docs.map(function(d){var x=d.data();x.id=d.id;return x})}).catch(function(){NOTES=[]})]))
   .then(function(){if(!sids.length){pnotes();return}KID=sids.filter(function(s){return PV[s]})[0]||sids[0];MON=ym(new Date());pdraw()})}
+function pcal(att,mm){var y=+mm[0],m=+mm[1],first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate(),by={};
+  att.forEach(function(a){var d=+a.d.slice(8,10);(by[d]=by[d]||[]).push(a.s)});
+  var pr={'결석':4,'조퇴':3,'지각':2,'출석':1},h='<div class="pcal"><div class="pch">'+['일','월','화','수','목','금','토'].map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><div class="pcg">';
+  for(var i=0;i<first;i++)h+='<span class="e"></span>';
+  for(var d=1;d<=days;d++){var L=by[d]||[],st=L.slice().sort(function(a,b){return pr[b]-pr[a]})[0]||'';h+='<span class="'+(st?'s '+st:'')+'"><b>'+d+'</b>'+(st?'<i>'+st+'</i>':'')+'</span>'}
+  return h+'</div></div><div class="pcl"><span class="출석">출석</span><span class="지각">지각</span><span class="결석">결석</span><span class="조퇴">조퇴</span><button type="button" data-ak="">목록으로</button></div>'}
 var PACAD='',ATTF='',PUID='',PNAME='',PMS=null,PMCAT='문의';
 function pmFetch(){var q=fs.collection('pmsg');q=q.where?q.where('uid','==',PUID):q;return q.get().then(function(r){var L=[];r.docs.forEach(function(d){var x=d.data();x.id=d.id;if(x.uid===PUID)L.push(x)});L.sort(function(a,b){return pmT(b)-pmT(a)});PMS=L}).catch(function(e){console.error(e);PMS=[]})}
 function pmT(m){var a=m.at;return a&&a.toMillis?a.toMillis():(a&&a.seconds?a.seconds*1000:+a||0)}
@@ -310,8 +321,11 @@ function pdraw(){var ks=Object.keys(PV);
     var mm=MON.split('-');
     h+='<div class="card"><h3>📅 출결<span class="r mo"><button data-mo="-1" aria-label="이전 달">‹</button>'+(+mm[0])+'년 '+(+mm[1])+'월<button data-mo="1" aria-label="다음 달">›</button></span></h3>'+
       '<div class="kpi">'+[['출석',''],['지각','y'],['결석','r'],['조퇴','']].map(function(k){return '<button type="button" data-ak="'+k[0]+'" class="'+k[1]+(ATTF===k[0]?' on':'')+'"'+(c[k[0]]?'':' disabled')+'><b>'+c[k[0]]+'</b><span>'+k[0]+'</span></button>'}).join('')+'</div>';
-    var odd=att.filter(function(a){return ATTF?a.s===ATTF:a.s!=='출석'});
-    h+=odd.length?'<div class="adet">'+(ATTF?'<div class="adh">'+esc(ATTF)+' '+odd.length+'번 <button type="button" data-ak="">전체 보기</button></div>':'')+odd.map(function(a){return '<div class="ln"><span class="d">'+md(a.d)+'</span><span class="tag '+esc(a.s)+'">'+esc(a.s)+'</span><span class="lcx">'+esc(a.c||'')+'</span></div>'}).join('')+'</div>':(att.length?'<p class="note" style="margin:10px 0 0">이번 달은 모두 출석했어요 👏</p>':'<p class="note" style="margin:10px 0 0">이 달 출결 기록이 없어요.</p>');
+    if(ATTF==='cal'){h+=pcal(att,mm)}
+    else{var odd=att.filter(function(a){return ATTF?a.s===ATTF:a.s!=='출석'});
+    var line=function(a){return '<div class="ln"><span class="d">'+md(a.d)+'</span><span class="tag '+esc(a.s)+'">'+esc(a.s)+'</span><span class="lcx">'+esc(a.c||'')+'</span></div>'};
+    h+=odd.length?'<div class="adet">'+(ATTF?'<div class="adh">'+esc(ATTF)+' '+odd.length+'번</div>':'')+odd.slice(0,7).map(line).join('')+(odd.length>7?'<p class="note" style="margin:6px 0 0">외 '+(odd.length-7)+'번 더 있어요</p>':'')+'</div>':(att.length?'<p class="note" style="margin:10px 0 0">이번 달은 모두 출석했어요 👏</p>':'<p class="note" style="margin:10px 0 0">이 달 출결 기록이 없어요.</p>');
+    if(att.length)h+='<button type="button" class="calbtn" data-ak="cal">📅 전체 보기 (달력)</button>'}
     h+='</div>';
     var sc=P.sc||[];
     h+='<div class="card"><h3>📝 성적<span class="r">최근 '+sc.length+'건</span></h3>'+(sc.length?sc.map(function(x){var p=Math.max(0,Math.min(100,x.v/(x.m||100)*100));return '<div class="sc"><span class="d" style="color:var(--sub);font-size:13.5px">'+md(x.d)+'</span><div class="t"><b>'+esc(x.t)+'</b><small>'+esc([x.ty,x.c].filter(Boolean).join(' · '))+'</small><div class="bar2"><i style="width:'+p+'%"></i></div></div><div class="v"><b>'+esc(x.v)+'</b><small>/ '+esc(x.m||100)+(x.a!=null?' · 반 평균 '+esc(x.a):'')+'</small></div></div>'}).join(''):'<div class="empty" style="padding:20px">아직 성적 기록이 없어요.</div>')+'</div>';
