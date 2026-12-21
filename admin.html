@@ -2232,7 +2232,7 @@ body.is-home .mhi .mhi-m textarea{height:78px;resize:vertical;font-size:13.5px!i
 html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3631}html.dark .habi{border-color:#3a3631}
 @media(max-width:1100px){body.is-home .mhi .mhi-m{flex-basis:300px}}
 @media(max-width:820px) and (hover:none){body.is-home .mhi{display:block!important}body.is-home .mhi .mhi-m{display:none}}
-.hgrid.hg3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hgrid.hg3{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:stretch}.hgrid.hg3>.card:only-child{grid-column:1/-1}
 @media(max-width:1100px){.hgrid.hg3{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 @media(max-width:820px) and (hover:none){.hgrid.hg3{grid-template-columns:1fr}}
 .hbd-stack{display:flex;flex-direction:column;gap:12px;min-width:0}.hbd-stack .hbd{flex:1}.hbd-stack .hbd-l{max-height:150px}
@@ -2240,6 +2240,8 @@ html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3
 .hbd.ev .hlk{color:#2f7a3d}.hbd.ev .hbd-l{max-height:none}.hbi.hev{display:flex;gap:9px;align-items:flex-start}.hbi.hev>div{min-width:0;flex:1}.hbi.hev .dchip{flex:0 0 auto;margin-top:1px}
 @media(max-width:1100px){.hboard.c3{grid-template-columns:1fr 1fr!important}.hboard.c3>.hbd.ev{grid-column:1/-1}}
 @media(max-width:700px){.hboard.c3,.hboard.c2{grid-template-columns:1fr!important}}
+.haw .awv{flex-direction:row!important;flex-wrap:wrap;align-items:flex-start;gap:12px!important}.haw .awv>.awvg{flex:1 1 180px;min-width:160px}
+.haw .acb{margin-bottom:0}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -2583,7 +2585,7 @@ V.today=function(){
   h+='<section class="card hwide"><div class="card-h"><h3><button class="hlk" data-go="students">'+(dd.getMonth()+1)+'월 생일 <i>›</i></button></h3><span class="r">'+(bd.length?bd.length+'명':'')+'</span></div>'+(bd.length?(function(){var Y=String(dd.getFullYear()),gf=function(x){return !!((stu(x).gift||{})[Y])},col=function(L,nm,cl){var g=L.filter(gf).length;return '<div class="bdc '+cl+'"><div class="bdh">'+nm+'<span>'+L.length+'명'+(L.length?' · 선물 '+g+'/'+L.length:'')+'</span></div>'+(L.length?L.map(function(x){var d=+stu(x).birth.slice(8),now=d===dd.getDate(),past=d<dd.getDate(),gv=gf(x);return '<div class="bdr'+(now?' now':'')+(past&&!gv?' miss':'')+'">'+emb(x)+'<b>'+esc(sname(x))+'</b><span class="bdd">'+d+'일'+(now?' · 오늘':'')+'</span><button class="gift'+(gv?' on':'')+'" data-gift="'+x+'" title="선물 '+(gv?'줬어요 (누르면 취소)':'안 줬어요')+'">'+(gv?'✓':'🎁')+'</button></div>'}).join(''):'<div class="bde">없음</div>')+'</div>'};return '<div class="bdcols">'+col(bd.filter(function(x){return !isBX(x)}),'베다','v')+col(bd.filter(isBX),'블랙엑스','b')+'</div>'})():'<div class="empty">이번 달 생일인 학생이 없어요</div>')+'</section>';
   /* 전월 수상자 */
   var am=latestAwardMonth(),awV=am?Object.keys((S.awards[am]||{}).items||{}).filter(function(k){var x=S.awards[am].items[k];return x&&x.award&&stu(x.sid)&&acOf(x.sid)==='베다'}).length:0;
-  if(awV){h+='<section class="card"><div class="card-h"><h3><button class="hlk" data-go="awards">이달의 상장 <i>›</i></button></h3><span class="r">'+(am?+am.slice(5)+'월 수상':'')+'</span></div><div class="acb v"><div class="acbh">베다<span>'+awV+'명</span></div>';
+  if(awV){h+='<section class="card haw"><div class="card-h"><h3><button class="hlk" data-go="awards">이달의 상장 <i>›</i></button></h3><span class="r">'+(am?+am.slice(5)+'월 수상':'')+'</span></div><div class="acb v"><div class="acbh">베다<span>'+awV+'명</span></div>';
   var it=S.awards[am].items||{},grp={};Object.keys(it).forEach(function(k){var x=it[k];if(!x||!x.award||!stu(x.sid)||acOf(x.sid)!=='베다')return;var an=String(x.award).replace(/^[^가-힣A-Za-z]+/,'').replace(/\(1-2학년 대상\)/,'').trim();(grp[an]=grp[an]||[]).push(k)});
     var ks=Object.keys(grp).sort(function(a,b){var ia=AW_ORDER.findIndex(function(o){return a.indexOf(o[0])>=0}),ib=AW_ORDER.findIndex(function(o){return b.indexOf(o[0])>=0});return (ia<0?99:ia)-(ib<0?99:ib)});
     h+='<div class="awv">'+ks.map(function(a){var c=awColor(a),L=grp[a].sort(function(p,q){return stuCmp(it[p].sid,it[q].sid)}),g=L.filter(function(k){return it[k].given}).length;return '<div class="awvg"><div class="awvh" style="color:'+c[1]+';background:'+c[2]+'">'+esc(a)+'<span>'+L.length+'명 · 증정 '+g+'/'+L.length+'</span></div>'+L.map(function(k){var x=it[k],gv=!!x.given;return '<div class="bdr awvr'+(gv?' gv':'')+'">'+emb(x.sid)+'<b>'+esc(sname(x.sid))+'</b><span class="bdd">'+esc(stu(x.sid).grade||'')+'</span><button class="gift'+(gv?' on':'')+'" data-awg="'+am+'|'+k+'" title="상장 '+(gv?'줬어요 (누르면 취소)':'안 줬어요')+'">'+(gv?'✓ 증정 완료':'🏅 상장 증정')+'</button></div>'}).join('')+'</div>'}).join('')+'</div></div></section>'}
@@ -4127,5 +4129,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797840301"></script>
+<script src="shim.js?v=1797840515"></script>
 </body></html>
