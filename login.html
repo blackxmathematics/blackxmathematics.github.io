@@ -104,6 +104,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(250,247,241,.92);backdrop
 .pt .btn{background:#fff;color:var(--ink)}
 @media(max-width:560px){.kpi{grid-template-columns:repeat(2,1fr)}.r2{grid-template-columns:1fr}}
 .staff{display:block;text-align:center;margin-top:8px;font-size:12.5px;color:#a99f8c;text-decoration:none}.staff:hover{color:#6b5320;text-decoration:underline}
+.pnc{border-left:4px solid #b8913a;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -269,11 +270,14 @@ var PV={},KID=null,MON=null,NOTES=[];
 function ym(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
 function md(s){var p=String(s||'').split('-');if(p.length<3)return s||'';var d=new Date(+p[0],+p[1]-1,+p[2]);return (+p[1])+'/'+(+p[2])+' ('+'일월화수목금토'[d.getDay()]+')'}
 function parentView(M){$('#apptitle').textContent='학부모 페이지';var sids=M.sids||[];
-  $('#main').innerHTML='<div class="hi"><h2>'+esc(M.name)+' 학부모님, 안녕하세요</h2><p>자녀의 출결과 성적, 학원 안내를 확인하실 수 있어요.</p></div><div class="bar"><div class="tabs" id="kids"></div></div><div id="pbody"><div class="empty">불러오는 중…</div></div>';
-  if(!sids.length){$('#pbody').innerHTML='<div class="empty">연결된 자녀가 없어요. 학원에 말씀해 주세요.</div>'}
+  $('#main').innerHTML='<div class="hi"><h2>'+esc(M.name)+' 학부모님, 안녕하세요</h2><p>학원 안내와 자녀의 출결·성적을 확인하실 수 있어요.</p></div><div id="pnote"></div><div class="bar"><div class="tabs" id="kids"></div></div><div id="pbody"><div class="empty">불러오는 중…</div></div>';
+  if(!sids.length){$('#pbody').innerHTML='<div class="empty">연결된 자녀가 없어요. 학원에 말씀해 주세요.</div>'}PACAD=M.academy||'';
   Promise.all(sids.map(function(s){return fs.doc('pv/'+s).get().then(function(d){if(d.exists)PV[s]=d.data()}).catch(function(){})})
     .concat([fs.collection('pnotices').get().then(function(q){NOTES=q.docs.map(function(d){var x=d.data();x.id=d.id;return x})}).catch(function(){NOTES=[]})]))
-  .then(function(){KID=sids.filter(function(s){return PV[s]})[0]||sids[0];MON=ym(new Date());pdraw()})}
+  .then(function(){if(!sids.length){pnotes();return}KID=sids.filter(function(s){return PV[s]})[0]||sids[0];MON=ym(new Date());pdraw()})}
+var PACAD='';
+function pnotes(acad){acad=acad||PACAD;var N=NOTES.filter(function(n){return !n.hidden&&(!n.acad||n.acad==='all'||n.acad===acad)}).sort(function(a,b){return (b.d||'').localeCompare(a.d||'')});
+  $('#pnote').innerHTML='<div class="card pnc"><h3>📢 공지 · 안내'+(N.length?'<span class="r">'+N.length+'건</span>':'')+'</h3>'+(N.length?N.map(function(n){return '<div class="nt"><b>'+esc(n.title)+'</b><small>'+md(n.d)+'</small><p>'+esc(n.body||'')+'</p></div>'}).join(''):'<div class="empty" style="padding:20px">새 공지가 없어요.</div>')+'</div>'}
 function pdraw(){var ks=Object.keys(PV);
   $('#kids').innerHTML=ks.length>1?ks.map(function(s){return '<button data-k="'+s+'" class="'+(s===KID?'on':'')+'">'+esc(PV[s].name)+'</button>'}).join(''):'';
   $$('#kids button').forEach(function(b){b.onclick=function(){KID=b.dataset.k;pdraw()}});
@@ -290,8 +294,7 @@ function pdraw(){var ks=Object.keys(PV);
     var sc=P.sc||[];
     h+='<div class="card"><h3>📝 성적<span class="r">최근 '+sc.length+'건</span></h3>'+(sc.length?sc.map(function(x){var p=Math.max(0,Math.min(100,x.v/(x.m||100)*100));return '<div class="sc"><span class="d" style="color:var(--sub);font-size:13.5px">'+md(x.d)+'</span><div class="t"><b>'+esc(x.t)+'</b><small>'+esc([x.ty,x.c].filter(Boolean).join(' · '))+'</small><div class="bar2"><i style="width:'+p+'%"></i></div></div><div class="v"><b>'+esc(x.v)+'</b><small>/ '+esc(x.m||100)+(x.a!=null?' · 반 평균 '+esc(x.a):'')+'</small></div></div>'}).join(''):'<div class="empty" style="padding:20px">아직 성적 기록이 없어요.</div>')+'</div>';
   }
-  var acad=P&&P.academy,N=NOTES.filter(function(n){return !n.hidden&&(!n.acad||n.acad==='all'||n.acad===acad)}).sort(function(a,b){return (b.d||'').localeCompare(a.d||'')});
-  h+='<div class="card"><h3>📢 공지 · 안내</h3>'+(N.length?N.map(function(n){return '<div class="nt"><b>'+esc(n.title)+'</b><small>'+md(n.d)+'</small><p>'+esc(n.body||'')+'</p></div>'}).join(''):'<div class="empty" style="padding:20px">새 공지가 없어요.</div>')+'</div>';
+  pnotes(P&&P.academy);
   if(P&&P.upd)h+='<p class="upd">'+new Date(P.upd).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' 기준 자료예요.</p>';
   $('#pbody').innerHTML=h;
   $$('[data-mo]').forEach(function(b){b.onclick=function(){var p=MON.split('-'),d=new Date(+p[0],+p[1]-1+(+b.dataset.mo),1);if(d>new Date())return;MON=ym(d);pdraw()}})}
