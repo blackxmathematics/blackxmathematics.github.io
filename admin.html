@@ -2278,6 +2278,9 @@ td .empty{margin:6px 0}
 html.dark .empty{background:#2a2826;border-color:#46413a}
 .tb tbody tr{transition:background .12s}.tb tbody tr:hover>td{background:#fbf7ee}html.dark .tb tbody tr:hover>td{background:#34312c}
 .card-h h3{font-size:16px;font-weight:800;letter-spacing:-.2px}
+.bk-sw{position:relative}.bk-sg{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #e6dcc6;border-radius:12px;box-shadow:0 14px 30px -12px rgba(60,40,10,.35);max-height:280px;overflow:auto;padding:4px}
+.bk-sg button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}.bk-sg button:hover{background:#f6efe1}.bk-sg button small{margin-left:auto;font-size:11px;color:var(--sub)}.bk-sg button.new{color:#2f7a3d;font-weight:700;border-top:1px dashed #efe4c9;border-radius:0 0 8px 8px}
+html.dark .bk-sg{background:#2a2826;border-color:#46413a}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -3524,7 +3527,6 @@ V.books=function(){var f=sub.bt||'요청';if(f==='own'&&ownOk())return ownView()
   var ids=all.filter(function(k){var o=S.books[k];return o.status===f&&(!mine||o.by===ME)&&(!mf||bkMon(o)===mf)}).sort(function(a,b){var x=S.books[a],y=S.books[b];return f==='요청'?String(x.reqAt).localeCompare(String(y.reqAt)):String((f==='주문완료'?y.orderAt:y.inAt)||y.reqAt).localeCompare(String((f==='주문완료'?x.orderAt:x.inAt)||x.reqAt))});
   var nerr=all.filter(function(k){return S.books[k].status!=='입고완료'&&bkErr(S.books[k])}).length;
   var h='<div class="toolbar"><div class="tabs2">'+BTABS.map(function(x){return '<button class="'+(x[0]===f?'on':'')+'" data-bt="'+x[0]+'">'+x[1]+(x[0]!=='입고완료'&&cnt[x[0]]?' <b class="cnt">'+cnt[x[0]]+'</b>':'')+'</button>'}).join('')+(bkOrderOk()?'<button data-bt="boss" class="own">👑 원장님 확인</button>':'')+(ownOk()?'<button data-bt="own" class="own">자체교재</button>':'')+'</div><span style="flex:1"></span><button class="btn pri" id="bnew">'+ic('plus',15)+'교재 주문 요청</button></div>';
-  h+='<div class="bk-guide"><div class="bk-steps"><span class="'+(f==='요청'?'on':'')+'">① 선생님 요청</span><i>›</i><span class="'+(f==='주문완료'?'on':'')+'">② 원장님 주문 완료</span><i>›</i><span class="'+(f==='입고완료'?'on':'')+'">③ 교재 받으면 입고 완료</span></div><p>반 전원이 쓰는 교재는 실사용자를 안 적어도 돼요. 부수가 반 인원과 다를 때만 실사용자를 적어 주세요.</p></div>';
   var mons={};all.filter(function(k){return S.books[k].status===f}).forEach(function(k){var m=bkMon(S.books[k]);if(m)mons[m]=1});
   h+='<div class="bk-fil"><button data-bmine="0" class="'+(mine?'':'on')+'">전체</button>'+(ME?'<button data-bmine="1" class="'+(mine?'on':'')+'">내 주문만</button>':'')+'<span class="sep"></span><select class="in sm" id="bmon"><option value="">모든 달</option>'+Object.keys(mons).sort(function(a,b){return parseInt(a)-parseInt(b)}).map(function(m){return '<option'+(m===mf?' selected':'')+'>'+m+'</option>'}).join('')+'</select>'+(nerr?'<span class="bk-errn">⚠️ 실사용자 확인 필요 '+nerr+'건</span>':'')+'</div>';
   var sel=f!=='입고완료'&&(f==='주문완료'||bkOrderOk())&&ids.length>1;
@@ -3609,22 +3611,30 @@ function ownAfter(){$$('[data-bt]').forEach(function(b){b.onclick=function(){sub
   var fi=$('#ofile');$$('[data-oimg]').forEach(function(b){b.onclick=function(){OIMGK=b.dataset.oimg;fi.value='';fi.click()}});
   if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f||!OIMGK)return;var k=OIMGK;toast('사진 올리는 중…');
     Promise.resolve(window.claude&&claude.use?claude.use('assets'):null).then(function(A){if(!A){toast('사진을 올릴 수 없어요 (권한 없음)');return}return A.upload(f).then(function(r){var o=Object.assign({kind:'oc'},ownItem(k),{img:r.id});S.books[k]=o;save('books',k,o);render();toast('사진을 넣었어요')})}).catch(function(){toast('사진을 올리지 못했어요')})}}
+function bkNorm(t){return String(t||'').toLowerCase().replace(/[\s\-·()\[\]]/g,'')}
+function bkAll(){var u={},L=[];BOOK_CAT.forEach(function(c){c[1].forEach(function(t){if(!u[t]){u[t]=1;L.push([t,c[0]])}})});Object.keys(S.books).forEach(function(k){var o=S.books[k];if(o.title&&!o.kind&&!u[o.title]){u[o.title]=1;L.push([o.title,'주문했던 교재'])}});return L}
+function bkSuggest(q){var L=bkAll(),n=bkNorm(q);if(!n)return [];var toks=String(q).toLowerCase().split(/\s+/).filter(Boolean).map(bkNorm);
+  return L.map(function(x){var t=bkNorm(x[0]),sc=0;if(t.indexOf(n)>=0)sc=3+(t.indexOf(n)===0?1:0);else if(toks.every(function(k){return t.indexOf(k)>=0}))sc=2;else{var hit=0;for(var i=0;i<n.length;i++)if(t.indexOf(n[i])>=0)hit++;if(hit/n.length>=.75&&n.length>=2)sc=1}return [x,sc]}).filter(function(a){return a[1]>0}).sort(function(a,b){return b[1]-a[1]||a[0][0].localeCompare(b[0][0],'ko')}).slice(0,12).map(function(a){return a[0]})}
 function bookDlg(id){var b=id?S.books[id]:{qty:'',mon:(new Date().getMonth()+1)+'월'};
-  var used={};Object.keys(S.books).forEach(function(k){var t=S.books[k].title;if(t&&!S.books[k].kind)used[t]=1});var known={};BOOK_CAT.forEach(function(c){c[1].forEach(function(t){known[t]=1})});var extra=Object.keys(used).filter(function(t){return !known[t]}).sort();
-  var cats=BOOK_CAT.concat(extra.length?[['직접 입력했던 교재',extra]]:[]);
-  var myC=Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&!C.clinic&&!C.auto}).sort(function(a,x){var A=canSee(a)&&clsTn(a)===ME?0:1,B=canSee(x)&&clsTn(x)===ME?0:1;return A-B||clsGr(a)-clsGr(x)||cls(a).name.localeCompare(cls(x).name,'ko')});
+  var mineC=Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&!C.clinic&&!C.auto&&(clsTn(c)===ME||(C.link&&clsTn(C.link)===ME))});
+  var CL=(mineC.length?mineC:Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&!C.clinic&&!C.auto&&canSee(c)})).sort(function(a,x){return clsGr(a)-clsGr(x)||cls(a).name.localeCompare(cls(x).name,'ko')});
+  if(b.cid&&CL.indexOf(b.cid)<0&&cls(b.cid))CL.unshift(b.cid);
   modal('<h2>📚 '+(id?'주문 고치기':'교재 주문 요청')+'</h2>'+
-    '<label>교재 <small class="muted">목록에 없으면 직접 적어 주세요</small></label><input class="in" id="bt" list="blist" value="'+esc(b.title||'')+'" placeholder="교재 이름을 검색하거나 직접 입력" autocomplete="off"><datalist id="blist">'+cats.map(function(c){return c[1].map(function(t){return '<option value="'+esc(t)+'" label="'+esc(c[0])+'">'}).join('')}).join('')+'</datalist>'+
-    '<div class="bk-pick">'+cats.map(function(c,i){return '<details'+(i===0&&!b.title?'':'')+'><summary>'+esc(c[0])+' <small>'+c[1].length+'</small></summary><div>'+c[1].map(function(t){return '<button type="button" data-bpk="'+esc(t)+'" class="'+(t===b.title?'on':'')+'">'+esc(t)+'</button>'}).join('')+'</div></details>'}).join('')+'</div>'+
-    '<div class="f3"><div><label>반</label><select class="in" id="bc"><option value="">— 반 고르기</option>'+myC.map(function(c){return '<option value="'+c+'"'+(c===b.cid?' selected':'')+'>'+esc(cls(c).name)+' ('+roster(c).length+'명)</option>'}).join('')+'</select></div><div><label>부수</label><input type="number" class="in" id="bq" value="'+esc(b.qty||'')+'" min="1"></div><div><label>주문월</label><select class="in" id="bmo">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<option'+(m+'월'===(b.mon||bkMon(b))?' selected':'')+'>'+m+'월</option>'}).join('')+'</select></div></div>'+
-    '<div id="bkhint" class="bk-hint"></div><div id="bkusers" style="display:none"><label>실사용자 <small class="muted">부수가 반 인원과 다를 때만 적어요</small></label><input class="in" id="bu" value="'+esc(b.users||'')+'" placeholder="예) 김철수, 이영희 / 신입생 2명 추가"></div>'+
-    '<label>메모</label><input class="in" id="bn" value="'+esc(b.note||'')+'" placeholder="예) 답지 포함, 급해요">',
-   [id?['삭제','del',function(){if(!confirmDel('이 주문을 지울까요?'))return false;remove('books',id);delete S.books[id];render();return true}]:null,['취소'],[id?'저장':'요청하기','pri',function(){var t=$('#bt').value.trim();if(!t){$('#bt').focus();return false}var q=+$('#bq').value||0;if(!q){$('#bq').focus();return false}
-     var cid=$('#bc').value,ro=cid?roster(cid).length:0,u=$('#bu').value.trim();if(cid&&ro&&q!==ro&&!u){$('#bkusers').style.display='';$('#bu').focus();toast('부수가 반 인원과 달라요 — 실사용자를 적어 주세요');return false}
-     var k=id||nid(),o=Object.assign({status:'요청',reqAt:new Date().toISOString(),by:ME||''},b,{title:t,cid:cid,qty:q,mon:$('#bmo').value,users:(cid&&ro&&q!==ro)?u:'',note:$('#bn').value.trim()});S.books[k]=o;save('books',k,o);render();toast(id?'고쳤어요':'주문 요청을 보냈어요');return true}]],true);
-  var hint=function(){var c=$('#bc').value,ro=c?roster(c).length:0,q=+$('#bq').value||0,diff=c&&ro&&q&&q!==ro;$('#bkusers').style.display=diff||$('#bu').value?'':'none';$('#bkhint').innerHTML=c?(diff?'<span class="w">⚠️ '+esc(cls(c).name)+' 인원은 '+ro+'명이에요. 부수와 달라서 실사용자를 적어야 해요.</span>':'<span class="ok">✓ '+esc(cls(c).name)+' '+ro+'명 전원 사용</span>'):''};
-  $('#bc').onchange=function(){if(this.value)$('#bq').value=roster(this.value).length;hint()};$('#bq').oninput=hint;hint();
-  $$('[data-bpk]').forEach(function(x){x.onclick=function(){$('#bt').value=x.dataset.bpk;$$('[data-bpk]').forEach(function(y){y.classList.toggle('on',y===x)})}})}
+    '<label>교재</label><div class="bk-sw"><input class="in" id="bt" value="'+esc(b.title||'')+'" placeholder="교재 이름을 적으면 비슷한 교재가 떠요 (예: 쎈연산 중등)" autocomplete="off" spellcheck="false"><div class="bk-sg" id="bksg"></div></div>'+
+    '<div class="f3"><div><label>반 <small class="muted">'+(mineC.length?'내 반':'볼 수 있는 반')+'</small></label><select class="in" id="bc"><option value="">— 반 고르기</option>'+CL.map(function(c){return '<option value="'+c+'"'+(c===b.cid?' selected':'')+'>'+esc(cls(c).name)+' ('+roster(c).length+'명)</option>'}).join('')+'</select></div><div><label>부수</label><input type="number" class="in" id="bq" value="'+esc(b.qty||'')+'" min="1"></div><div><label>주문월</label><select class="in" id="bmo">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<option'+(m+'월'===(b.mon||bkMon(b))?' selected':'')+'>'+m+'월</option>'}).join('')+'</select></div></div>'+
+    '<div id="bkhint" class="bk-hint"></div>'+
+    '<label>실사용자 <small class="muted">반 전원이 쓰면 비워 두세요 · 부수가 반 인원과 다르면 꼭 적어요</small></label><textarea class="in" id="bu" rows="2" autocomplete="off" placeholder="예) 김철수, 이영희 / 신입생 1명 추가">'+esc(b.users||'')+'</textarea>'+
+    '<label>메모</label><input class="in" id="bn" autocomplete="off" value="'+esc(b.note||'')+'" placeholder="예) 답지 포함, 급해요">',
+   [id?['삭제','del',function(){if(!confirmDel('이 주문을 지울까요?'))return false;remove('books',id);delete S.books[id];render();return true}]:null,['취소'],[id?'저장':'요청하기','pri',function(){var t=$('#bt').value.trim().replace(/\s+/g,' ');if(!t){$('#bt').focus();return false}var q=+$('#bq').value||0;if(!q){$('#bq').focus();return false}
+     var cid=$('#bc').value,ro=cid?roster(cid).length:0,u=$('#bu').value.trim();if(cid&&ro&&q!==ro&&!u){$('#bu').focus();toast('부수가 반 인원과 달라요 — 실사용자를 적어 주세요');return false}
+     var k=id||nid(),o=Object.assign({status:'요청',reqAt:new Date().toISOString(),by:ME||''},b,{title:t,cid:cid,qty:q,mon:$('#bmo').value,users:u,note:$('#bn').value.trim()});S.books[k]=o;save('books',k,o);render();toast(id?'고쳤어요':'주문 요청을 보냈어요');return true}]],true);
+  var sg=$('#bksg'),inp=$('#bt');
+  var draw=function(){var q=inp.value.trim();if(!q){sg.innerHTML='';sg.style.display='none';return}var L=bkSuggest(q),exact=L.some(function(x){return x[0]===q});
+    sg.innerHTML=L.map(function(x){return '<button type="button" data-bsg="'+esc(x[0])+'"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></button>'}).join('')+(exact?'':'<button type="button" class="new" data-bsg="'+esc(q)+'">➕ 「'+esc(q)+'」 새 교재로 추가</button>');sg.style.display='block';
+    $$('[data-bsg]').forEach(function(x){x.onmousedown=function(e){e.preventDefault();inp.value=x.dataset.bsg;sg.style.display='none'}})};
+  inp.oninput=draw;inp.onfocus=draw;inp.onblur=function(){setTimeout(function(){sg.style.display='none'},150)};
+  var hint=function(){var c=$('#bc').value,ro=c?roster(c).length:0,q=+$('#bq').value||0,diff=c&&ro&&q&&q!==ro;$('#bkhint').innerHTML=c?(diff?'<span class="w">⚠️ '+esc(cls(c).name)+' 인원은 '+ro+'명이에요. 부수와 달라서 아래 실사용자를 적어 주세요.</span>':'<span class="ok">✓ '+esc(cls(c).name)+' '+ro+'명 전원 사용</span>'):''};
+  $('#bc').onchange=function(){if(this.value)$('#bq').value=roster(this.value).length;hint()};$('#bq').oninput=hint;hint()}
 
 /* ---------- 월말 발송 ---------- */
 function sendProgress(m){var who=ME?studentsOfTeacher(teachers().indexOf(ME)):active(),it=(S.sends[m]||{}).items||{},fb=who.filter(function(s){return (it[s]||{}).fb}).length,bk=who.filter(function(s){return (it[s]||{}).book}).length,n=who.length||1;
@@ -4212,5 +4222,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797853049"></script>
+<script src="shim.js?v=1797857043"></script>
 </body></html>
