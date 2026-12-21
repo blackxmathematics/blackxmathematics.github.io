@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(250,247,241,.92);backdrop
 .card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
 .card h3{margin:0 0 12px;font-size:16.5px;display:flex;align-items:center;gap:8px}.card h3 .r{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub)}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.kpi div{background:#f6f1e7;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:22px}.kpi span{font-size:12.5px;color:var(--sub)}
+.kpi div,.kpi button{background:#f6f1e7;border:2px solid transparent;border-radius:12px;padding:12px;text-align:center;font-family:inherit;color:inherit;cursor:pointer}.kpi button:disabled{cursor:default;opacity:.75}.kpi button:not(:disabled):hover{border-color:#e2c27a}.kpi button.on{border-color:#b8913a;background:#fff8e8}.kpi b{display:block;font-size:22px}.kpi span{font-size:12.5px;color:var(--sub)}
 .kpi .y b{color:#a36a00}.kpi .r b{color:var(--bad)}
 .ln{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.ln:last-child{border:0}
 .ln .d{width:84px;color:var(--sub);flex:none;font-size:13.5px}
@@ -105,6 +105,14 @@ header{position:sticky;top:0;z-index:5;background:rgba(250,247,241,.92);backdrop
 @media(max-width:560px){.kpi{grid-template-columns:repeat(2,1fr)}.r2{grid-template-columns:1fr}}
 .staff{display:block;text-align:center;margin-top:8px;font-size:12.5px;color:#a99f8c;text-decoration:none}.staff:hover{color:#6b5320;text-decoration:underline}
 .pnc{border-left:4px solid #b8913a;margin-bottom:14px}
+.adet{margin-top:10px}.adh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:4px 0 6px}.adh button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;color:var(--sub)}
+.ln .lcx{display:flex;flex-direction:column}.ln .lcx small{color:var(--sub);font-size:13px;margin-top:2px}
+.pmk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}.pmk button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:700 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}.pmk button small{font-weight:500;font-size:11.5px;color:var(--sub)}.pmk button.on{border-color:#2b241c;background:#faf6ee}
+#pmt{resize:vertical;min-height:84px;font-family:inherit;font-size:15px;line-height:1.5}.pmb{display:flex;align-items:center;gap:10px;margin-top:10px}.pmb .btn{margin-left:auto;padding:10px 22px}
+.pml{margin-top:16px;border-top:1px solid var(--line)}.pmi{padding:12px 0;border-bottom:1px solid var(--line)}.pmi:last-child{border:0}.pmi-h{display:flex;align-items:center;gap:8px}.pmi-h small{color:var(--sub)}.pmi p{margin:6px 0 0;font-size:14.5px;line-height:1.55}
+.pmc{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px}.pmc.q{background:#fdf0ee;color:#b0352a}.pmc.m{background:#eef3fa;color:#3b5f93}.pst{font-size:12px;font-weight:700;color:var(--sub)}.pst.ok{color:#2f7a3d}
+.prp{margin-top:8px;background:#f6efe1;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.55}.prp b{display:block;font-size:12px;color:#8a6a2a;margin-bottom:2px}
+.pmi-h .sp{flex:1}
 </style>
 </head>
 <body>
@@ -227,7 +235,7 @@ function route(u){if(BUSY)return;var em=(u.email||'').toLowerCase();
     if(M.status!=='ok'){wait('<div class="ic">🔒</div><h2>사용이 멈춘 계정이에요</h2><p>학원에 문의해 주세요.</p><button class="btn ghost" data-out>로그아웃</button>');return}
     if(M.role==='teacher'){location.replace('admin');return}
     $('#auth').style.display='none';$('#app').style.display='block';$('#who').textContent=M.name+(M.role==='parent'?' 학부모님':'');
-    if(M.role==='student')studentView(M);else parentView(M)
+    if(M.role==='student')studentView(M);else{if(!(M.sids||[]).length){$('#app').style.display='none';$('#auth').style.display='grid';wait('<div class="ic">👪</div><h2>자녀 연결을 기다리고 있어요</h2><p>학원에서 자녀를 연결해야 이용할 수 있어요.<br>학원에 말씀해 주세요.</p><button class="btn ghost" data-out>로그아웃</button>');return}PUID=u.uid;parentView(M)}
   }).catch(function(){err('불러오지 못했어요. 새로고침해 주세요.')})}
 $('#out').onclick=function(){auth.signOut()};
 function signedNote(u){var em=u.email||'',nm=/@members\./.test(em)?'아이디로 가입한':'<b>'+esc(em)+'</b>';
@@ -269,13 +277,28 @@ $('#pc').onclick=closeP;$('#pl').onclick=function(e){if(e.target.id==='pl')close
 var PV={},KID=null,MON=null,NOTES=[];
 function ym(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
 function md(s){var p=String(s||'').split('-');if(p.length<3)return s||'';var d=new Date(+p[0],+p[1]-1,+p[2]);return (+p[1])+'/'+(+p[2])+' ('+'일월화수목금토'[d.getDay()]+')'}
-function parentView(M){$('#apptitle').textContent='학부모 페이지';var sids=M.sids||[];
+function parentView(M){$('#apptitle').textContent='학부모 페이지';PNAME=M.name||'';var sids=M.sids||[];
   $('#main').innerHTML='<div class="hi"><h2>'+esc(M.name)+' 학부모님, 안녕하세요</h2><p>학원 안내와 자녀의 출결·성적을 확인하실 수 있어요.</p></div><div id="pnote"></div><div class="bar"><div class="tabs" id="kids"></div></div><div id="pbody"><div class="empty">불러오는 중…</div></div>';
   if(!sids.length){$('#pbody').innerHTML='<div class="empty">연결된 자녀가 없어요. 학원에 말씀해 주세요.</div>'}PACAD=M.academy||'';
   Promise.all(sids.map(function(s){return fs.doc('pv/'+s).get().then(function(d){if(d.exists)PV[s]=d.data()}).catch(function(){})})
     .concat([fs.collection('pnotices').get().then(function(q){NOTES=q.docs.map(function(d){var x=d.data();x.id=d.id;return x})}).catch(function(){NOTES=[]})]))
   .then(function(){if(!sids.length){pnotes();return}KID=sids.filter(function(s){return PV[s]})[0]||sids[0];MON=ym(new Date());pdraw()})}
-var PACAD='';
+var PACAD='',ATTF='',PUID='',PNAME='',PMS=null,PMCAT='메모';
+function pmFetch(){var q=fs.collection('pmsg');q=q.where?q.where('uid','==',PUID):q;return q.get().then(function(r){var L=[];r.docs.forEach(function(d){var x=d.data();x.id=d.id;if(x.uid===PUID)L.push(x)});L.sort(function(a,b){return pmT(b)-pmT(a)});PMS=L}).catch(function(e){console.error(e);PMS=[]})}
+function pmT(m){var a=m.at;return a&&a.toMillis?a.toMillis():(a&&a.seconds?a.seconds*1000:+a||0)}
+function pmDraw(P){var el=$('#pmc');if(!el)return;if(PMS===null){el.innerHTML='<h3>✉️ 선생님께 남기기</h3><div class="empty" style="padding:16px">불러오는 중…</div>';pmFetch().then(function(){pmDraw(P)});return}
+  var tns=P.tns||[],mine=PMS.filter(function(m){return m.sid===KID});
+  var h='<h3>✉️ 선생님께 남기기'+(tns.length?'<span class="r">받는 분 · '+esc(tns.join(', '))+'</span>':'')+'</h3>'+
+    '<div class="pmk"><button type="button" data-pc="메모" class="'+(PMCAT==='메모'?'on':'')+'">📝 메모 <small>전달할 내용</small></button><button type="button" data-pc="문의" class="'+(PMCAT==='문의'?'on':'')+'">💬 문의 <small>답장이 필요해요</small></button></div>'+
+    '<textarea class="in" id="pmt" rows="3" maxlength="1000" placeholder="'+(PMCAT==='문의'?'궁금한 점을 적어 주세요. 선생님이 답장을 남겨 드려요.':'예) 오늘 병원 때문에 20분 늦어요.')+'"></textarea>'+
+    '<div class="pmb"><span class="note" style="margin:0">'+esc(P.name)+' 담당 선생님께 전달돼요.</span><button class="btn" id="pms" type="button">보내기</button></div>';
+  if(mine.length)h+='<div class="pml">'+mine.map(function(m){var d=new Date(pmT(m));var st=m.reply?'<span class="pst ok">답장 왔어요</span>':m.st==='new'?'<span class="pst">전달됨</span>':'<span class="pst ok">선생님이 확인했어요</span>';
+    return '<div class="pmi"><div class="pmi-h"><span class="pmc '+(m.cat==='문의'?'q':'m')+'">'+esc(m.cat)+'</span><small>'+(pmT(m)?(d.getMonth()+1)+'/'+d.getDate():'')+'</small><span class="sp"></span>'+st+'</div><p>'+esc(m.text).replace(/\n/g,'<br>')+'</p>'+(m.reply?'<div class="prp"><b>'+esc(m.rby||'선생님')+'</b>'+esc(m.reply).replace(/\n/g,'<br>')+'</div>':'')+'</div>'}).join('')+'</div>';
+  el.innerHTML=h;
+  $$('[data-pc]',el).forEach(function(b){b.onclick=function(){var v=$('#pmt').value;PMCAT=b.dataset.pc;pmDraw(P);$('#pmt').value=v}});
+  $('#pms').onclick=function(){var t=$('#pmt').value.trim(),b=this;if(!t){$('#pmt').focus();return}b.disabled=true;b.textContent='보내는 중…';
+    fs.collection('pmsg').add({uid:PUID,pname:PNAME,sid:KID,sname:P.name||'',to:tns.slice(0,6),cat:PMCAT,text:t.slice(0,1000),st:'new',at:TS()})
+    .then(function(){PMS=null;pmDraw(P)}).catch(function(e){console.error(e);b.disabled=false;b.textContent='보내기';alert('보내지 못했어요. 잠시 뒤에 다시 해 주세요.')})}}
 function pnotes(acad){acad=acad||PACAD;var N=NOTES.filter(function(n){return !n.hidden&&(!n.acad||n.acad==='all'||n.acad===acad)}).sort(function(a,b){return (b.d||'').localeCompare(a.d||'')});
   $('#pnote').innerHTML='<div class="card pnc"><h3>📢 공지 · 안내'+(N.length?'<span class="r">'+N.length+'건</span>':'')+'</h3>'+(N.length?N.map(function(n){return '<div class="nt"><b>'+esc(n.title)+'</b><small>'+md(n.d)+'</small><p>'+esc(n.body||'')+'</p></div>'}).join(''):'<div class="empty" style="padding:20px">새 공지가 없어요.</div>')+'</div>'}
 function pdraw(){var ks=Object.keys(PV);
@@ -287,17 +310,20 @@ function pdraw(){var ks=Object.keys(PV);
     var att=(P.att||[]).filter(function(a){return a.d.slice(0,7)===MON}),c={출석:0,지각:0,결석:0,조퇴:0};att.forEach(function(a){if(c[a.s]!=null)c[a.s]++});
     var mm=MON.split('-');
     h+='<div class="card"><h3>📅 출결<span class="r mo"><button data-mo="-1" aria-label="이전 달">‹</button>'+(+mm[0])+'년 '+(+mm[1])+'월<button data-mo="1" aria-label="다음 달">›</button></span></h3>'+
-      '<div class="kpi"><div><b>'+c.출석+'</b><span>출석</span></div><div class="y"><b>'+c.지각+'</b><span>지각</span></div><div class="r"><b>'+c.결석+'</b><span>결석</span></div><div><b>'+c.조퇴+'</b><span>조퇴</span></div></div>';
-    var odd=att.filter(function(a){return a.s!=='출석'});
-    h+=odd.length?'<div style="margin-top:10px">'+odd.map(function(a){return '<div class="ln"><span class="d">'+md(a.d)+'</span><span class="tag '+esc(a.s)+'">'+esc(a.s)+'</span><span>'+esc(a.c||'')+'</span></div>'}).join('')+'</div>':(att.length?'<p class="note" style="margin:10px 0 0">이번 달은 모두 출석했어요 👏</p>':'<p class="note" style="margin:10px 0 0">이 달 출결 기록이 없어요.</p>');
+      '<div class="kpi">'+[['출석',''],['지각','y'],['결석','r'],['조퇴','']].map(function(k){return '<button type="button" data-ak="'+k[0]+'" class="'+k[1]+(ATTF===k[0]?' on':'')+'"'+(c[k[0]]?'':' disabled')+'><b>'+c[k[0]]+'</b><span>'+k[0]+'</span></button>'}).join('')+'</div>';
+    var odd=att.filter(function(a){return ATTF?a.s===ATTF:a.s!=='출석'});
+    h+=odd.length?'<div class="adet">'+(ATTF?'<div class="adh">'+esc(ATTF)+' '+odd.length+'번 <button type="button" data-ak="">전체 보기</button></div>':'')+odd.map(function(a){return '<div class="ln"><span class="d">'+md(a.d)+'</span><span class="tag '+esc(a.s)+'">'+esc(a.s)+'</span><span class="lcx">'+esc(a.c||'')+(a.n?'<small>'+esc(a.n)+'</small>':'')+'</span></div>'}).join('')+'</div>':(att.length?'<p class="note" style="margin:10px 0 0">이번 달은 모두 출석했어요 👏</p>':'<p class="note" style="margin:10px 0 0">이 달 출결 기록이 없어요.</p>');
     h+='</div>';
     var sc=P.sc||[];
     h+='<div class="card"><h3>📝 성적<span class="r">최근 '+sc.length+'건</span></h3>'+(sc.length?sc.map(function(x){var p=Math.max(0,Math.min(100,x.v/(x.m||100)*100));return '<div class="sc"><span class="d" style="color:var(--sub);font-size:13.5px">'+md(x.d)+'</span><div class="t"><b>'+esc(x.t)+'</b><small>'+esc([x.ty,x.c].filter(Boolean).join(' · '))+'</small><div class="bar2"><i style="width:'+p+'%"></i></div></div><div class="v"><b>'+esc(x.v)+'</b><small>/ '+esc(x.m||100)+(x.a!=null?' · 반 평균 '+esc(x.a):'')+'</small></div></div>'}).join(''):'<div class="empty" style="padding:20px">아직 성적 기록이 없어요.</div>')+'</div>';
   }
+  if(P)h+='<div class="card" id="pmc"></div>';
   pnotes(P&&P.academy);
   if(P&&P.upd)h+='<p class="upd">'+new Date(P.upd).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' 기준 자료예요.</p>';
   $('#pbody').innerHTML=h;
-  $$('[data-mo]').forEach(function(b){b.onclick=function(){var p=MON.split('-'),d=new Date(+p[0],+p[1]-1+(+b.dataset.mo),1);if(d>new Date())return;MON=ym(d);pdraw()}})}
+  $$('[data-mo]').forEach(function(b){b.onclick=function(){var p=MON.split('-'),d=new Date(+p[0],+p[1]-1+(+b.dataset.mo),1);if(d>new Date())return;MON=ym(d);ATTF='';pdraw()}});
+  $$('[data-ak]').forEach(function(b){b.onclick=function(){var k=b.dataset.ak;ATTF=ATTF===k?'':k;pdraw()}});
+  if(P)pmDraw(P)}
 })();
 </script>
 </body>

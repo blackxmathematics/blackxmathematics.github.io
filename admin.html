@@ -2209,6 +2209,7 @@ html.dark .sch-h{background:#35302a}html.dark table.sct th{background:#2c2a27}ht
 .sltg label{display:inline-flex;gap:4px;align-items:center;font-size:13px;cursor:pointer}
 .sacc{display:grid}.sa{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line)}.sa:last-child{border:0}
 .accbox{display:grid;gap:8px;margin:12px 0;padding:14px;border-radius:12px;background:#f6f1e7}.accbox div{display:flex;gap:12px;align-items:baseline}.accbox span{width:64px;color:var(--sub);font-size:13px}.accbox b{font-size:17px;letter-spacing:.02em;word-break:break-all}
+.pm-list{display:grid;gap:10px}.pm{padding:14px 16px}.pm.new{border-left:4px solid #c0392b}.pm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pm-c{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px}.pm-c.q{background:#fdf0ee;color:#b0352a}.pm-c.m{background:#eef3fa;color:#3b5f93}.pm-to{font-size:12px;color:var(--sub);margin-top:4px}.pm-t{margin:10px 0 0;font-size:14.5px;line-height:1.6;white-space:normal}.pm-r{margin-top:10px;background:#f6efe1;border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.55}.pm-r span{display:block;font-size:11.5px;color:#8a6a2a;font-weight:700;margin-bottom:3px}.pm-a{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.pm-a>textarea{width:100%}.pm-a .row{width:100%}html.dark .pm-r{background:#2f2a22}
 .fee-grs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fee-grs button{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:6px 14px;font:700 13px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}.fee-grs button span{color:var(--sub);font-weight:600;margin-left:2px}.fee-grs button.on{background:#2b241c;border-color:#2b241c;color:#fff}.fee-grs button.on span{color:#e2c27a}
 .fee-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.fee-kpi div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.fee-kpi span{display:block;font-size:12px;color:var(--sub)}.fee-kpi b{font-size:18px}.fee-kpi small{font-size:12px;color:var(--sub);font-weight:600}
 .fee-lay{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}.fee-main{min-width:0}
@@ -2423,12 +2424,12 @@ ICONS.manual='<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 
 ICONS.folder='<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>';
 var NAV=[{g:'',items:[['today','home','홈']]},
  {g:'수업',items:[['tt','cal','시간표'],['att','check','출결'],['abook','book','출석부'],['rec','tag','수업 기록'],['absent','xcirc','결석 · 보강']]},
- {g:'학생',items:[['students','users','학생 명단'],['classes','layers','반 관리'],['scores','line','성적'],['counsel','chat','상담'],['awards','award','상장']]},
+ {g:'학생',items:[['students','users','학생 명단'],['classes','layers','반 관리'],['scores','line','성적'],['counsel','chat','상담'],['pmsg','mail','학부모 메시지'],['awards','award','상장']]},
  {g:'업무',items:[['notices','pin','공지 · 할 일'],['events','calendar','일정'],['sends','send','월말 발송'],['books','book','교재 주문'],['manual','manual','업무 매뉴얼'],['files','folder','파일 공유']]},
  {g:'원장',admin:true,items:[['overview','chart','학원 현황'],['fees','won','원비 체크'],['site','globe','홈페이지']]},
  {g:'',items:[['settings','sliders','설정']]}];
-ICONS.won='<path d="M4 7l3 11 3-9 2 0 3 9 3-11"/><path d="M3 11h18M3 14h18"/>';ICONS.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/>';
-var HELP={fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐요.',['위 탭으로 베다·블랙엑스, 초등·중고등을 바꿔요.','칸을 누르면 그 달 수학·과학 원비와 교재비를 넣어요. 카드/계좌, 금액, 결제일, 교재명.','매월 1일 납부 기준이에요. 이번 달 1일이 지났는데 원비가 없으면 「미납」으로 보이고, 오른쪽에 학년별로 모여요.','다음 달 원비를 미리 받으면 그 다음 달 칸에 넣어요. 1일 전에 낸 건 「선납」으로 보여요.','학년 버튼으로 한 학년만 볼 수 있어요.','「엑셀로 받기」로 지금 보는 표를 내려받을 수 있어요.']],site:['홈페이지','홈페이지 상담 신청, 회원 가입 승인, 학생 강의, 학부모 공지, 홈페이지 정보를 관리해요.',['<b>상담 신청</b> — 홈페이지에서 들어온 신청이에요. 연락한 뒤 「연락 완료」, 끝나면 지워 주세요.','<b>강의</b> — 유튜브에 「일부 공개」로 올린 영상 링크를 붙이고, 볼 수 있는 반·학년을 골라요.','<b>회원</b> — 학생·학부모·선생님이 가입하면 여기에 떠요. 학생은 명단의 학생, 학부모는 자녀, 선생님은 이름을 고르고 승인해요.','<b>학부모 공지</b> — 승인된 학부모님 페이지에 보여요. 출결·성적은 선생님이 관리 페이지를 열 때 자동으로 정리돼요.','<b>홈페이지 정보</b> — 주소·전화·상담 시간·알림 띠를 바꾸면 바로 반영돼요.']],
+ICONS.mail='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>';ICONS.won='<path d="M4 7l3 11 3-9 2 0 3 9 3-11"/><path d="M3 11h18M3 14h18"/>';ICONS.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/>';
+var HELP={pmsg:['학부모 메시지','학부모님이 학부모 페이지에서 남긴 메모·문의를 봐요.',['선생님은 내 반 학생의 메시지만 보여요. 원장님은 전체가 보여요.','「확인했어요」를 누르면 학부모님 화면에 확인 표시가 떠요.','답장을 쓰면 학부모님 페이지에 바로 보여요.']],fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐요.',['위 탭으로 베다·블랙엑스, 초등·중고등을 바꿔요.','칸을 누르면 그 달 수학·과학 원비와 교재비를 넣어요. 카드/계좌, 금액, 결제일, 교재명.','매월 1일 납부 기준이에요. 이번 달 1일이 지났는데 원비가 없으면 「미납」으로 보이고, 오른쪽에 학년별로 모여요.','다음 달 원비를 미리 받으면 그 다음 달 칸에 넣어요. 1일 전에 낸 건 「선납」으로 보여요.','학년 버튼으로 한 학년만 볼 수 있어요.','「엑셀로 받기」로 지금 보는 표를 내려받을 수 있어요.']],site:['홈페이지','홈페이지 상담 신청, 회원 가입 승인, 학생 강의, 학부모 공지, 홈페이지 정보를 관리해요.',['<b>상담 신청</b> — 홈페이지에서 들어온 신청이에요. 연락한 뒤 「연락 완료」, 끝나면 지워 주세요.','<b>강의</b> — 유튜브에 「일부 공개」로 올린 영상 링크를 붙이고, 볼 수 있는 반·학년을 골라요.','<b>회원</b> — 학생·학부모·선생님이 가입하면 여기에 떠요. 학생은 명단의 학생, 학부모는 자녀, 선생님은 이름을 고르고 승인해요.','<b>학부모 공지</b> — 승인된 학부모님 페이지에 보여요. 출결·성적은 선생님이 관리 페이지를 열 때 자동으로 정리돼요.','<b>홈페이지 정보</b> — 주소·전화·상담 시간·알림 띠를 바꾸면 바로 반영돼요.']],
 
  today:['홈','오늘 해야 할 일을 한 화면에 모아 보여 줘요.',['<b>요약 카드</b> — 오늘 출결 입력 현황, 결석, 내 할 일, 이번 주 일정. 카드를 누르면 그 페이지로 가요.','<b>지금·다음 수업</b> — 내 수업 기준으로 남은 시간이 1분마다 바뀌어요.','<b>공지·할 일</b> — 확인했어요/완료를 바로 누를 수 있어요. 관리자는 「모두 완료」도 가능해요.','<b>생일</b> — 베다·블랙엑스 초등만 보여요. 🎁 선물 증정을 누르면 줬는지 기록돼요.']],
  tt:['시간표','블랙엑스 2027·2026과 베다 시간표를 봐요.',['위 탭으로 시간표를 바꿔요.','칸을 끌어서 옮기고, 빈 칸을 누르면 반을 넣어요.','출결 화면의 오늘 수업 목록은 이 시간표를 따라가요.']],
@@ -2451,7 +2452,7 @@ var HELP={fees:['원비 체크','학생별 1년 결제 내역을 한눈에 봐�
  settings:['설정','선생님 명단·원비 같은 설정이에요.',['선생님을 추가하거나 순서를 바꿀 수 있어요.','학년은 매년 1월 1일에 자동으로 올라가요.']]};
 var DESC={today:'공지·할 일, 오늘 출결, 결석, 일정, 생일, 상장',tt:'블랙엑스 2027 · 2026 · 베다',att:'출석·지각·결석·조퇴와 결석 사유',rec:'숙제·이해도·태도·테스트·잘한 점·보완할 점',absent:'결석 명단과 보강 일정',events:'베다·블랙엑스 학원 일정',students:'베다 · 블랙엑스 학생 명단',classes:'반 명단 넣고 빼기',scores:'시험별 점수와 반 평균',counsel:'학부모 상담과 리포트',awards:'이달의 상장',notices:'선생님별 확인·완료',sends:'마지막 주 금요일 발송 체크',books:'요청 → 주문 → 입고',manual:'체크리스트와 업무 방법',files:'선생님끼리 파일 나누기',overview:'두 학원 숫자 한눈에',settings:'선생님 · 원비 · 학년 올리기'};
 function navItem(v){for(var i=0;i<NAV.length;i++)for(var j=0;j<NAV[i].items.length;j++)if(NAV[i].items[j][0]===v)return [NAV[i],NAV[i].items[j]];return [NAV[0],NAV[0].items[0]]}
-function badge(v){if(v==='absent')return '';if(v==='notices')return myTodos().length||'';if(v==='makeup')return '';if(v==='books')return isBoss()?(bookReq().length||''):(Object.keys(S.books).filter(function(k){var b=S.books[k];return b.status==='주문완료'&&ME&&b.by===ME}).length||'');
+function badge(v){if(v==='pmsg')return (typeof pmNew==='function'&&pmNew())||'';if(v==='absent')return '';if(v==='notices')return myTodos().length||'';if(v==='makeup')return '';if(v==='books')return isBoss()?(bookReq().length||''):(Object.keys(S.books).filter(function(k){var b=S.books[k];return b.status==='주문완료'&&ME&&b.by===ME}).length||'');
   if(v==='att'){var t=today(),ck=(S.att[t]||{}).checked||{},ac=myAc(),mn=teachesIn(ac);return (isAdmin()?attOn(t,ac):myAtt(t)).filter(function(x){return !ck[x.id]&&roster(x.id).length&&((!mn&&isAdmin())||x.tn===ME||mgrOk(x))}).length||''}return ''}
 function count(v){var m=ym(today());
   if(v==='students')return active().length;if(v==='classes')return Object.keys(S.classes).length;if(v==='scores')return Object.keys(S.scores).length||'';
@@ -3752,10 +3753,10 @@ function guessStu(n,g){var L=stuList().filter(function(id){return stu(id).name==
 function guessKids(t){var out=[];String(t||'').split(/[,，\/]+/).forEach(function(p){var m=p.trim().match(/^([가-힣A-Za-z]+)\s*(.*)$/);if(!m)return;var g=(m[2].match(/(초|중|고)\s*(\d)/)||[]);var k=guessStu(m[1],g[1]?g[1]+g[2]:'');if(k&&out.indexOf(k)<0)out.push(k)});return out}
 function accClasses(sid){return Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&(C.studentIds||[]).indexOf(sid)>=0})}
 function pvBuild(sid){var s=stu(sid);if(!s)return null;var lim=new Date();lim.setMonth(lim.getMonth()-5);var L=lim.toISOString().slice(0,10),att=[];
-  Object.keys(S.att).forEach(function(d){if(d<L)return;var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(e&&e.s)att.push({d:d,s:e.s,c:(cls(c)||{}).name||''})})});att.sort(function(a,b){return b.d.localeCompare(a.d)});
+  Object.keys(S.att).forEach(function(d){if(d<L)return;var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(e&&e.s){var o={d:d,s:e.s,c:(cls(c)||{}).name||''};if(e.s!=='출석'&&e.note)o.n=String(e.note).slice(0,200);att.push(o)}})});att.sort(function(a,b){return b.d.localeCompare(a.d)});
   var sc=Object.keys(S.scores).map(function(k){return S.scores[k]}).filter(function(T){return T.scores&&T.scores[sid]!=null&&T.scores[sid]!==''}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).slice(0,30)
     .map(function(T){return {t:T.title||'',ty:T.type||'',d:T.date||'',v:+T.scores[sid],m:+T.max||100,a:testAvg(T),c:T.cname||''}});
-  return {name:s.name,grade:s.grade||'',academy:s.academy||'',cls:accClasses(sid).map(function(c){return cls(c).name}),att:att,sc:sc}}
+  var tns=[];accClasses(sid).forEach(function(c){var t=clsTn(c);if(t&&tns.indexOf(t)<0)tns.push(t)});return {name:s.name,grade:s.grade||'',academy:s.academy||'',cls:accClasses(sid).map(function(c){return cls(c).name}),tns:tns,att:att,sc:sc}}
 function hashStr(x){var h=0,s=JSON.stringify(x);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
 var MSYNC=0;
 async function memberSync(force){if(!window.__vx||!__vx.fs||!Object.keys(S.students||{}).length)return;if(!force&&Date.now()-MSYNC<10*60000)return;MSYNC=Date.now();
@@ -3904,6 +3905,41 @@ after.fees=function(){
   if($('#fcsv'))$('#fcsv').onclick=feeCsv;
   $$('[data-fc]').forEach(function(td){td.onclick=function(){var p=td.dataset.fc.split('|');feeEdit(p[0],+p[1],+p[2])}})};
 
+/* ---------- 학부모 메시지 (사이트 전용) ---------- */
+var PM={list:[],ld:false,busy:false,f:'new',open:{}};
+function pmMine(m){if(isAdmin())return true;var to=m.to||[];return !to.length||to.indexOf(ME)>=0}
+function pmNew(){return PM.list.filter(function(m){return m.st==='new'&&pmMine(m)}).length}
+function pmLoad(force){if(PM.busy||!window.__vx||!__vx.fs)return;PM.busy=true;
+  __vx.fs.collection('pmsg').get().then(function(q){var L=[];q.docs.forEach(function(d){var x=d.data();x.id=d.id;L.push(x)});
+    L.sort(function(a,b){return pmTime(b)-pmTime(a)});var was=pmNew();PM.list=L;PM.ld=true;PM.busy=false;
+    if(view==='pmsg')render();else if(pmNew()!==was){var nl=$('#navlist');if(nl)nl.innerHTML=navHtml()}})
+  .catch(function(e){PM.busy=false;console.error(e)})}
+function pmTime(m){var a=m.at;return a&&a.toMillis?a.toMillis():(a&&a.seconds?a.seconds*1000:+a||0)}
+function pmWhen(m){var t=pmTime(m);if(!t)return '';var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+setTimeout(function(){pmLoad()},6000);setInterval(function(){pmLoad()},2*60000);
+V.pmsg=function(){if(!PM.ld){pmLoad();return '<div class="card"><div class="empty">불러오는 중이에요…</div></div>'}
+  var mine=PM.list.filter(pmMine),nn=mine.filter(function(m){return m.st==='new'}).length,L=PM.f==='new'?mine.filter(function(m){return m.st==='new'}):PM.f==='wait'?mine.filter(function(m){return m.cat==='문의'&&!m.reply}):mine;
+  var h='<div class="toolbar"><div class="tabs2"><button data-pf="new" class="'+(PM.f==='new'?'on':'')+'">새로 온 것 <span class="muted">'+nn+'</span></button><button data-pf="wait" class="'+(PM.f==='wait'?'on':'')+'">답장 안 한 문의 <span class="muted">'+mine.filter(function(m){return m.cat==='문의'&&!m.reply}).length+'</span></button><button data-pf="all" class="'+(PM.f==='all'?'on':'')+'">전체 <span class="muted">'+mine.length+'</span></button></div><span class="sp"></span><button class="btn sm" id="pm-re">새로고침</button></div>';
+  if(!L.length)return h+'<div class="card"><div class="empty">'+(PM.f==='new'?'새로 온 메시지가 없어요':'메시지가 없어요')+'</div></div>';
+  h+='<div class="pm-list">'+L.map(function(m){var s=stu(m.sid)||{};
+    return '<div class="card pm'+(m.st==='new'?' new':'')+'"><div class="pm-h"><span class="pm-c '+(m.cat==='문의'?'q':'m')+'">'+esc(m.cat||'메모')+'</span><b>'+esc(m.sname||s.name||'')+'</b><span class="muted small">'+esc(s.grade||'')+' · '+esc(m.pname||'')+' 학부모님</span><span class="sp"></span><span class="muted small">'+pmWhen(m)+'</span></div>'+
+      (isAdmin()&&(m.to||[]).length?'<div class="pm-to">받는 선생님 · '+esc((m.to||[]).join(', '))+'</div>':'')+
+      '<div class="pm-t">'+esc(m.text||'').replace(/\n/g,'<br>')+'</div>'+
+      (m.reply?'<div class="pm-r"><span>'+esc(m.rby||'')+' 답장 · '+esc(m.rat||'')+'</span>'+esc(m.reply).replace(/\n/g,'<br>')+'</div>':'')+
+      '<div class="pm-a">'+(PM.open[m.id]?'<textarea class="in" id="pr-'+m.id+'" rows="3" placeholder="학부모님께 보낼 답장">'+esc(m.reply||'')+'</textarea><div class="row" style="gap:6px;margin-top:6px"><span class="sp"></span><button class="btn sm" data-pc="'+m.id+'">취소</button><button class="btn sm pri" data-ps="'+m.id+'">답장 보내기</button></div>'
+        :'<button class="btn sm" data-po="'+m.id+'">'+(m.reply?'답장 고치기':'답장하기')+'</button>'+(m.st==='new'?'<button class="btn sm" data-pr="'+m.id+'">확인했어요</button>':'<span class="muted small">'+(m.reply?'답장함':'확인함')+'</span>')+(isAdmin()?'<span class="sp"></span><button class="btn sm ghost" data-pd="'+m.id+'">지우기</button>':''))+'</div></div>'}).join('')+'</div>';
+  return h+'<div class="hint">학부모님 페이지에서 보낸 메모·문의예요. 「확인했어요」를 누르면 학부모님 화면에 「선생님이 확인했어요」로 보이고, 답장을 쓰면 답장이 보여요.</div>'};
+function pmUpd(id,o,msg){var m=PM.list.filter(function(x){return x.id===id})[0];if(!m)return;
+  __vx.fs.doc('pmsg/'+id).set(o,{merge:true}).then(function(){Object.assign(m,o);delete PM.open[id];render();if(msg)toast(msg)}).catch(function(e){console.error(e);toast('저장하지 못했어요')})}
+after.pmsg=function(){
+  $$('[data-pf]').forEach(function(b){b.onclick=function(){PM.f=b.dataset.pf;render()}});
+  if($('#pm-re'))$('#pm-re').onclick=function(){pmLoad(true)};
+  $$('[data-po]').forEach(function(b){b.onclick=function(){PM.open[b.dataset.po]=1;render();var t=$('#pr-'+b.dataset.po);if(t)t.focus()}});
+  $$('[data-pc]').forEach(function(b){b.onclick=function(){delete PM.open[b.dataset.pc];render()}});
+  $$('[data-pr]').forEach(function(b){b.onclick=function(){pmUpd(b.dataset.pr,{st:'read',rby:ME||''},'확인 표시를 했어요')}});
+  $$('[data-ps]').forEach(function(b){b.onclick=function(){var id=b.dataset.ps,v=($('#pr-'+id).value||'').trim();if(!v){toast('답장을 적어 주세요');return}pmUpd(id,{reply:v,rby:ME||'',rat:today(),st:'done'},'답장을 보냈어요')}});
+  $$('[data-pd]').forEach(function(b){b.onclick=function(){if(!confirm('이 메시지를 지울까요?'))return;var id=b.dataset.pd;__vx.fs.doc('pmsg/'+id).delete().then(function(){PM.list=PM.list.filter(function(x){return x.id!==id});render()})}})};
+
 /* ---------- 원장실 ---------- */
 function acad(sid){return (stu(sid)||{}).academy||'블랙엑스'}
 function isBX(sid){return acad(sid)!=='베다'}
@@ -4041,5 +4077,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797836446"></script>
+<script src="shim.js?v=1797837996"></script>
 </body></html>
