@@ -174,7 +174,7 @@ $('#j-grade').innerHTML+=GRADES.map(function(g){return '<option>'+g+'</option>'}
 var JROLE='',GUSER=null,BUSY=false;
 function err(m){$('#err').textContent=m||''}
 function seg(k){$$('[data-seg]').forEach(function(b){b.classList.toggle('on',b.dataset.seg===k)});$('#f-in').classList.toggle('hide',k!=='in');$('#f-join').classList.toggle('hide',k!=='join');$('#atitle').textContent=k==='in'?'로그인':'회원가입';err('')}
-$$('[data-seg]').forEach(function(b){b.onclick=function(){seg(b.dataset.seg)}});
+$$('[data-seg]').forEach(function(b){b.onclick=function(){seg(b.dataset.seg);try{history.replaceState(null,'',b.dataset.seg==='join'?'#join':location.pathname)}catch(_){}}});
 if(location.hash==='#join')seg('join');
 $$('[data-role]').forEach(function(b){b.onclick=function(){JROLE=b.dataset.role;$$('[data-role]').forEach(function(x){x.classList.toggle('on',x===b)});$('#jf').classList.remove('hide');
   $$('[data-for]').forEach(function(d){d.classList.toggle('hide',d.dataset.for!==JROLE)});
@@ -194,7 +194,7 @@ function check(f){if(!f.role)return '학생 · 학부모 · 선생님 중에서 
 function userDoc(f,u,method,loginId){var o={role:f.role,status:'pending',name:f.name,phone:f.phone||'',method:method,email:u.email,at:TS()};
   if(f.role==='student')o.grade=f.grade;if(f.role==='parent')o.child=f.child;if(f.role==='teacher')o.acad=f.acad;if(loginId)o.loginId=loginId;return o}
 $('#g-join').onclick=function(){var f=form(),m=check(f);if(m){err(m);return}err('');BUSY=true;gSign().then(function(r){if(r&&r.user)return joinGoogle(r.user,f);BUSY=false}).catch(function(e){BUSY=false;if(!/cancelled|closed/.test(e.code||''))err('구글 가입에 실패했어요. 다시 해 주세요.')})};
-function joinGoogle(u,f){BUSY=true;return fs.doc('users/'+u.uid).get().then(function(d){if(d.exists){BUSY=false;return route(u)}return fs.doc('users/'+u.uid).set(userDoc(f,u,'google')).then(function(){BUSY=false;return route(u)})}).catch(function(){BUSY=false;err('가입하지 못했어요. 다시 해 주세요.')})}
+function joinGoogle(u,f){if(OWNERS.indexOf((u.email||'').toLowerCase())>=0){BUSY=false;try{sessionStorage.removeItem('vx-join')}catch(_){}return auth.signOut().then(function(){seg('join');err('이 구글 계정은 관리자 계정이라 가입하지 않아도 돼요. 가입을 시험해 보려면 다른 구글 계정이나 아이디로 해 주세요.')})}BUSY=true;return fs.doc('users/'+u.uid).get().then(function(d){if(d.exists){BUSY=false;return route(u)}return fs.doc('users/'+u.uid).set(userDoc(f,u,'google')).then(function(){BUSY=false;return route(u)})}).catch(function(){BUSY=false;err('가입하지 못했어요. 다시 해 주세요.')})}
 $('#f-join').onsubmit=function(e){e.preventDefault();var f=form(),m=check(f);if(m){err(m);return}
   if(GUSER){joinGoogle(GUSER,f);return}
   var id=$('#j-uid').value.trim(),pw=$('#j-pw').value;
@@ -225,7 +225,10 @@ function route(u){if(BUSY)return;var em=(u.email||'').toLowerCase();
     if(M.role==='student')studentView(M);else parentView(M)
   }).catch(function(){err('불러오지 못했어요. 새로고침해 주세요.')})}
 $('#out').onclick=function(){auth.signOut()};
-auth.onAuthStateChanged(function(u){if(!u){GUSER=null;$('#app').style.display='none';$('#auth').style.display='grid';$('#box-wait').classList.add('hide');$('#box-main').classList.remove('hide');$('#atitle').textContent=$('[data-seg=join]').classList.contains('on')?'회원가입':'로그인';$$('.seg,#j-id').forEach(function(x){x.classList.remove('hide')});$('#j-g').classList.add('hide');return}route(u)});
+function signedNote(u){var em=u.email||'',nm=/@members\./.test(em)?'아이디로 가입한':'<b>'+esc(em)+'</b>';
+  wait('<div class="ic">👋</div><h2>이미 로그인되어 있어요</h2><p>지금 '+nm+' 계정으로 로그인된 상태예요.<br>새로 가입하려면 먼저 로그아웃해 주세요.</p><button class="btn w" data-out>로그아웃하고 새로 가입하기</button><button class="btn w ghost" id="go-on" style="margin-top:8px">이 계정으로 계속하기</button>');
+  $('#go-on').onclick=function(){try{history.replaceState(null,'',location.pathname)}catch(_){}$('#box-wait').classList.add('hide');$('#box-main').classList.remove('hide');seg('in');route(u)}}
+auth.onAuthStateChanged(function(u){if(u&&!BUSY&&location.hash==='#join'&&!sessionStorage.getItem('vx-join')){signedNote(u);return}if(!u){GUSER=null;$('#app').style.display='none';$('#auth').style.display='grid';$('#box-wait').classList.add('hide');$('#box-main').classList.remove('hide');$('#atitle').textContent=$('[data-seg=join]').classList.contains('on')?'회원가입':'로그인';$$('.seg,#j-id').forEach(function(x){x.classList.remove('hide')});$('#j-g').classList.add('hide');return}route(u)});
 
 /* ---------- 학생: 강의 ---------- */
 var LECS=[],TAB='all',SEEN={};try{SEEN=JSON.parse(localStorage.getItem('vx_seen')||'{}')}catch(_){}
