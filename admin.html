@@ -2256,6 +2256,19 @@ html.dark body.is-home .mhi .mhi-m textarea{background:#2a2826;border-color:#3a3
 .hbi{border-radius:7px;transition:background .15s}.hbi:hover{background:#fbf7ee}
 html.dark .hsect b{color:#ecebe8;background:linear-gradient(transparent 62%,#5a4a2a 62%,#5a4a2a 92%,transparent 92%)}html.dark .hbd-h .hlk:hover,html.dark .hab-h .hlk:hover,html.dark .hgrid>.card>.card-h .hlk:hover,html.dark .hbi:hover{background:#3a3631}
 .hs em.hem,.hs span em.hem{display:inline!important;font-style:normal!important;font-size:inherit!important;color:inherit!important;margin:0 4px 0 0!important;padding:0!important;background:none!important}
+.bk-guide{background:#fbf7ee;border:1px solid #efe4c9;border-radius:12px;padding:12px 16px;margin:0 0 12px}.bk-steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bk-steps span{font-size:13px;font-weight:700;color:#9a8a6a;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #efe4c9}.bk-steps span.on{background:#2b241c;color:#fff;border-color:#2b241c}.bk-steps i{font-style:normal;color:#c9b58a}.bk-guide p{margin:8px 0 0;font-size:12.5px;color:#7a6a4a}
+.bk-fil{display:flex;align-items:center;gap:6px;margin:0 0 10px;flex-wrap:wrap}.bk-fil button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:700 12.5px inherit;font-family:inherit;cursor:pointer;color:var(--sub)}.bk-fil button.on{background:#2b241c;color:#fff;border-color:#2b241c}.bk-fil .sep{width:1px;height:18px;background:var(--line);margin:0 4px}.bk-fil select{width:auto}
+.bk-errn{margin-left:auto;font-size:12.5px;font-weight:800;color:#b0352a;background:#fdf0ee;border-radius:8px;padding:4px 10px}
+.bk-bulk{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:13px}.bk-bulk label{display:flex;align-items:center;gap:6px;font-weight:600}
+.bk-tb td{vertical-align:top}.bk-d small{display:block;font-size:11px;color:var(--sub)}.bk-t{font-size:14.5px}tr.bk-err td{background:#fff7f5}
+.bk-warn{font-size:11.5px;font-weight:700;color:#b0352a;margin-top:2px}.bk-warn.in{display:inline;margin-left:6px}.bk-wait{font-size:12px;color:#9a7a2e;font-weight:700;margin-right:6px}
+.bk-sum .bk-n{font-size:17px}.bk-sum tfoot td{font-weight:800;background:#faf7f0}
+.bk-tn{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.bk-tc{border:1px solid #efe9de;border-radius:12px;padding:12px}.bk-th{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #efe9de;margin-bottom:4px}.bk-th b{font-size:15px;margin-right:auto}.bk-th span{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}.bk-th .r1{background:#fdf0ee;color:#b0352a}.bk-th .r2{background:#fdf3d8;color:#8a6400}.bk-th .r3{background:#e7f1fb;color:#2f5fa7}
+.bk-ti{display:flex;align-items:baseline;gap:6px;padding:6px 2px;border-bottom:1px dashed #efe9de;font-size:13px;flex-wrap:wrap}.bk-ti:last-child{border:0}.bk-ti .st{font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px}.bk-ti .s1{background:#fdf0ee;color:#b0352a}.bk-ti .s2{background:#fdf3d8;color:#8a6400}.bk-ti small{color:var(--sub);font-size:11.5px}
+.bk-pick{max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px;margin:6px 0 4px}.bk-pick details{border-bottom:1px dashed #efe9de}.bk-pick details:last-child{border:0}.bk-pick summary{cursor:pointer;font-size:13px;font-weight:700;padding:7px 2px}.bk-pick summary small{color:var(--sub);font-weight:500}.bk-pick details>div{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px}
+.bk-pick button{border:1px solid #e8dcc4;background:#fffdf8;border-radius:8px;padding:4px 9px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}.bk-pick button:hover{background:#f6efe1}.bk-pick button.on{background:#2b241c;color:#fff;border-color:#2b241c}
+.bk-hint{font-size:12.5px;font-weight:700;margin:6px 0}.bk-hint .w{color:#b0352a}.bk-hint .ok{color:#2f7a3d}
+html.dark .bk-guide,html.dark .bk-steps span,html.dark .bk-fil button,html.dark .bk-pick button{background:#2a2826;border-color:#3a3631}html.dark tr.bk-err td{background:#3a2826}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -2504,7 +2517,7 @@ var HELP={pmsg:['학부모 메시지','학부모님이 학부모 페이지에서
  awards:['상장','이달의 상장 수상자를 입력해요.',['매달 중순 회의로 정하고 다음 달 첫째 주에 입력해요.','학생 이름을 치면 「김○○ (윤T)」처럼 떠요. 눌러서 고르세요.','넣을 때의 학년·담당 선생님이 기록으로 고정돼요.']],
  notices:['공지 · 할 일','선생님들께 공지와 할 일을 나눠요.',['공지가 맨 위, 할 일은 마감이 가까운 순서예요.','본인 항목은 「확인했어요/완료」를 누르고, 관리자는 「모두 완료」를 쓸 수 있어요.','마감 탭은 달력으로 보여요. 빨강=기한 지남·미완료, 회색=기한 남음·미완료, 초록=모두 완료.']],
  sends:['월말 발송','마지막 주 금요일 학부모 발송 체크예요.',['블랙엑스는 피드백 문자·교재·서술형, 베다는 피드백 문자·교재·말하는수학을 체크해요. 반별로 묶여 보여요.','「문자 앱으로 보내기」를 누르면 폰 문자 앱이 내용이 채워진 채로 열려요.']],
- books:['교재 주문','교재 요청부터 입고까지 관리해요.',['선생님이 요청 → 원장님이 주문완료 → 도착하면 입고완료.','주문완료는 원장님만 누를 수 있어요.']],
+ books:['교재 주문','노션 교재주문처럼 요청 → 주문 완료 → 입고 완료 순서로 관리해요.',['선생님이 요청 → 원장님이 주문완료 → 도착하면 입고완료.','원장님 확인 탭에서 요청 교재를 권수별로 모아 보고, 한 번에 주문 완료할 수 있어요.','부수가 반 인원과 다르면 실사용자를 꼭 적어요. 안 적으면 빨갛게 표시돼요.']],
  manual:['업무 매뉴얼','학원 업무 방법과 체크리스트예요.',['항목을 눌러 내용을 보고 고칠 수 있어요.']],
  files:['파일 공유','선생님끼리 파일을 올려 나눠요.',['파일을 올리면 다른 선생님도 내려받을 수 있어요.']],
  overview:['학원 현황','두 학원의 숫자를 한눈에 봐요.',['인원·신규·퇴원·원비 등을 학원별로 보여요.']],
@@ -3482,26 +3495,60 @@ function mgrOk(x){var M=MGR[ME];if(!M||x.ac!==M.ac)return false;var G=clsGrades(
 function myAtt(t){return attOn(t,'블랙엑스').concat(attOn(t,'베다')).filter(function(x){return x.tn===ME||mgrOk(x)}).sort(function(a,b){return tmin(a.t0)-tmin(b.t0)})}
 function tmin(t){var m=String(t||'').match(/(\d+):(\d+)/);if(!m)return 9999;var h=+m[1];if(h<12)h+=12;return h*60+ +m[2]}
 var PEN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
-var BTABS=[['요청','주문'],['주문완료','입고'],['입고완료','입고 끝']];
-V.books=function(){var f=sub.bt||'요청';if(f==='own'&&ownOk())return ownView();if(!BTABS.some(function(x){return x[0]===f}))f='요청';
-  var all=Object.keys(S.books),cnt={};BTABS.forEach(function(x){cnt[x[0]]=all.filter(function(k){return S.books[k].status===x[0]}).length});
-  var ids=all.filter(function(k){return S.books[k].status===f}).sort(function(a,b){var x=S.books[a],y=S.books[b];return f==='요청'?String(x.reqAt).localeCompare(String(y.reqAt)):String((f==='주문완료'?y.orderAt:y.inAt)||y.reqAt).localeCompare(String((f==='주문완료'?x.orderAt:x.inAt)||x.reqAt))});
-  var h='<div class="toolbar"><div class="tabs2">'+BTABS.map(function(x){return '<button class="'+(x[0]===f?'on':'')+'" data-bt="'+x[0]+'">'+x[1]+(x[0]!=='입고완료'&&cnt[x[0]]?' <b class="cnt">'+cnt[x[0]]+'</b>':'')+'</button>'}).join('')+(ownOk()?'<button data-bt="own" class="own">자체교재</button>':'')+'</div><span class="hint">'+(f==='요청'?'선생님이 요청 → 원장님이 확인하고 주문 완료':f==='주문완료'?'교재를 받으면 입고 완료를 눌러 주세요':'받은 교재 기록')+'</span><span style="flex:1"></span><button class="btn pri" id="bnew">'+ic('plus',16)+'교재 주문 요청</button></div>';
+var BTABS=[['요청','주문 요청'],['주문완료','입고 대기'],['입고완료','입고 완료']];
+var BOOK_CAT=[['초등 연산',['쎈연산 1-1 (1권)','쎈연산 1-2 (2권)','쎈연산 2-1 (3권)','쎈연산 2-2 (4권)','쎈연산 3-1 (5권)','쎈연산 3-2 (6권)','쎈연산 4-1 (7권)','쎈연산 4-2 (8권)','쎈연산 5-1 (9권)','쎈연산 5-2 (10권)','쎈연산 6-1 (11권)','쎈연산 6-2 (12권)']],
+ ['초등 리딩·사고력',['리딩 3-1 (1호)','리딩 3-1 (2호)','리딩 3-2 (1호)','리딩 3-2 (2호)','리딩 4-1 (1호)','리딩 4-1 (2호)','리딩 4-2 (1호)','리딩 4-2 (2호)','리딩 5-1 (1호)','리딩 5-1 (2호)','리딩 5-2 (1호)','리딩 5-2 (2호)','리딩 6-1 (1호)','리딩 6-1 (2호)','리딩 6-2 (1호)','리딩 6-2 (2호)','창의사고력 A 1권','창의사고력 A 2권','창의사고력 A 3권','창의사고력 A 4권','창의사고력 A 5권','창의사고력 A 6권','창의사고력 A 7권','팩토몬스터 1호','팩토몬스터 2호','팩토몬스터 3호','팩토몬스터 4호','팩토몬스터 5호','팩토몬스터 6호','팩토몬스터 7호','팩토몬스터 8호','팩토몬스터 9호']],
+ ['초등 교과',['큐브유형 3-1','5-1 우공비 (표준완성)','디딤돌 기본+유형 [6-2]','쎈 6-1','라이트 쎈 6-1']],
+ ['중등',['쎈연산 중등 1-1','쎈연산 중등 1-2','개념쎈 중등 1-1','베이직쎈 중등 1-1','교과서개념잡기 중등 1-1','백발백중 개념수학 중등 1-2','수매씽 개념 중등 3-2']],
+ ['고등',['베이직쎈 공통수학 I','개념쎈라이트 대수','베이직쎈 대수','개념쎈라이트 확률과통계','베이직쎈 확률과통계']]];
+function bkOrderOk(){return isAdmin()&&!!ME}
+function bkMon(b){return b.mon||(String(b.reqAt||'').slice(5,7)?(+String(b.reqAt).slice(5,7))+'월':'')}
+function bkErr(b){var ro=b.cid?roster(b.cid).length:0;return b.cid&&ro&&+b.qty!==ro&&!String(b.users||'').trim()}
+function bkRow(k,f,sel){var b=S.books[k],ro=b.cid?roster(b.cid).length:0,dv=f==='요청'?String(b.reqAt||'').slice(0,10):f==='주문완료'?(b.orderAt||''):(b.inAt||''),err=bkErr(b),act='';
+  if(f==='요청')act=bkOrderOk()?'<button class="btn sm pri" data-border="'+k+'">주문 완료</button>':'<span class="bk-wait">원장님 확인 중</span>';
+  else if(f==='주문완료')act='<button class="btn sm pri" data-bin="'+k+'">📦 입고 완료</button>'+(bkOrderOk()?'<button class="btn sm ghost" data-bback="'+k+'">되돌리기</button>':'');
+  return '<tr class="'+(err?'bk-err':'')+'">'+(sel?'<td class="cen"><input type="checkbox" data-bsel="'+k+'"></td>':'')+'<td class="bk-d">'+(dv?md(dv):'')+'<small>'+esc(bkMon(b))+'</small></td><td><b class="bk-t">'+esc(b.title)+'</b>'+(b.note?'<div class="muted small">'+esc(b.note)+'</div>':'')+'</td><td>'+esc((cls(b.cid)||{}).name||'—')+(ro?'<small class="muted"> · '+ro+'명</small>':'')+'</td><td class="num"><b>'+esc(b.qty)+'</b>부'+(err?'<div class="bk-warn">⚠️ 인원 '+ro+'명과 달라요 · 실사용자를 적어 주세요</div>':'')+(b.users?'<div class="muted small">실사용: '+esc(b.users)+'</div>':'')+'</td><td class="muted">'+esc(b.by||'')+'</td><td style="text-align:right;white-space:nowrap">'+act+'<button class="btn sm ghost" data-bedit="'+k+'">고치기</button></td></tr>'}
+V.books=function(){var f=sub.bt||'요청';if(f==='own'&&ownOk())return ownView();if(f==='boss'&&bkOrderOk())return bossBooks();if(!BTABS.some(function(x){return x[0]===f}))f='요청';
+  var all=Object.keys(S.books).filter(function(k){var o=S.books[k];return !o.kind&&o.status}),cnt={};BTABS.forEach(function(x){cnt[x[0]]=all.filter(function(k){return S.books[k].status===x[0]}).length});
+  var mine=sub.bmine&&ME,mf=sub.bmon||'';
+  var ids=all.filter(function(k){var o=S.books[k];return o.status===f&&(!mine||o.by===ME)&&(!mf||bkMon(o)===mf)}).sort(function(a,b){var x=S.books[a],y=S.books[b];return f==='요청'?String(x.reqAt).localeCompare(String(y.reqAt)):String((f==='주문완료'?y.orderAt:y.inAt)||y.reqAt).localeCompare(String((f==='주문완료'?x.orderAt:x.inAt)||x.reqAt))});
+  var nerr=all.filter(function(k){return S.books[k].status!=='입고완료'&&bkErr(S.books[k])}).length;
+  var h='<div class="toolbar"><div class="tabs2">'+BTABS.map(function(x){return '<button class="'+(x[0]===f?'on':'')+'" data-bt="'+x[0]+'">'+x[1]+(x[0]!=='입고완료'&&cnt[x[0]]?' <b class="cnt">'+cnt[x[0]]+'</b>':'')+'</button>'}).join('')+(bkOrderOk()?'<button data-bt="boss" class="own">👑 원장님 확인</button>':'')+(ownOk()?'<button data-bt="own" class="own">자체교재</button>':'')+'</div><span style="flex:1"></span><button class="btn pri" id="bnew">'+ic('plus',15)+'교재 주문 요청</button></div>';
+  h+='<div class="bk-guide"><div class="bk-steps"><span class="'+(f==='요청'?'on':'')+'">① 선생님 요청</span><i>›</i><span class="'+(f==='주문완료'?'on':'')+'">② 원장님 주문 완료</span><i>›</i><span class="'+(f==='입고완료'?'on':'')+'">③ 교재 받으면 입고 완료</span></div><p>반 전원이 쓰는 교재는 실사용자를 안 적어도 돼요. 부수가 반 인원과 다를 때만 실사용자를 적어 주세요.</p></div>';
+  var mons={};all.filter(function(k){return S.books[k].status===f}).forEach(function(k){var m=bkMon(S.books[k]);if(m)mons[m]=1});
+  h+='<div class="bk-fil"><button data-bmine="0" class="'+(mine?'':'on')+'">전체</button>'+(ME?'<button data-bmine="1" class="'+(mine?'on':'')+'">내 주문만</button>':'')+'<span class="sep"></span><select class="in sm" id="bmon"><option value="">모든 달</option>'+Object.keys(mons).sort(function(a,b){return parseInt(a)-parseInt(b)}).map(function(m){return '<option'+(m===mf?' selected':'')+'>'+m+'</option>'}).join('')+'</select>'+(nerr?'<span class="bk-errn">⚠️ 실사용자 확인 필요 '+nerr+'건</span>':'')+'</div>';
+  var sel=f!=='입고완료'&&(f==='주문완료'||bkOrderOk())&&ids.length>1;
+  if(sel)h+='<div class="bk-bulk"><label><input type="checkbox" id="bselall"> 전체 선택</label><button class="btn sm pri" id="bbulk" disabled>'+(f==='요청'?'선택한 교재 주문 완료':'선택한 교재 입고 완료')+'</button></div>';
   var dh=f==='요청'?'요청일':f==='주문완료'?'주문일':'입고일';
-  h+='<div class="tbwrap"><table class="tb"><thead><tr><th>'+dh+'</th><th>교재</th><th>반</th><th>부수</th><th>요청</th><th></th></tr></thead><tbody>';
-  if(!ids.length)h+='<tr><td colspan="6"><div class="empty">'+(f==='요청'?'새 주문 요청이 없어요':f==='주문완료'?'입고를 기다리는 교재가 없어요':'기록이 없어요')+'</div></td></tr>';
-  ids.forEach(function(k){var b=S.books[k],ro=b.cid?roster(b.cid).length:0,warn=b.cid&&ro&&+b.qty!==ro,dv=f==='요청'?String(b.reqAt||'').slice(0,10):f==='주문완료'?(b.orderAt||String(b.reqAt||'').slice(0,10)):(b.inAt||'');
-    var act='';
-    if(f==='요청')act=isBoss()?'<button class="btn sm pri" data-border="'+k+'">주문 완료</button>':'<span class="muted small">원장님 확인 중</span>';
-    else if(f==='주문완료')act='<button class="btn sm pri" data-bin="'+k+'">입고 완료</button>'+(isBoss()?'<button class="btn sm ghost" data-bback="'+k+'">주문 취소</button>':'');
-    h+='<tr><td>'+(dv?md(dv):'')+'</td><td><b>'+esc(b.title)+'</b>'+(b.note?'<div class="muted small">'+esc(b.note)+'</div>':'')+'</td><td>'+esc((cls(b.cid)||{}).name||'')+'</td><td>'+esc(b.qty)+'부'+(warn?' <span class="pill amber" title="반 인원과 달라요">인원 '+ro+'</span>':'')+'</td><td class="muted">'+esc(b.by||'')+'</td><td style="text-align:right;white-space:nowrap">'+act+'<button class="btn sm ghost" data-bedit="'+k+'">고치기</button></td></tr>'});
+  h+='<div class="tbwrap"><table class="tb bk-tb"><thead><tr>'+(sel?'<th></th>':'')+'<th>'+dh+'</th><th>교재</th><th>반</th><th class="num">부수</th><th>요청</th><th></th></tr></thead><tbody>';
+  if(!ids.length)h+='<tr><td colspan="7"><div class="empty">'+(f==='요청'?'새 주문 요청이 없어요':f==='주문완료'?'입고를 기다리는 교재가 없어요':'기록이 없어요')+'</div></td></tr>';
+  ids.forEach(function(k){h+=bkRow(k,f,sel)});
   return h+'</tbody></table></div>'};
-after.books=function(){if(sub.bt==='own'&&ownOk())return ownAfter();$$('[data-bt]').forEach(function(b){b.onclick=function(){sub.bt=b.dataset.bt;render()}});$('#bnew').onclick=function(){bookDlg(null)};
-  function upd(k,o){S.books[k]=o;save('books',k,o);render()}
-  $$('[data-border]').forEach(function(b){b.onclick=function(){if(!isBoss())return;var k=b.dataset.border;upd(k,Object.assign({},S.books[k],{status:'주문완료',orderAt:today(),orderBy:ME}));toast('주문 완료 — 입고 탭으로 옮겼어요')}});
-  $$('[data-bin]').forEach(function(b){b.onclick=function(){var k=b.dataset.bin;upd(k,Object.assign({},S.books[k],{status:'입고완료',inAt:today(),inBy:ME||''}));toast('입고 완료')}});
-  $$('[data-bback]').forEach(function(b){b.onclick=function(){var k=b.dataset.bback;upd(k,Object.assign({},S.books[k],{status:'요청'}))}});
-  $$('[data-bedit]').forEach(function(b){b.onclick=function(){bookDlg(b.dataset.bedit)}})};
+function bossBooks(){var all=Object.keys(S.books).filter(function(k){var o=S.books[k];return !o.kind&&o.status}),req=all.filter(function(k){return S.books[k].status==='요청'});
+  var h='<div class="toolbar"><div class="tabs2">'+BTABS.map(function(x){return '<button data-bt="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<button data-bt="boss" class="on own">👑 원장님 확인</button>'+(ownOk()?'<button data-bt="own" class="own">자체교재</button>':'')+'</div></div>';
+  var G={};req.forEach(function(k){var b=S.books[k],t=b.title||'(이름 없음)';(G[t]=G[t]||{n:0,c:[],err:0}).n+=+b.qty||0;G[t].c.push((cls(b.cid)||{}).name||'반 없음');if(bkErr(b))G[t].err++});
+  var T=Object.keys(G).sort(function(a,b){return a.localeCompare(b,'ko')}),tot=T.reduce(function(a,t){return a+G[t].n},0);
+  h+='<section class="card bk-sum"><div class="card-h"><h3>🧮 주문 요청 합계</h3><span class="r">요청이 들어온 교재를 권수별로 모았어요 · 서점 주문할 때 보세요</span><span class="sp"></span>'+(req.length?'<button class="btn pri" id="ball">✓ 요청 전체 주문 완료 ('+req.length+'건)</button>':'')+'</div>';
+  h+=T.length?'<div class="tbwrap"><table class="tb"><thead><tr><th>교재</th><th>반</th><th class="num">합계</th></tr></thead><tbody>'+T.map(function(t){return '<tr><td><b>'+esc(t)+'</b>'+(G[t].err?' <span class="bk-warn in">⚠️ 실사용자 확인</span>':'')+'</td><td class="muted">'+esc(G[t].c.join(', '))+'</td><td class="num"><b class="bk-n">'+G[t].n+'</b>권</td></tr>'}).join('')+'</tbody><tfoot><tr><td colspan="2">총 '+T.length+'종</td><td class="num"><b>'+tot+'</b>권</td></tr></tfoot></table></div>':'<div class="empty">들어온 주문 요청이 없어요 👏</div>';
+  h+='</section>';
+  var TN={};all.forEach(function(k){var b=S.books[k],t=b.by||'(모름)';TN[t]=TN[t]||{'요청':[],'주문완료':[],'입고완료':[]};if(TN[t][b.status])TN[t][b.status].push(k)});
+  h+='<section class="card"><div class="card-h"><h3>👩‍🏫 선생님별 주문 현황</h3><span class="r">누가 무엇을 요청했고 어디까지 왔는지</span></div><div class="bk-tn">'+Object.keys(TN).sort().map(function(t){var X=TN[t];
+    return '<div class="bk-tc"><div class="bk-th"><b>'+esc(t)+'</b><span class="r1">요청 '+X['요청'].length+'</span><span class="r2">입고 대기 '+X['주문완료'].length+'</span><span class="r3">입고 '+X['입고완료'].length+'</span></div>'+X['요청'].concat(X['주문완료']).map(function(k){var b=S.books[k];return '<div class="bk-ti"><span class="st '+(b.status==='요청'?'s1':'s2')+'">'+(b.status==='요청'?'요청':'주문완료')+'</span><b>'+esc(b.title)+'</b><small>'+esc((cls(b.cid)||{}).name||'')+' · '+esc(b.qty)+'부</small></div>'}).join('')+(X['요청'].length+X['주문완료'].length?'':'<div class="muted small" style="padding:6px 2px">진행 중인 주문이 없어요</div>')+'</div>'}).join('')+'</div></section>';
+  return h}
+after.books=function(){if(sub.bt==='own'&&ownOk())return ownAfter();$$('[data-bt]').forEach(function(b){b.onclick=function(){sub.bt=b.dataset.bt;render()}});var bn=$('#bnew');if(bn)bn.onclick=function(){bookDlg(null)};
+  function upd(k,o){S.books[k]=o;save('books',k,o)}
+  var doOrder=function(ks){ks.forEach(function(k){upd(k,Object.assign({},S.books[k],{status:'주문완료',orderAt:today(),orderBy:ME}))});render();toast(ks.length+'건 주문 완료 — 입고 대기로 옮겼어요')};
+  var doIn=function(ks){ks.forEach(function(k){upd(k,Object.assign({},S.books[k],{status:'입고완료',inAt:today(),inBy:ME||''}))});render();toast(ks.length+'건 입고 완료')};
+  $$('[data-border]').forEach(function(b){b.onclick=function(){if(bkOrderOk())doOrder([b.dataset.border])}});
+  $$('[data-bin]').forEach(function(b){b.onclick=function(){doIn([b.dataset.bin])}});
+  $$('[data-bback]').forEach(function(b){b.onclick=function(){var k=b.dataset.bback;upd(k,Object.assign({},S.books[k],{status:'요청'}));render()}});
+  $$('[data-bedit]').forEach(function(b){b.onclick=function(){bookDlg(b.dataset.bedit)}});
+  $$('[data-bmine]').forEach(function(b){b.onclick=function(){sub.bmine=b.dataset.bmine==='1';render()}});
+  var bm=$('#bmon');if(bm)bm.onchange=function(){sub.bmon=this.value;render()};
+  var sa=$('#bselall'),bb=$('#bbulk'),chk=function(){var n=$$('[data-bsel]').filter(function(c){return c.checked}).length;if(bb){bb.disabled=!n;bb.textContent=((sub.bt||'요청')==='주문완료'?'선택한 교재 입고 완료':'선택한 교재 주문 완료')+(n?' ('+n+')':'')}};
+  $$('[data-bsel]').forEach(function(c){c.onchange=chk});if(sa)sa.onchange=function(){$$('[data-bsel]').forEach(function(c){c.checked=sa.checked});chk()};
+  if(bb)bb.onclick=function(){var ks=$$('[data-bsel]').filter(function(c){return c.checked}).map(function(c){return c.dataset.bsel});if(!ks.length)return;((sub.bt||'요청')==='주문완료'?doIn:doOrder)(ks)};
+  var ba=$('#ball');if(ba)ba.onclick=function(){var ks=Object.keys(S.books).filter(function(k){var o=S.books[k];return !o.kind&&o.status==='요청'});if(!ks.length||!confirm('요청 '+ks.length+'건을 모두 주문 완료로 바꿀까요?'))return;doOrder(ks)}};
 /* ---------- 자체교재 ---------- */
 var OWN_S=[['AURUM','개념서','#b8913a','#fbf5e6'],['DARUM','연산','#2f5d8a','#e9f0f8'],['IRUM','시험대비','#7a1f2b','#f8e9ec']];
 var OWN_G=['중1-1','중1-2','중2-1','중2-2','중3-1','중3-2','공통수학1','공통수학2'];
@@ -3552,10 +3599,22 @@ function ownAfter(){$$('[data-bt]').forEach(function(b){b.onclick=function(){sub
   var fi=$('#ofile');$$('[data-oimg]').forEach(function(b){b.onclick=function(){OIMGK=b.dataset.oimg;fi.value='';fi.click()}});
   if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f||!OIMGK)return;var k=OIMGK;toast('사진 올리는 중…');
     Promise.resolve(window.claude&&claude.use?claude.use('assets'):null).then(function(A){if(!A){toast('사진을 올릴 수 없어요 (권한 없음)');return}return A.upload(f).then(function(r){var o=Object.assign({kind:'oc'},ownItem(k),{img:r.id});S.books[k]=o;save('books',k,o);render();toast('사진을 넣었어요')})}).catch(function(){toast('사진을 올리지 못했어요')})}}
-function bookDlg(id){var b=id?S.books[id]:{qty:''};
-  modal('<h2>'+(id?'주문 고치기':'교재 주문 요청')+'</h2><label>교재 이름</label><input class="in" id="bt" list="blist" value="'+esc(b.title||'')+'" placeholder="예) 쎈 중2-1 / AURUM 중등 1-1"><datalist id="blist">'+Object.keys(S.books).map(function(k){return S.books[k].title}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).map(function(t){return '<option value="'+esc(t)+'">'}).join('')+'</datalist><div class="f2"><div><label>반</label><select class="in" id="bc"><option value="">—</option>'+Object.keys(S.classes).map(function(c){return '<option value="'+c+'"'+(c===b.cid?' selected':'')+'>'+esc(cls(c).name)+'</option>'}).join('')+'</select></div><div><label>부수</label><input type="number" class="in" id="bq" value="'+esc(b.qty)+'"></div></div><label>메모 (실사용자 등)</label><input class="in" id="bn" value="'+esc(b.note||'')+'">',
-   [id?['삭제','del',function(){if(!confirmDel('이 주문을 지울까요?'))return false;remove('books',id);delete S.books[id];render();return true}]:null,['취소'],['저장','pri',function(){var t=$('#bt').value.trim();if(!t){$('#bt').focus();return false}var k=id||nid(),o=Object.assign({status:'요청',reqAt:new Date().toISOString(),by:ME||''},b,{title:t,cid:$('#bc').value,qty:+$('#bq').value||0,note:$('#bn').value.trim()});S.books[k]=o;save('books',k,o);render();return true}]]);
-  $('#bc').onchange=function(){if(!$('#bq').value&&this.value)$('#bq').value=roster(this.value).length}}
+function bookDlg(id){var b=id?S.books[id]:{qty:'',mon:(new Date().getMonth()+1)+'월'};
+  var used={};Object.keys(S.books).forEach(function(k){var t=S.books[k].title;if(t&&!S.books[k].kind)used[t]=1});var known={};BOOK_CAT.forEach(function(c){c[1].forEach(function(t){known[t]=1})});var extra=Object.keys(used).filter(function(t){return !known[t]}).sort();
+  var cats=BOOK_CAT.concat(extra.length?[['직접 입력했던 교재',extra]]:[]);
+  var myC=Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&!C.clinic&&!C.auto}).sort(function(a,x){var A=canSee(a)&&clsTn(a)===ME?0:1,B=canSee(x)&&clsTn(x)===ME?0:1;return A-B||clsGr(a)-clsGr(x)||cls(a).name.localeCompare(cls(x).name,'ko')});
+  modal('<h2>📚 '+(id?'주문 고치기':'교재 주문 요청')+'</h2>'+
+    '<label>교재 <small class="muted">목록에 없으면 직접 적어 주세요</small></label><input class="in" id="bt" list="blist" value="'+esc(b.title||'')+'" placeholder="교재 이름을 검색하거나 직접 입력" autocomplete="off"><datalist id="blist">'+cats.map(function(c){return c[1].map(function(t){return '<option value="'+esc(t)+'" label="'+esc(c[0])+'">'}).join('')}).join('')+'</datalist>'+
+    '<div class="bk-pick">'+cats.map(function(c,i){return '<details'+(i===0&&!b.title?'':'')+'><summary>'+esc(c[0])+' <small>'+c[1].length+'</small></summary><div>'+c[1].map(function(t){return '<button type="button" data-bpk="'+esc(t)+'" class="'+(t===b.title?'on':'')+'">'+esc(t)+'</button>'}).join('')+'</div></details>'}).join('')+'</div>'+
+    '<div class="f3"><div><label>반</label><select class="in" id="bc"><option value="">— 반 고르기</option>'+myC.map(function(c){return '<option value="'+c+'"'+(c===b.cid?' selected':'')+'>'+esc(cls(c).name)+' ('+roster(c).length+'명)</option>'}).join('')+'</select></div><div><label>부수</label><input type="number" class="in" id="bq" value="'+esc(b.qty||'')+'" min="1"></div><div><label>주문월</label><select class="in" id="bmo">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<option'+(m+'월'===(b.mon||bkMon(b))?' selected':'')+'>'+m+'월</option>'}).join('')+'</select></div></div>'+
+    '<div id="bkhint" class="bk-hint"></div><div id="bkusers" style="display:none"><label>실사용자 <small class="muted">부수가 반 인원과 다를 때만 적어요</small></label><input class="in" id="bu" value="'+esc(b.users||'')+'" placeholder="예) 김철수, 이영희 / 신입생 2명 추가"></div>'+
+    '<label>메모</label><input class="in" id="bn" value="'+esc(b.note||'')+'" placeholder="예) 답지 포함, 급해요">',
+   [id?['삭제','del',function(){if(!confirmDel('이 주문을 지울까요?'))return false;remove('books',id);delete S.books[id];render();return true}]:null,['취소'],[id?'저장':'요청하기','pri',function(){var t=$('#bt').value.trim();if(!t){$('#bt').focus();return false}var q=+$('#bq').value||0;if(!q){$('#bq').focus();return false}
+     var cid=$('#bc').value,ro=cid?roster(cid).length:0,u=$('#bu').value.trim();if(cid&&ro&&q!==ro&&!u){$('#bkusers').style.display='';$('#bu').focus();toast('부수가 반 인원과 달라요 — 실사용자를 적어 주세요');return false}
+     var k=id||nid(),o=Object.assign({status:'요청',reqAt:new Date().toISOString(),by:ME||''},b,{title:t,cid:cid,qty:q,mon:$('#bmo').value,users:(cid&&ro&&q!==ro)?u:'',note:$('#bn').value.trim()});S.books[k]=o;save('books',k,o);render();toast(id?'고쳤어요':'주문 요청을 보냈어요');return true}]],true);
+  var hint=function(){var c=$('#bc').value,ro=c?roster(c).length:0,q=+$('#bq').value||0,diff=c&&ro&&q&&q!==ro;$('#bkusers').style.display=diff||$('#bu').value?'':'none';$('#bkhint').innerHTML=c?(diff?'<span class="w">⚠️ '+esc(cls(c).name)+' 인원은 '+ro+'명이에요. 부수와 달라서 실사용자를 적어야 해요.</span>':'<span class="ok">✓ '+esc(cls(c).name)+' '+ro+'명 전원 사용</span>'):''};
+  $('#bc').onchange=function(){if(this.value)$('#bq').value=roster(this.value).length;hint()};$('#bq').oninput=hint;hint();
+  $$('[data-bpk]').forEach(function(x){x.onclick=function(){$('#bt').value=x.dataset.bpk;$$('[data-bpk]').forEach(function(y){y.classList.toggle('on',y===x)})}})}
 
 /* ---------- 월말 발송 ---------- */
 function sendProgress(m){var who=ME?studentsOfTeacher(teachers().indexOf(ME)):active(),it=(S.sends[m]||{}).items||{},fb=who.filter(function(s){return (it[s]||{}).fb}).length,bk=who.filter(function(s){return (it[s]||{}).book}).length,n=who.length||1;
@@ -4143,5 +4202,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797841367"></script>
+<script src="shim.js?v=1797852953"></script>
 </body></html>
