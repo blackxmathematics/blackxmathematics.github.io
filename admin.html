@@ -2283,6 +2283,19 @@ html.dark .empty{background:#2a2826;border-color:#46413a}
 html.dark .bk-sg{background:#2a2826;border-color:#46413a}
 body.is-home section.hero{grid-template-columns:minmax(280px,.5fr) minmax(0,1.5fr)!important}
 @media(max-width:1100px){body.is-home section.hero{grid-template-columns:1fr!important}}
+#prevbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;background:#2b241c;color:#fff;border-radius:999px;padding:9px 10px 9px 16px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font-size:13.5px;white-space:nowrap}
+#prevbar b{color:#e2c27a}#prevbar select{border:0;border-radius:999px;padding:5px 10px;font:700 13px inherit;font-family:inherit;background:#fff;color:#2b241c}#prevbar button{border:0;background:#e2c27a;color:#2b241c;border-radius:999px;padding:6px 14px;font:800 13px inherit;font-family:inherit;cursor:pointer}
+body.prev .prevbtn{display:none}
+.prevbtn{display:block;width:100%;margin:0 0 8px;border:1px dashed #d9c79e;background:#fffaf0;color:#8a6a2a;border-radius:10px;padding:8px 10px;font:700 12.5px inherit;font-family:inherit;cursor:pointer;text-align:left}.prevbtn:hover{background:#f6efe1}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}.pv-grid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:2px}.pv-grid button:hover{border-color:#c9a24a;background:#fffaf0}.pv-grid b{font-size:15px}.pv-grid small{color:var(--sub);font-size:12px}
+.ab-now{border:1.5px solid #f0c9c2;background:linear-gradient(180deg,#fff8f6,#fff);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}.ab-now.ok{border-color:#cfe3d2;background:#f6fbf6}
+.ab-nh{font-size:15px;font-weight:900;color:#2a241a}
+.ab-do{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #f3d6d0;background:#fff;border-radius:12px;padding:11px 14px;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .15s,box-shadow .15s}.ab-do:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(150,40,20,.4)}
+.ab-do>b{flex:0 0 30px;height:30px;border-radius:50%;background:#c0392b;color:#fff;display:grid;place-items:center;font-size:15px}.ab-do span{font-size:14.5px}.ab-do strong{font-weight:800}.ab-do em{font-style:normal;font-weight:900;color:#c0392b}.ab-do i{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:700;color:#9a7a2e}
+.ab-ok{font-size:13.5px;color:#2f7a3d;font-weight:700}
+.abch .abn{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:#2b241c;color:#e2c27a;font-size:12px;font-weight:800;margin-right:6px}
+.abcol.need .abch .abn{background:#c0392b;color:#fff}.abcol.flash{box-shadow:0 0 0 3px #f3d6a0;transition:box-shadow .3s}
+html.dark .ab-now{background:#2f2826;border-color:#5a3a34}html.dark .ab-do{background:#2a2826;border-color:#5a3a34}html.dark .prevbtn{background:#2a2826;border-color:#5a5040}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -2344,7 +2357,7 @@ html.dark .fee-kpi div,html.dark table.fxt .fst,html.dark .fee-side,html.dark .f
     <div id="navlist"></div>
     <div class="foot">
       <label class="me" id="mewrap"><span>나는</span><select id="me"></select><button type="button" id="mycol" class="mycol" title="내 색 고르기"><i></i></button></label>
-      <div class="frow"><div class="zoom" title="Ctrl + 휠로도 확대·축소돼요"><button id="zo" aria-label="축소">−</button><span id="zv">80%</span><button id="zi" aria-label="확대">+</button></div><span class="sync" id="sync"><i></i><b>연결 중</b></span></div><button class="darkbtn" id="darkbtn" type="button"><span class="dk-i"></span><span class="dk-t">다크 모드</span></button><button class="vxout" type="button" onclick="__vx.signOut()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>로그아웃</span><small id="vxwho"></small></button>
+      <div class="frow"><div class="zoom" title="Ctrl + 휠로도 확대·축소돼요"><button id="zo" aria-label="축소">−</button><span id="zv">80%</span><button id="zi" aria-label="확대">+</button></div><span class="sync" id="sync"><i></i><b>연결 중</b></span></div><button class="prevbtn" id="prevbtn" type="button" >👀 선생님 화면으로 보기</button><button class="darkbtn" id="darkbtn" type="button"><span class="dk-i"></span><span class="dk-t">다크 모드</span></button><button class="vxout" type="button" onclick="__vx.signOut()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>로그아웃</span><small id="vxwho"></small></button>
     </div>
   </nav>
   <main>
@@ -2476,9 +2489,9 @@ function tcPill(cid){var t=(cls(cid)||{}).academy==='베다'?'v':Math.max(0,main
 /* ================= 저장 ================= */
 function setSync(t,st){var e=$('#sync');e.querySelector('b').textContent=t;e.className='sync'+(st?' '+st:'')}
 function col(c){return db.collection(c)}
-async function save(c,id,data){if(!db){toast('저장소에 연결되지 않았어요');return}snapU(c,id);try{await col(c).doc(id).set(data);savedFlash()}catch(e){fail(e)}}
+async function save(c,id,data){if(PREV){toast('미리보기 중이라 저장하지 않았어요');return}if(!db){toast('저장소에 연결되지 않았어요');return}snapU(c,id);try{await col(c).doc(id).set(data);savedFlash()}catch(e){fail(e)}}
 async function patch(c,id,data){if(!db)return;snapU(c,id);try{await col(c).doc(id).update(data);savedFlash()}catch(e){if(e&&e.code==='invalid_argument'){try{await col(c).doc(id).set(data);savedFlash()}catch(e2){fail(e2)}}else fail(e)}}
-async function remove(c,id){if(!db)return;snapU(c,id);try{if(ARC&&ARC[c]&&ARC[c][id]){await col(c).doc(id).set({_del:true})}else await col(c).doc(id).delete();savedFlash()}catch(e){fail(e)}}
+async function remove(c,id){if(PREV){toast('미리보기 중이라 저장하지 않았어요');return}if(!db)return;snapU(c,id);try{if(ARC&&ARC[c]&&ARC[c][id]){await col(c).doc(id).set({_del:true})}else await col(c).doc(id).delete();savedFlash()}catch(e){fail(e)}}
 function fail(e){setSync(e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장 안 됨 — 권한 확인','err');toast(e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장하지 못했어요. 이 작업 권한이 없을 수 있어요.');console.error(e)}
 var rq=0,pendingRender=false;
 function typing(){var a=document.activeElement;return a&&$('#view').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|date|month|time|number)$/.test(a.type)}
@@ -2569,7 +2582,7 @@ function render(){try{applyTC()}catch(e){}if(VIEWYR&&view!=='classes'){VIEWYR=0;
   var ni=navItem(view);if(!ADMIN&&ni[0].admin){ni=navItem('today');if(!RESTORED||ADMINCHK)view='today';else ni=navItem(view)}
   try{sessionStorage.setItem('vx-view',JSON.stringify({v:view,s:sub}))}catch(e){}
   $('#navlist').innerHTML=navHtml();tabbar();var bk=$('#back');if(bk)bk.style.display=view!=='today'?'':'none';
-  document.body.classList.toggle('is-home',view==='today');$('#ttl').innerHTML=(PEMO[view]?'<i class="pemo">'+PEMO[view]+'</i>':'')+'<span class="ptx">'+esc(ni[1][2])+'</span>';var hb=$('#helpbtn');if(hb)hb.style.display=HELP[view]?'':'none';$('#tdesc').textContent=(HELP[view]&&HELP[view][1])||DESC[view]||'';
+  document.body.classList.toggle('is-home',view==='today');var pvb=document.getElementById('prevbtn');if(pvb){pvb.style.display=(!PREV&&isAdmin())?'':'none';pvb.onclick=prevDlg}$('#ttl').innerHTML=(PEMO[view]?'<i class="pemo">'+PEMO[view]+'</i>':'')+'<span class="ptx">'+esc(ni[1][2])+'</span>';var hb=$('#helpbtn');if(hb)hb.style.display=HELP[view]?'':'none';$('#tdesc').textContent=(HELP[view]&&HELP[view][1])||DESC[view]||'';
   var me=$('#me'),opts=(ME?'':'<option value="">이름 고르기</option>')+staff().map(function(t){return '<option'+(t===ME?' selected':'')+'>'+esc(t)+'</option>'}).join('');if(me.innerHTML!==opts)me.innerHTML=opts;
   $('#mewrap').classList.toggle('need',!ME);
   var vw=$('#view');try{var nh=(V[view]||V.today)(),key=view+'|'+nh.replace(/id="(htime|hsec|hap)">[^<]*/g,'').replace(/[0-9]+시간 ?[0-9]*분? 후|[0-9]+분 후|flex:0 0 [0-9]+%/g,'');if(key===window._lastKey&&vw.firstChild){labelTables(vw);return}window._lastKey=key;vw.onclick=null;var _ae=document.activeElement,_mf=_ae&&_ae.id==='hmemo'?[_ae.selectionStart,_ae.selectionEnd,_ae.scrollTop]:null;vw.innerHTML=nh;if(after[view])after[view]();if(_mf){var _m=document.getElementById('hmemo');if(_m){_m.focus();_m.setSelectionRange(_mf[0],_mf[1]);_m.scrollTop=_mf[2]}}}catch(err){if(Object.keys(loaded).length<COLS.length){vw.innerHTML='<div class="card"><div class="empty">불러오는 중이에요…</div></div>';return}sub={};vw.innerHTML=(V[view]||V.today)();if(after[view])after[view]()}labelTables(vw);
@@ -2655,6 +2668,10 @@ V.absent=function(){var mySidsC=isAdmin()?{}:mySids(),ADM,tf,L0,tns,SO,t=today()
   var todayN=L.filter(function(x){return x.d===t}).length,weekEnd=addDays(t,7-((parse(t).getDay()+6)%7)-1);
   var planWeek=plan.filter(function(x){return x.mk[1].date<=weekEnd}).length+lone.filter(function(k){return S.makeups[k].date<=weekEnd}).length;
   var h='<div class="toolbar"><div class="tabs2">'+['전체','베다','블랙엑스'].map(function(a){return '<button data-abac="'+a+'" class="'+(a===acf?'on':'')+'">'+a+'</button>'}).join('')+'</div>'+(ADM?'<div class="tabs2">'+(ME&&teachesAny(ME)?'<button data-abt="me" class="'+(tf==='me'?'on':'')+'">내 반</button>':'')+'<button data-abt="all" class="'+(tf==='all'?'on':'')+'">전체 쌤</button>'+tns.filter(function(n){return n!==ME}).map(function(n){return '<button data-abt="'+esc(n)+'" class="'+(tf===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>':'')+'<div class="tabs2"><button data-aw="0" class="'+(sub.all?'':'on')+'">최근 30일</button><button data-aw="1" class="'+(sub.all?'on':'')+'">전체 기간</button></div><span class="sp"></span><button class="btn" id="mknew">'+ic('plus',15)+'보강만 잡기</button><button class="btn pri" id="abnew">'+ic('plus',15)+'결석 등록</button></div>';
+  var dueMk=plan.filter(function(x){return x.mk[1].date<=t}).length+lone.filter(function(k){return S.makeups[k].date<=t}).length;
+  var todo=[];if(need.length)todo.push('<button class="ab-do" data-abgo="need"><b>①</b><span><strong>보강할지 정하기</strong> · 결석 <em>'+need.length+'건</em>이 기다려요</span><i>「보강 함」 또는 「보강 안 함」 누르기 ›</i></button>');
+  if(dueMk)todo.push('<button class="ab-do" data-abgo="plan"><b>②</b><span><strong>오늘까지 보강 완료 체크</strong> · <em>'+dueMk+'건</em></span><i>보강이 끝났으면 「완료」 체크 ›</i></button>');
+  h+='<div class="ab-now'+(todo.length?'':' ok')+'"><div class="ab-nh">🔔 지금 할 일</div>'+(todo.length?todo.join(''):'<div class="ab-ok">할 일이 없어요. 결석이 생기면 출결에서 「결석」을 누르면 여기로 와요 👏</div>')+'</div>';
   h+='<div class="absum"><div><span>오늘 결석</span><b>'+todayN+'</b></div><div class="warn"><span>보강 결정 전</span><b>'+need.length+'</b></div><div><span>이번 주 보강</span><b>'+planWeek+'</b></div><div class="mut"><span>처리 끝</span><b>'+done.length+'</b></div></div>';
   function row(x,kind){var m=x.mk&&x.mk[1];
     var left='<span class="abd'+(x.d===t?' tod':x.d>t?' fut':'')+'">'+md(x.d)+'</span>';
@@ -2667,11 +2684,11 @@ V.absent=function(){var mySidsC=isAdmin()?{}:mySids(),ADM,tf,L0,tns,SO,t=today()
     if(kind==='plan')return '<div class="abr plan" data-medit="'+x.mk[0]+'"><span class="mkd"><b>'+md(m.date)+'</b><small>'+esc([m.time,m.teacher].filter(Boolean).join(' · '))+'</small></span>'+who+'<span class="org">'+md(x.d)+' 결석</span><div class="aba">'+act+'</div></div>';
     return '<div class="abr '+kind+'">'+left+who+'<div class="aba">'+act+'</div></div>'}
   h+='<div class="abcols">';
-  h+='<section class="abcol need"><div class="abch"><b>결석자 명단</b><span>'+need.length+'</span><small class="abhint">보강을 할지 안 할지 골라 주세요</small></div>'+(need.length?need.map(function(x){return row(x,'need')}).join(''):'<div class="empty">결정할 결석이 없어요 👍</div>')+'</section>';
-  h+='<section class="abcol plan"><div class="abch"><b>보강 예정</b><span>'+(plan.length+lone.length)+'</span></div>'+(plan.length?plan.map(function(x){return row(x,'plan')}).join(''):'')+lone.map(function(k){var m=S.makeups[k];return '<div class="abr plan" data-medit="'+k+'"><span class="mkd"><b>'+md(m.date)+'</b><small>'+esc([m.time,m.teacher].filter(Boolean).join(' · '))+'</small></span><div class="abw">'+(m.sid?emb(m.sid):'')+'<div><b>'+esc(m.name||sname(m.sid))+'</b><div class="sm">'+esc(m.note||'보강')+'</div></div></div><span class="org"></span><div class="aba"><label class="mkchk" data-stop><input type="checkbox" data-mdone="'+k+'"> 완료</label></div></div>'}).join('')+(plan.length||lone.length?'':'<div class="empty">잡힌 보강이 없어요</div>')+'</section>';
-  h+='<section class="abcol done"><div class="abch"><b>처리 끝</b><span>'+done.length+'</span></div>'+(done.length?done.slice(0,40).map(function(x){return row(x,'done')}).join('')+(done.length>40?'<div class="hint" style="padding:8px">최근 40건만 보여요</div>':''):'<div class="empty">아직 없어요</div>')+'</section>';
+  h+='<section class="abcol need" id="abc-need"><div class="abch"><i class="abn">1</i><b>보강 정하기</b><span>'+need.length+'</span><small class="abhint">결석한 학생 · 보강을 할지 골라요</small></div>'+(need.length?need.map(function(x){return row(x,'need')}).join(''):'<div class="empty">결정할 결석이 없어요 👍</div>')+'</section>';
+  h+='<section class="abcol plan" id="abc-plan"><div class="abch"><i class="abn">2</i><b>보강 예정</b><span>'+(plan.length+lone.length)+'</span><small class="abhint">보강이 끝나면 「완료」 체크 · 누르면 날짜 고치기</small></div>'+(plan.length?plan.map(function(x){return row(x,'plan')}).join(''):'')+lone.map(function(k){var m=S.makeups[k];return '<div class="abr plan" data-medit="'+k+'"><span class="mkd"><b>'+md(m.date)+'</b><small>'+esc([m.time,m.teacher].filter(Boolean).join(' · '))+'</small></span><div class="abw">'+(m.sid?emb(m.sid):'')+'<div><b>'+esc(m.name||sname(m.sid))+'</b><div class="sm">'+esc(m.note||'보강')+'</div></div></div><span class="org"></span><div class="aba"><label class="mkchk" data-stop><input type="checkbox" data-mdone="'+k+'"> 완료</label></div></div>'}).join('')+(plan.length||lone.length?'':'<div class="empty">잡힌 보강이 없어요</div>')+'</section>';
+  h+='<section class="abcol done"><div class="abch"><i class="abn">3</i><b>처리 끝</b><span>'+done.length+'</span><small class="abhint">보강 완료 · 보강 안 함</small></div>'+(done.length?done.slice(0,40).map(function(x){return row(x,'done')}).join('')+(done.length>40?'<div class="hint" style="padding:8px">최근 40건만 보여요</div>':''):'<div class="empty">아직 없어요</div>')+'</section>';
   return h+'</div>'};
-after.absent=function(){$$('[data-abt]').forEach(function(b){b.onclick=function(){sub.abt=b.dataset.abt;render()}});$$('[data-aw]').forEach(function(b){b.onclick=function(){sub.all=b.dataset.aw==='1';render()}});$$('[data-abac]').forEach(function(b){b.onclick=function(){sub.abac=b.dataset.abac;render()}});
+after.absent=function(){$$('[data-abgo]').forEach(function(b){b.onclick=function(){var el=$('#abc-'+b.dataset.abgo);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1400)}}});$$('[data-abt]').forEach(function(b){b.onclick=function(){sub.abt=b.dataset.abt;render()}});$$('[data-aw]').forEach(function(b){b.onclick=function(){sub.all=b.dataset.aw==='1';render()}});$$('[data-abac]').forEach(function(b){b.onclick=function(){sub.abac=b.dataset.abac;render()}});
   $('#mknew').onclick=function(){mkDlg(null,{})};$('#abnew').onclick=absDlg;
   $$('[data-abx]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var p=b.dataset.abx.split('|');if(!confirmDel(sname(p[2])+' '+md(p[0])+' 결석을 취소할까요?'+(p[3]?' 잡아 둔 보강도 같이 지워져요.':'')))return;attSet(p[0],p[1],p[2],{s:'',note:'',noMakeup:false});if(p[3]&&S.makeups[p[3]]){remove('makeups',p[3]);delete S.makeups[p[3]]}toast('결석을 취소했어요');render()}});
   $$('[data-mk]').forEach(function(b){b.onclick=function(){var p=b.dataset.mk.split('|');mkDlg(null,{from:b.dataset.mk,sid:p[2],note:(cls(p[1])||{}).name+' '+md(p[0])+' 결석 보강'})}});
@@ -3502,6 +3519,16 @@ function noticeDlg(id){var adm=isAdmin(),n=id?S.notices[id]:{type:'개인',targe
 /* ---------- 교재 주문 ---------- */
 var BST=['요청','주문완료','입고완료'];
 function isBoss(){return ME==='원장'}
+var PREV=null;
+function prevStart(t){if(!t)return;if(!PREV)PREV={me:ME};ME=t;try{ADMIN=false}catch(_){}sub={};view='today';document.body.classList.add('prev');prevBar();var nl=document.getElementById('navlist');if(nl)nl.innerHTML=navHtml();render()}
+function prevEnd(){if(!PREV)return;try{localStorage.setItem('bx-me',PREV.me)}catch(_){}location.reload()}
+function prevBar(){var b=document.getElementById('prevbar');if(!PREV){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='prevbar';document.body.appendChild(b)}
+  var T=teachers().filter(function(x){return ['원장','부원장','실장','과학'].indexOf(x)<0});
+  b.innerHTML='<span class="pv-i">👀</span><span><b>'+esc(ME)+'</b> 선생님 화면 미리보기 중 · 여기서 누르거나 바꾼 건 저장되지 않아요</span><select id="pvsel">'+T.map(function(x){return '<option'+(x===ME?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select><button id="pvend">미리보기 끝내기</button>';
+  $('#pvsel').onchange=function(){prevStart(this.value)};$('#pvend').onclick=prevEnd}
+function prevDlg(){var T=teachers().filter(function(x){return ['원장','부원장','실장','과학'].indexOf(x)<0});
+  modal('<h2>👀 선생님 화면으로 보기</h2><p class="muted small">관리자 권한이 없는 일반 선생님에게 화면이 어떻게 보이는지 그대로 보여 줘요. 미리보기 중에는 아무것도 저장되지 않아요.</p><div class="pv-grid">'+T.map(function(x){var n=Object.keys(S.classes).filter(function(c){var C=cls(c);return C&&!C.clinic&&!C.auto&&clsTn(c)===x}).length;return '<button type="button" data-pv="'+esc(x)+'"><b>'+esc(x)+'</b><small>담당 반 '+n+'개</small></button>'}).join('')+'</div>',[['닫기']]);
+  $$('[data-pv]').forEach(function(b){b.onclick=function(){var t=b.dataset.pv;closeModal();prevStart(t)}})}
 function isAdmin(){return !ME||ME==='원장'||ME==='부원장'||ME==='실장'||ME==='과학'}
 function canSee(c){if(isAdmin())return true;if(!c||!cls(c))return false;var C=cls(c);if(clsTn(c)===ME)return true;if(C.link&&clsTn(C.link)===ME)return true;var M=MGR[ME];if(M&&(C.academy||'블랙엑스')===M.ac){var G=clsGrades(c);return G.some(function(g){return M.grades.indexOf(g)>=0})}return false}
 function mySids(){var u={};Object.keys(S.classes).forEach(function(c){if(canSee(c))roster(c).forEach(function(x){u[x]=1})});return u}
@@ -4224,5 +4251,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797931788"></script>
+<script src="shim.js?v=1797932042"></script>
 </body></html>
