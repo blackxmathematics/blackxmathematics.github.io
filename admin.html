@@ -2296,6 +2296,15 @@ body.prev .prevbtn{display:none}
 .abch .abn{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:#2b241c;color:#e2c27a;font-size:12px;font-weight:800;margin-right:6px}
 .abcol.need .abch .abn{background:#c0392b;color:#fff}.abcol.flash{box-shadow:0 0 0 3px #f3d6a0;transition:box-shadow .3s}
 html.dark .ab-now{background:#2f2826;border-color:#5a3a34}html.dark .ab-do{background:#2a2826;border-color:#5a3a34}html.dark .prevbtn{background:#2a2826;border-color:#5a5040}
+.st-sum{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:0 0 12px}
+.st-sum>div{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fff;display:flex;flex-direction:column;gap:2px}
+.st-sum span{font-size:12.5px;font-weight:700;color:var(--sub)}.st-sum b{font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1.1;color:#2a241a}.st-sum b small{font-size:15px;font-weight:700;margin-left:2px;color:var(--sub)}.st-sum em{font-style:normal;font-size:12.5px;color:var(--sub);font-weight:600}
+.st-tot{background:linear-gradient(135deg,#fbf3df,#fffaf0)!important;border:1.5px solid #e6cf95!important}.st-tot span{color:#9a7a2e!important}.st-tot b{color:#2a241a!important;font-size:42px!important}.st-tot b small{color:#9a7a2e!important}
+.st-ac{cursor:pointer;transition:transform .15s,box-shadow .15s}.st-ac:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(60,40,10,.4)}.st-ac.bx{border-left:5px solid #b8913a!important}.st-ac.vd{border-left:5px solid #8a2b3a!important}
+.st-gr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}.st-gr .lb{font-size:12.5px;font-weight:800;color:var(--sub);margin-right:4px}.st-gr button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}.st-gr button b{color:#9a7a2e;margin-left:2px}.st-gr button.on{background:#2b241c;color:#fff;border-color:#2b241c}.st-gr button.on b{color:#e2c27a}
+.st-now{font-size:14px;font-weight:700;margin:4px 0 8px;color:var(--ink)}.st-now b{font-size:16px;color:#9a7a2e}.st-now span{color:var(--sub);font-weight:600;font-size:12.5px}
+html.dark .st-sum>div,html.dark .st-gr button{background:#2a2826;border-color:#3a3631}html.dark .st-sum b{color:#ecebe8}
+@media(max-width:820px){.st-sum{grid-template-columns:1fr 1fr}.st-tot{grid-column:1/-1}}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -3024,14 +3033,20 @@ V.students=function(){var sa=sub.a||'전체',q=(sub.q||'').trim(),f=sub.f||'재�
    '<div class="tabs2">'+['전체','블랙엑스','베다'].map(function(x){return '<button data-sa="'+x+'" class="'+(x===sa?'on':'')+'">'+(x==='전체'?'두 학원':x)+'</button>'}).join('')+'</div>'+'<div class="tabs2">'+['재원','퇴원','졸업','전체'].map(function(x){return '<button data-sf="'+x+'" class="'+(x===f?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
    '<select class="in" id="sg"><option value="">모든 학년</option>'+GRADES.map(function(g){return '<option'+(g===gf?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'+
    '<select class="in" id="st"><option value="">모든 선생님</option>'+teachers().map(function(t,i){return '<option value="'+i+'"'+(String(i)===String(tf)?' selected':'')+'>'+esc(t)+' 반</option>'}).join('')+'</select>'+
-   '<span class="sp"></span><span class="hint">'+ids.length+'명</span><button class="btn pri" id="snew">'+ic('plus',16)+'학생 등록</button></div>';
+   '<span class="sp"></span><button class="btn pri" id="snew">'+ic('plus',16)+'학생 등록</button></div>';
+  var act=Object.keys(S.students).filter(function(i){var x=S.students[i];return x.status!=='퇴원'&&x.grade!=='졸업'}),cntA={'블랙엑스':0,'베다':0},lv=function(g){return /^초/.test(g||'')?'초등':/^중/.test(g||'')?'중등':/^고/.test(g||'')?'고등':'기타'},cntL={},cntG={};
+  act.forEach(function(i){var x=S.students[i],ac=x.academy||'블랙엑스';cntA[ac]=(cntA[ac]||0)+1;var k=ac+'|'+lv(x.grade);cntL[k]=(cntL[k]||0)+1;if(sa==='전체'||ac===sa)cntG[x.grade||'-']=(cntG[x.grade||'-']||0)+1});
+  var lvTxt=function(ac){return ['초등','중등','고등'].filter(function(l){return cntL[ac+'|'+l]}).map(function(l){return l+' '+cntL[ac+'|'+l]}).join(' · ')||'—'};
+  h+='<div class="st-sum"><div class="st-tot"><span>재원생 전체</span><b>'+act.length+'<small>명</small></b></div><div class="st-ac bx" data-sa="블랙엑스"><span>블랙엑스</span><b>'+cntA['블랙엑스']+'<small>명</small></b><em>'+lvTxt('블랙엑스')+'</em></div><div class="st-ac vd" data-sa="베다"><span>베다</span><b>'+cntA['베다']+'<small>명</small></b><em>'+lvTxt('베다')+'</em></div></div>';
+  h+='<div class="st-gr"><span class="lb">학년별'+(sa!=='전체'?' · '+sa:'')+'</span><button data-sgb="" class="'+(gf?'':'on')+'">전체</button>'+GRADES.filter(function(g){return cntG[g]}).map(function(g){return '<button data-sgb="'+g+'" class="'+(g===gf?'on':'')+'">'+g+' <b>'+cntG[g]+'</b></button>'}).join('')+'</div>';
+  h+='<div class="st-now">지금 보는 명단 <b>'+ids.length+'명</b>'+([sa!=='전체'?sa:'',f!=='재원'?f:'',gf,tf!==''?(teachers()[+tf]||'')+' 반':'',q?'「'+q+'」 검색':''].filter(Boolean).length?' <span>('+[sa!=='전체'?sa:'',f!=='재원'?f:'',gf,tf!==''?(teachers()[+tf]||'')+' 반':'',q?'「'+q+'」 검색':''].filter(Boolean).join(' · ')+')</span>':'')+'</div>';
   h+='<div class="tbwrap"><table class="tb"><thead><tr><th>이름</th><th>학년</th><th>학교</th><th>반</th><th>최근 5회 출결</th></tr></thead><tbody>';
   if(!ids.length)h+='<tr><td colspan="5"><div class="empty">찾는 학생이 없어요</div></td></tr>';
   ids.forEach(function(i){var s=stu(i),cs=classesOf(i),rs=recentAtt(i,5).reverse();
     h+='<tr class="click" data-sid="'+i+'"><td><b>'+esc(s.name)+'</b>'+(sa==='전체'&&s.academy==='베다'?' <span class="pill veda">베다</span>':'')+(s.status==='퇴원'?' <span class="pill">'+(s.grade==='졸업'?'졸업':'퇴원')+'</span>':'')+'</td><td>'+esc(s.grade||'-')+'</td><td class="muted">'+esc(s.school||'')+'</td><td><div class="chips">'+cs.map(tcPill).join('')+'</div></td><td><span class="dots">'+(rs.length?rs.map(function(e){return '<i class="'+(STC[e.s]||'')+'" title="'+esc(md(e.d)+' '+e.s)+'"></i>'}).join(''):'<span class="hint">기록 없음</span>')+'</span></td></tr>'});
   return h+'</tbody></table></div>'};
 function recentAtt(sid,n){var out=[];Object.keys(S.att).sort().reverse().some(function(d){var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(e&&e.s)out.push({d:d,c:c,s:e.s,hw:e.hw,note:e.note,good:e.good,bad:e.bad})});return out.length>=n});return out.slice(0,n)}
-after.students=function(){var sq=$('#sq');sq.oninput=function(){sub.q=sq.value;clearTimeout(sq._t);sq._t=setTimeout(function(){sq.blur();render();var x=$('#sq');x.focus();x.setSelectionRange(x.value.length,x.value.length)},250)};
+after.students=function(){$$('[data-sgb]').forEach(function(b){b.onclick=function(){sub.g=b.dataset.sgb;render()}});var sq=$('#sq');sq.oninput=function(){sub.q=sq.value;clearTimeout(sq._t);sq._t=setTimeout(function(){sq.blur();render();var x=$('#sq');x.focus();x.setSelectionRange(x.value.length,x.value.length)},250)};
   $$('[data-sf]').forEach(function(b){b.onclick=function(){sub.f=b.dataset.sf;render()}});$$('[data-sa]').forEach(function(b){b.onclick=function(){sub.a=b.dataset.sa;render()}});
   $('#sg').onchange=function(){sub.g=this.value;render()};$('#st').onchange=function(){sub.t=this.value;render()};
   $('#snew').onclick=function(){stuEdit(null)};$$('[data-sid]').forEach(function(r){r.onclick=function(){stuDetail(r.dataset.sid)}})};
@@ -4251,5 +4266,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797932042"></script>
+<script src="shim.js?v=1797932588"></script>
 </body></html>
