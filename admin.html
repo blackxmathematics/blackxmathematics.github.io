@@ -2281,6 +2281,8 @@ html.dark .empty{background:#2a2826;border-color:#46413a}
 .bk-sw{position:relative}.bk-sg{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #e6dcc6;border-radius:12px;box-shadow:0 14px 30px -12px rgba(60,40,10,.35);max-height:280px;overflow:auto;padding:4px}
 .bk-sg button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}.bk-sg button:hover{background:#f6efe1}.bk-sg button small{margin-left:auto;font-size:11px;color:var(--sub)}.bk-sg button.new{color:#2f7a3d;font-weight:700;border-top:1px dashed #efe4c9;border-radius:0 0 8px 8px}
 html.dark .bk-sg{background:#2a2826;border-color:#46413a}
+body.is-home section.hero{grid-template-columns:minmax(280px,.5fr) minmax(0,1.5fr)!important}
+@media(max-width:1100px){body.is-home section.hero{grid-template-columns:1fr!important}}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -4222,5 +4224,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1797857043"></script>
+<script src="shim.js?v=1797931608"></script>
 </body></html>
