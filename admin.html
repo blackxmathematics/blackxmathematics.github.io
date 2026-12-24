@@ -2963,7 +2963,9 @@ function ttDoc(k){if(k==='tt')return {cols:teachers(),times:times(),grid:grid(),
 function ttDays(D){return D.daily?['월~금']:DAYS}
 function ttCell(D,d,r,c){return ((D.grid[d]||[])[r]||[])[c]}
 function items(v){return v==null?[]:(Array.isArray(v)?v:[v])}
-function itName(x){return typeof x==='string'?((cls(x)||{}).name||''):nb((x&&x.n)||'')}
+function itName(x){return typeof x==='string'?((cls(x)||{}).name||''):lbB((x&&x.n)||'')}
+/* 시간표에 이름만 적은 칸: 학생 이름·시간에는 반을 붙이지 않아요 */
+function lbB(n){return /(^[초중고]\d|현행|선행|응용|심화|특강|신설|과학|\d년|학년)\s*[A-Z]?\s*(\([^()]*\))?$/.test(String(n).trim())?nb(n):n}
 function itCnt(x){return typeof x==='string'?roster(x).length:(x&&x.c)||0}
 function emptyGrid(D){return ttDays(D).map(function(){return D.times.map(function(){return D.cols.map(function(){return null})})})}
 function saveTTk(k,D){var o={grid:D.grid,times:D.times,tray:D.tray||[]};if(k!=='tt'){o.cols=D.cols;o.daily=!!D.daily;if(D.note)o.note=D.note}
@@ -4565,5 +4567,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798105840"></script>
+<script src="shim.js?v=1798105927"></script>
 </body></html>
