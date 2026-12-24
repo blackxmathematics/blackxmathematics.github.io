@@ -2445,6 +2445,13 @@ html.dark .mkp{background:#34312d;border-color:#6a5a34;color:#e2c27a}html.dark .
 .fs-r button.ok{border-color:#bfe0c6;background:#eaf6ec;color:#2b6a39}.fs-r button.no{border-color:var(--line);background:none;color:var(--sub)}
 .fs-th{border-bottom:1.5px solid var(--ink);margin-top:6px}.fs-th span{font-size:11.5px;font-weight:700;color:var(--sub);text-align:center}.fs-th span:first-child{text-align:left}
 html.dark .fs-r button{background:#3e3938;color:#e0a89c;border-color:#5a4a46}
+.mon-f{display:flex;gap:24px;align-items:flex-start}.mon-f .mon-w{flex:0 1 708px;min-width:0}.mon-s{flex:1;min-width:200px;border-left:1px solid var(--line);padding-left:18px;min-height:110px}
+.mon-t td[data-mp]{cursor:pointer}.mon-t td[data-mp]:hover{background:#f6efdc}.mon-t td.sel{box-shadow:inset 0 0 0 2px var(--gold);border-radius:8px}
+.mon-sh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.mon-sh b{font-size:14px}.mon-sh span{font-weight:800}.mon-sh.i span{color:var(--ok)}.mon-sh.o span{color:var(--bad)}
+.mon-sg{display:flex;gap:8px;align-items:baseline;margin-bottom:2px}.mon-sg i{font-style:normal;font-size:12px;font-weight:700;color:var(--sub);width:32px;flex:none}.mon-sg>div{display:flex;flex-wrap:wrap;gap:5px}
+.mon-s button{border:1px solid var(--line);background:var(--sf);border-radius:8px;padding:5px 9px;font:600 12.5px/1.2 inherit;font-family:inherit;color:var(--ink)}
+.mon-s button.veda{border-color:#e3c3ca}.mon-s button.bx{border-color:#e2cf9d}.mon-s button[data-msid]{cursor:pointer}
+@media(max-width:1100px){.mon-f{flex-direction:column}.mon-f .mon-w{flex:none;width:100%}.mon-s{border-left:0;padding-left:0;min-height:0}}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -4537,25 +4544,32 @@ function feeOf(sid){var p=feeParts(sid);return p.m+p.s}
 function won(n){return n.toLocaleString()+'만원'}
 function mbar(a,b,color){var p=b?Math.round(a/b*100):0;return '<div class="mbar"><div class="prog"><i style="width:'+p+'%'+(color?';background:'+color:'')+'"></i></div><span>'+(b?a+'/'+b:'—')+'</span></div>'}
 function flow(A,ms){var H=S.meta.hist||{},until=H.until||'0000-00',m=ym(today()),i;if(!ms){ms=[];for(i=0;i<6;i++){ms.unshift(m);m=prevMonth(m)}}
-  return ms.map(function(m){var a=0,o=0;['블랙엑스','베다'].forEach(function(ac){if(A!=='전체'&&A!==ac)return;
-    if(m<=until){a+=((H['in']||{})[ac]||{})[m]||0;o+=((H.out||{})[ac]||{})[m]||0}
-    else Object.keys(S.students).forEach(function(s){var x=S.students[s];if((x.academy||'블랙엑스')!==ac)return;if(x.start&&ym(x.start)===m)a++;if(x.outDate&&ym(x.outDate)===m&&x.grade!=='졸업')o++})});
-    return {m:m,i:a,o:o}})}
+  return ms.map(function(m){var a=0,o=0,I=[],O=[],NM=H.names||{};['블랙엑스','베다'].forEach(function(ac){if(A!=='전체'&&A!==ac)return;
+    if(m<=until){a+=((H['in']||{})[ac]||{})[m]||0;o+=((H.out||{})[ac]||{})[m]||0;
+      ((((NM['in']||{})[ac]||{})[m])||[]).forEach(function(n){I.push({n:n,ac:ac,m:m})});((((NM.out||{})[ac]||{})[m])||[]).forEach(function(n){O.push({n:n,ac:ac,m:m})})}
+    else Object.keys(S.students).forEach(function(s){var x=S.students[s];if((x.academy||'블랙엑스')!==ac)return;if(x.start&&ym(x.start)===m){a++;I.push({n:x.name,ac:ac,m:m,sid:s})}if(x.outDate&&ym(x.outDate)===m&&x.grade!=='졸업'){o++;O.push({n:x.name,ac:ac,m:m,sid:s})}})});
+    return {m:m,i:a,o:o,I:I,O:O}})}
 function vedaGroups(){var g={};Object.keys(S.classes).forEach(function(c){var C=cls(c);if(C.academy!=='베다')return;var t=C.vt||'담당 미정';(g[t]=g[t]||[]).push(c)});return g}
-var OVA='전체',OVY=0;
+var OVA='전체',OVY=0,OVP='';
 /* 월별 신규 · 퇴원 표 (한 해 1~12월) */
 function monthCard(A){var cy=+today().slice(0,4),y=OVY||cy,now=ym(today()),ms=[],i;for(i=1;i<=12;i++)ms.push(y+'-'+(i<10?'0':'')+i);
   var L=flow(A,ms),ti=0,to=0;L.forEach(function(x){if(x.m<=now){ti+=x.i;to+=x.o}});
   var yrs='';if(cy>2026){yrs='<div class="tabs2">';for(i=2026;i<=cy;i++)yrs+='<button type="button" data-ovy="'+i+'" class="'+(i===y?'on':'')+'">'+i+'년</button>';yrs+='</div>'}
-  var cell=function(x,k,sign){if(x.m>now)return '<td></td>';var v=x[k];return '<td class="'+(v?k:'z')+(x.m===now?' now':'')+'">'+(v?sign+v:'0')+'</td>'};
-  return '<section class="card mon"><div class="card-h"><h3>월별 신규 · 퇴원</h3><span class="r">'+y+'년</span>'+yrs+'</div><div class="mon-w"><table class="mon-t"><thead><tr><th></th>'+
+  var sel=OVP.split('|'),on=function(m,k){return sel[0]===m&&sel[1]===k?' sel':''};
+  var cell=function(x,k,sign){if(x.m>now)return '<td></td>';var v=x[k];return '<td class="'+(v?k+on(x.m,k):'z')+(x.m===now?' now':'')+'"'+(v?' data-mp="'+x.m+'|'+k+'"':'')+'>'+(v?sign+v:'0')+'</td>'};
+  var side='<div class="hint">+ 나 − 숫자를 누르면<br>누군지 여기에 나와요.</div>';
+  if(sel[1]&&(sel[0]===String(y)||sel[0].slice(0,4)===String(y))){var k=sel[1],P=[];L.forEach(function(x){if(x.m<=now&&(sel[0]===String(y)||x.m===sel[0]))P=P.concat(k==='i'?x.I:x.O)});
+    var cnt=0;L.forEach(function(x){if(x.m<=now&&(sel[0]===String(y)||x.m===sel[0]))cnt+=x[k]});
+    var grp={};P.forEach(function(p){(grp[p.m]=grp[p.m]||[]).push(p)});
+    side='<div class="mon-sh '+k+'"><b>'+(sel[0]===String(y)?y+'년 전체':(+sel[0].slice(5))+'월')+' '+(k==='i'?'신규':'퇴원')+'</b><span>'+cnt+'명</span></div>'+Object.keys(grp).sort().map(function(m){return '<div class="mon-sg">'+(sel[0]===String(y)?'<i>'+(+m.slice(5))+'월</i>':'')+'<div>'+grp[m].map(function(p){return '<button type="button" class="'+(p.ac==='베다'?'veda':'bx')+'"'+(p.sid?' data-msid="'+p.sid+'"':'')+'>'+esc(p.n)+'</button>'}).join('')+'</div></div>'}).join('')+(P.length<cnt?'<div class="hint">이름이 없는 기록 '+(cnt-P.length)+'명</div>':'')}
+  return '<section class="card mon"><div class="card-h"><h3>월별 신규 · 퇴원</h3><span class="r">'+y+'년</span>'+yrs+'</div><div class="mon-f"><div class="mon-w"><table class="mon-t"><thead><tr><th></th>'+
    L.map(function(x){return '<th class="'+(x.m===now?'now':'')+'">'+(+x.m.slice(5))+'월</th>'}).join('')+'<th class="mtot">합계</th></tr></thead><tbody>'+
-   '<tr><th>신규</th>'+L.map(function(x){return cell(x,'i','+')}).join('')+'<td class="mtot i">+'+ti+'</td></tr>'+
-   '<tr><th>퇴원</th>'+L.map(function(x){return cell(x,'o','−')}).join('')+'<td class="mtot o">−'+to+'</td></tr></tbody></table></div>'+
+   '<tr><th>신규</th>'+L.map(function(x){return cell(x,'i','+')}).join('')+'<td class="mtot i'+on(String(y),'i')+'" data-mp="'+y+'|i">+'+ti+'</td></tr>'+
+   '<tr><th>퇴원</th>'+L.map(function(x){return cell(x,'o','−')}).join('')+'<td class="mtot o'+on(String(y),'o')+'" data-mp="'+y+'|o">−'+to+'</td></tr></tbody></table></div><aside class="mon-s">'+side+'</aside></div>'+
    (y===2026&&(S.meta.hist||{}).until?'<div class="hint" style="margin-top:8px">11월까지는 노션 기록(날짜가 들어간 학생만), 12월부터는 이 페이지 기록이에요.</div>':'')+'</section>'}
 function ovCtx(){var A=OVA,t=today(),inA=function(s){return A==='전체'||acad(s)===A};return {A:A,t:t,m:ym(t),f:fees(),inA:inA,act:active().filter(inA)}}
 function ovBar(){return '<div class="toolbar"><div class="tabs2">'+['전체','블랙엑스','베다'].map(function(x){return '<button data-ac="'+x+'" class="'+(x===OVA?'on':'')+'">'+x+'</button>'}).join('')+'</div><span class="sp"></span><span class="hint">'+md(today())+' 기준 · 입력하는 대로 바뀌어요</span></div>'}
-function ovAfter(){$$('[data-ovy]').forEach(function(b){b.onclick=function(){OVY=+b.dataset.ovy;render()}});$$('[data-ac]').forEach(function(b){b.onclick=function(){OVA=b.dataset.ac;render()}});$$('.ln[data-sid]').forEach(function(r){r.onclick=function(){stuDetail(r.dataset.sid)}})}
+function ovAfter(){$$('[data-mp]').forEach(function(b){b.onclick=function(){OVP=OVP===b.dataset.mp?'':b.dataset.mp;render()}});$$('[data-msid]').forEach(function(b){b.onclick=function(){stuDetail(b.dataset.msid)}});$$('[data-ovy]').forEach(function(b){b.onclick=function(){OVY=+b.dataset.ovy;render()}});$$('[data-ac]').forEach(function(b){b.onclick=function(){OVA=b.dataset.ac;render()}});$$('.ln[data-sid]').forEach(function(r){r.onclick=function(){stuDetail(r.dataset.sid)}})}
 
 V.overview=function(){if(typeof feeLoad==='function'&&typeof __vx!=='undefined'&&!FEE.ld)feeLoad();var c=ovCtx(),A=c.A,t=c.t,f=c.f,act=c.act,bx=act.filter(isBX).length,vd=act.length-bx;
   var rev=act.reduce(function(a,s){return a+feeOf(s)},0),fLd=typeof FEE!=='undefined'&&FEE.ld,nof=act.filter(function(s){return !feeOf(s)}).length,fl=flow(A),cur=fl[fl.length-1];
@@ -4674,5 +4688,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798109344"></script>
+<script src="shim.js?v=1798109556"></script>
 </body></html>
