@@ -246,7 +246,7 @@ table.tt{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed
 .tv{--tc:#8a2c3f;--ts:#f8ecef;--tl:#e8c3cc}
 :root{--veda:#8a2c3f;--veda-t:#f6e6ea}
 .pill.veda{background:var(--veda-t);color:var(--veda)}
-.kpis.ov{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpis.ov{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kpi .sub{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:2px}
 .ov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
 .hbar{display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
@@ -2433,7 +2433,12 @@ html.dark .mkp{background:#34312d;border-color:#6a5a34;color:#e2c27a}html.dark .
 .mon-t th,.mon-t td{padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}.mon-t thead th{color:var(--sub);font-weight:700}
 .mon-t tbody th{font-weight:700;text-align:left;width:48px}.mon-t thead th:first-child{width:48px}
 .mon-t td{font-size:18px;font-weight:800}.mon-t td.i{color:var(--ok)}.mon-t td.o{color:var(--bad)}.mon-t td.z{color:#c3bdb0;font-weight:600;font-size:15px}
-.mon-t .now{background:#fbf1d6}.mon-t .sum{border-left:1.5px solid var(--ink)}html.dark .mon-t .now{background:#4a4434}
+.mon-t .now{background:#fbf1d6}.mon-t .mtot{border-left:1.5px solid var(--ink)}html.dark .mon-t .now{background:#4a4434}
+.card.mon .card-h .r{margin:0 8px 0 4px}.card.mon .card-h{justify-content:flex-start}
+.mon-t{width:auto;max-width:100%;min-width:0}.mon-t th,.mon-t td{width:50px;padding:7px 0;text-align:center}
+.mon-t tbody th,.mon-t thead th:first-child{width:44px;text-align:left}
+.mon-t .mtot{width:64px;text-align:center}.mon-w .mon-t{table-layout:fixed;width:708px;max-width:none}
+@media(max-width:700px){.mon-t th,.mon-t td{font-size:11.5px}.mon-t td{font-size:15px}}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -4533,9 +4538,9 @@ function monthCard(A){var cy=+today().slice(0,4),y=OVY||cy,now=ym(today()),ms=[]
   var yrs='';if(cy>2026){yrs='<div class="tabs2">';for(i=2026;i<=cy;i++)yrs+='<button type="button" data-ovy="'+i+'" class="'+(i===y?'on':'')+'">'+i+'년</button>';yrs+='</div>'}
   var cell=function(x,k,sign){if(x.m>now)return '<td></td>';var v=x[k];return '<td class="'+(v?k:'z')+(x.m===now?' now':'')+'">'+(v?sign+v:'0')+'</td>'};
   return '<section class="card mon"><div class="card-h"><h3>월별 신규 · 퇴원</h3><span class="r">'+y+'년</span>'+yrs+'</div><div class="mon-w"><table class="mon-t"><thead><tr><th></th>'+
-   L.map(function(x){return '<th class="'+(x.m===now?'now':'')+'">'+(+x.m.slice(5))+'월</th>'}).join('')+'<th class="sum">합계</th></tr></thead><tbody>'+
-   '<tr><th>신규</th>'+L.map(function(x){return cell(x,'i','+')}).join('')+'<td class="sum i">+'+ti+'</td></tr>'+
-   '<tr><th>퇴원</th>'+L.map(function(x){return cell(x,'o','−')}).join('')+'<td class="sum o">−'+to+'</td></tr></tbody></table></div>'+
+   L.map(function(x){return '<th class="'+(x.m===now?'now':'')+'">'+(+x.m.slice(5))+'월</th>'}).join('')+'<th class="mtot">합계</th></tr></thead><tbody>'+
+   '<tr><th>신규</th>'+L.map(function(x){return cell(x,'i','+')}).join('')+'<td class="mtot i">+'+ti+'</td></tr>'+
+   '<tr><th>퇴원</th>'+L.map(function(x){return cell(x,'o','−')}).join('')+'<td class="mtot o">−'+to+'</td></tr></tbody></table></div>'+
    (y===2026&&(S.meta.hist||{}).until?'<div class="hint" style="margin-top:8px">11월까지는 노션 기록(날짜가 들어간 학생만), 12월부터는 이 페이지 기록이에요.</div>':'')+'</section>'}
 function ovCtx(){var A=OVA,t=today(),inA=function(s){return A==='전체'||acad(s)===A};return {A:A,t:t,m:ym(t),f:fees(),inA:inA,act:active().filter(inA)}}
 function ovBar(){return '<div class="toolbar"><div class="tabs2">'+['전체','블랙엑스','베다'].map(function(x){return '<button data-ac="'+x+'" class="'+(x===OVA?'on':'')+'">'+x+'</button>'}).join('')+'</div><span class="sp"></span><span class="hint">'+md(today())+' 기준 · 입력하는 대로 바뀌어요</span></div>'}
@@ -4546,7 +4551,6 @@ V.overview=function(){if(typeof feeLoad==='function'&&typeof __vx!=='undefined'&
   var from=addDays(t,-6),tot=0,okn=0;act.forEach(function(x){var q=attSum(stuAtt(x,from,t));tot+=q.n;okn+=q.n-q.결석});
   var h=ovBar()+'<div class="kpis ov">'+
    '<div class="kpi"><span>재원생</span><b>'+act.length+'</b><small>명</small><em class="sub">'+(A==='전체'?'블랙엑스 '+bx+' · 베다 '+vd:A)+'</em></div>'+
-   '<div class="kpi"><span>'+(+c.m.slice(5))+'월 신규 · 퇴원</span><div class="kio"><div><i>신규</i><b style="color:var(--ok)">+'+cur.i+'</b><small>명</small></div><div><i>퇴원</i><b style="color:var(--bad)">−'+cur.o+'</b><small>명</small></div></div><em class="sub">등원일·퇴원일 기준</em></div>'+
    '<div class="kpi"><span>예상 월 원비</span><b>'+(fLd?Math.round(rev).toLocaleString():'…')+'</b><small>만원</small><em class="sub">'+(!fLd?'원비 체크 불러오는 중':nof?'금액 안 정한 '+nof+'명은 빠졌어요':'원비 체크 금액 합계')+'</em></div>'+
    '<div class="kpi"><span>최근 7일 출석률</span><b>'+(tot?Math.round(okn/tot*100)+'%':'—')+'</b><em class="sub">'+(tot?'입력 없는 수업일은 출석으로 세요':'출결이 쌓이면 보여요')+'</em></div>'+
    '<div class="kpi"><span>처리 대기</span><b>'+(mkOpen()+bookReq().length)+'</b><small>건</small><em class="sub">잡힌 보강 '+mkOpen()+' · 교재 주문 '+bookReq().length+'</em></div></div>';
@@ -4659,5 +4663,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798108930"></script>
+<script src="shim.js?v=1798109203"></script>
 </body></html>
