@@ -2424,11 +2424,16 @@ html.dark #scrim.pop .dlg{border-color:#544a35}html.dark .pop-bar{background:#3a
 
 .absum.a3{grid-template-columns:repeat(3,1fr)}.abcols.two{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}.abcol .abch b{font-size:15px}
 .abdh{display:flex;align-items:center;gap:7px;padding:12px 14px 6px}.abdh b{font-size:14px;font-weight:800}.abdh span{font-size:12px;color:var(--sub)}.abdh i{font-style:normal;font-size:11.5px;font-weight:700;background:#fbe6e2;color:#b0352a;border-radius:999px;padding:2px 8px}.abdh i.f{background:#e8eefb;color:#2f5fa7}
-.abg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:7px;padding:0 12px 8px}.abk1{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 4px 7px 10px;background:var(--sf);min-width:0}.abk1 .emb{width:20px;height:20px}.abk1 .i{flex:1;min-width:0}.abk1 .i b{font-size:14px;font-weight:700}.abk1 .i small{font-size:11.5px;color:var(--sub);margin-left:5px}.abk1 p{margin:1px 0 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abk1 p em{font-style:normal;color:var(--ink)}
-.mkp{border:1px solid #d9c389;background:#fff;color:#7a5a16;border-radius:8px;padding:7px 10px;font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.mkp:hover{background:#f6e7bf}.mkp.b{background:#e8eefb;border-color:#bccdee;color:#2f5fa7}.mkp.g{background:#eaf6ec;border-color:#a9d3b1;color:#2b6a39}.abxx{border:0;background:none;color:#b8b0a0;font-size:16px;width:24px;height:28px;cursor:pointer;border-radius:6px;padding:0;flex:none}.abxx:hover{background:#fbe6e2;color:#b0352a}
+.abg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:7px;padding:0 12px 8px}.abk1{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 4px 7px 10px;background:var(--sf);min-width:0}.abk1 .emb{width:20px;height:20px}.abk1 .i{flex:1;min-width:0}.abk1 .i b{font-size:14px;font-weight:700}.abk1 .i small{font-size:11.5px;color:var(--sub);margin-left:5px}.abk1 p{margin:1px 0 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abk1 p em{font-style:normal;color:var(--ink)}
+.mkp{border:1px solid #d9c389;background:#fff;color:#7a5a16;border-radius:8px;padding:7px 10px;font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.mkp:hover{background:#f6e7bf}.mkp.b{background:#e8eefb;border-color:#bccdee;color:#2f5fa7}.mkp.g{background:#eaf6ec;border-color:#a9d3b1;color:#2b6a39}.abxx{border:1px solid #e3d8d4;background:#fff;color:#a4564a;border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap;flex:none;margin-left:6px}.abxx:hover{background:#fbe6e2;color:#b0352a;border-color:#e8b9b0}
 .abr.plan.due .mkd b,.abhint .due{color:#b0352a}
 html.dark .mkp{background:#34312d;border-color:#6a5a34;color:#e2c27a}html.dark .mkp.b{background:#2b3445;color:#9db8e6;border-color:#47597a}html.dark .mkp.g{background:#26382b;color:#93cfa1;border-color:#3f6349}
 @media(max-width:1000px){.abcols.two{grid-template-columns:1fr}.abcols.two .plan{order:-1}}@media(max-width:820px) and (hover:none){.abg{grid-template-columns:1fr}.absum.a3{grid-template-columns:repeat(3,1fr)}}
+.mon-w{overflow-x:auto}.mon-t{width:100%;border-collapse:collapse;table-layout:fixed;min-width:680px;text-align:center}
+.mon-t th,.mon-t td{padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}.mon-t thead th{color:var(--sub);font-weight:700}
+.mon-t tbody th{font-weight:700;text-align:left;width:48px}.mon-t thead th:first-child{width:48px}
+.mon-t td{font-size:18px;font-weight:800}.mon-t td.i{color:var(--ok)}.mon-t td.o{color:var(--bad)}.mon-t td.z{color:#c3bdb0;font-weight:600;font-size:15px}
+.mon-t .now{background:#fbf1d6}.mon-t .sum{border-left:1.5px solid var(--ink)}html.dark .mon-t .now{background:#4a4434}
 
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
@@ -2839,7 +2844,7 @@ V.absent=function(){var mySidsC=isAdmin()?{}:mySids(),ADM,tf,L0,tns,SO,t=today()
   var card=function(x){var m=x.mk&&x.mk[1],nt=x.e.note;
     return '<div class="abk1'+(m?(m.done?' dn':' pl'):'')+'">'+emb(x.s)+'<div class="i"><b>'+esc(sname(x.s))+'</b><small>'+esc(gradeAt(x.s,x.d)||'')+'</small><p>'+esc(nb(x.e.cn)||clsNameAt(x.c,x.d))+(nt?' · <em>'+esc(nt)+'</em>':'')+'</p></div>'+
       (m?(m.done?'<button type="button" class="mkp g" data-mundo="'+x.mk[0]+'" title="누르면 완료를 취소해요">✓ '+(m.date?md(m.date).replace(/\(.\)/,'')+' ':'')+'보강 완료</button>':'<button type="button" class="mkp b" data-medit="'+x.mk[0]+'" title="누르면 보강 날짜를 고쳐요">'+md(m.date)+(m.time?' '+esc(m.time):'')+' 보강</button>'):'<button type="button" class="mkp n" data-mk="'+esc(x.key)+'">보강 잡기</button>')+
-      '<button type="button" class="abxx" data-abx="'+esc(x.key)+(m?'|'+x.mk[0]:'')+'" title="잘못 넣은 결석을 지워요" aria-label="결석 취소">×</button></div>'};
+      '<button type="button" class="abxx" data-abx="'+esc(x.key)+(m?'|'+x.mk[0]:'')+'" title="잘못 넣은 결석을 지워요">결석 취소</button></div>'};
   h+='<div class="abcols two"><section class="abcol need"><div class="abch"><b>🙅 결석자 명단</b><span>'+list.length+'</span><small class="abhint">보강이 필요한 학생만 「보강 잡기」를 누르세요. 안 누르면 보강 없이 끝나요.</small></div>';
   var lim=sub.abn||80,cur='',sh=list.slice(0,lim),cntD={};list.forEach(function(x){cntD[x.d]=(cntD[x.d]||0)+1});
   if(!list.length)h+='<div class="empty">결석한 학생이 없어요 👍</div>';
@@ -4190,7 +4195,7 @@ V.settings=function(){var f=fees(),t=today(),Y=t.slice(0,4);
      '<div class="sth">다가오는 공휴일</div><div class="sthl">'+(hl.length?hl.map(function(d){var x=parse(d);return '<span class="hlc"><b>'+(x.getMonth()+1)+'.'+x.getDate()+'</b> '+WK[x.getDay()]+' · '+esc(HOLI[d])+'</span>'}).join(''):'<span class="muted small">없어요</span>')+'</div>'+
      '<div class="sth">학원 방학</div>'+(vac.length?vac.map(function(e){return '<div class="vcr"><span class="stb vac">방학</span><b>'+esc(e.title||'방학')+'</b><span class="muted">'+e.date.slice(5).replace('-','.')+(e.end&&e.end>e.date?' – '+e.end.slice(5).replace('-','.'):'')+'</span></div>'}).join(''):'<div class="muted small" style="margin:2px 0 8px">아직 등록된 방학이 없어요</div>')+
      '<button class="btn sm" data-go="events">일정에서 방학 넣기 ›</button><div class="muted small" style="margin-top:6px">일정 추가 → 종류 <b>학원 방학 (휴원)</b> → 시작일~종료일</div>')+
-   stSec('원비','만원 단위예요. 학원 현황의 예상 원비 계산에 쓰여요. 과학은 수학과 같이 들으면 18, 과학만 들으면 23으로 계산해요.','<div class="f3"><div><label class="small muted">중고등</label><input type="number" class="in" id="fmid" value="'+f.mid+'"></div><div><label class="small muted">블랙엑스 초등</label><input type="number" class="in" id="fele" value="'+f.ele+'"></div><div><label class="small muted">베다</label><input type="number" class="in" id="fveda" placeholder="미입력" value="'+(f.veda||'')+'"></div></div><div class="f3" style="margin-top:8px"><div><label class="small muted">과학 (수학과 같이)</label><input type="number" class="in" id="fsciC" value="'+f.sciC+'"></div><div><label class="small muted">과학 단과</label><input type="number" class="in" id="fsciS" value="'+f.sciS+'"></div><div></div></div><div class="row" style="margin-top:10px"><button class="btn sm" id="fsave">원비 저장</button></div>')+
+   stSec('원비','만원 단위예요. 학원 현황의 예상 원비는 원비 체크에서 학생마다 정한 금액으로 계산해요. 과학은 수학과 같이 들으면 18, 과학만 들으면 23으로 계산해요.','<div class="f3"><div><label class="small muted">중고등</label><input type="number" class="in" id="fmid" value="'+f.mid+'"></div><div><label class="small muted">블랙엑스 초등</label><input type="number" class="in" id="fele" value="'+f.ele+'"></div><div><label class="small muted">베다</label><input type="number" class="in" id="fveda" placeholder="미입력" value="'+(f.veda||'')+'"></div></div><div class="f3" style="margin-top:8px"><div><label class="small muted">과학 (수학과 같이)</label><input type="number" class="in" id="fsciC" value="'+f.sciC+'"></div><div><label class="small muted">과학 단과</label><input type="number" class="in" id="fsciS" value="'+f.sciS+'"></div><div></div></div><div class="row" style="margin-top:10px"><button class="btn sm" id="fsave">원비 저장</button></div>')+
    ''+'</div>';
   if(false)h+='<div class="stcol">'+stSec('사이트로 옮기기','버튼을 누르면 이 앱의 모든 자료가 복사돼요. 새 사이트 설정의 「자료 가져오기」에 붙여넣어 주세요.','<div class="row"><button class="btn sm pri" id="rawexp">전체 자료 복사</button><span class="hint" id="rawst"></span></div><textarea id="rawta" class="in" style="display:none;width:100%;height:80px;margin-top:8px" readonly></textarea>')+'</div>';
   h+='<div class="stcol">'+stSec('자동으로 되는 것','',
@@ -4369,7 +4374,7 @@ var FEE_K=[['mt','수학 원비'],['mb','수학 교재비'],['st','과학 원비
 var FEE_M=[1,2,3,4,5,6,7,8,9,10,11,12];
 function feeGrp(s){var a=(s.academy||'블랙엑스')==='베다'?'veda':'bx';return a+'-'+(/^초/.test(s.grade||'')?'el':'mid')}
 function feeLoad(force){if(FEE.busy||(FEE.ld&&!force))return;FEE.busy=true;
-  __vx.fs.collection('fees').get().then(function(q){var D={};FEE.amt={};q.docs.forEach(function(d){var x=d.data();if(d.id==='_amt'){FEE.amt=x.a||{};return}var y=+x.y;(D[y]=D[y]||{})[x.sid]=x});FEE.data=D;FEE.ld=true;FEE.busy=false;if(view==='fees')render()})
+  __vx.fs.collection('fees').get().then(function(q){var D={};FEE.amt={};q.docs.forEach(function(d){var x=d.data();if(d.id==='_amt'){FEE.amt=x.a||{};return}var y=+x.y;(D[y]=D[y]||{})[x.sid]=x});FEE.data=D;FEE.ld=true;FEE.busy=false;if(view==='fees'||view==='overview')render()})
   .catch(function(e){FEE.busy=false;console.error(e);toast('원비 자료를 불러오지 못했어요')})}
 function feeCell(y,sid,m){if(m<1){y--;m=12}if(m>12){y++;m=1}var D=(FEE.data[y]||{})[sid];return D&&D.m&&D.m[m]||null}
 function feeSum(c,which){var t=0;if(!c)return 0;FEE_K.forEach(function(k){if(c[k[0]]&&c[k[0]].a&&(!which||(which==='t'?k[0][1]==='t':k[0][1]==='b')))t+=+c[k[0]].a||0});return t}
@@ -4507,37 +4512,50 @@ after.pmsg=function(){
 /* ---------- 원장실 ---------- */
 function acad(sid){return (stu(sid)||{}).academy||'블랙엑스'}
 function isBX(sid){return acad(sid)!=='베다'}
-function feeParts(sid){var f=fees();if(acad(sid)==='베다')return {m:f.veda||0,s:0};var si=teachers().indexOf('과학'),hs=false,hm=false;
+/* 예상 원비 = 원비 체크에서 학생마다 정해 둔 금액(만원). 과학비는 가장 최근 과학 결제액 */
+function feeSci(sid){var y=+today().slice(0,4),v=0;if(typeof feeCell!=='function')return 0;[y,y-1].some(function(yy){for(var m=12;m>=1;m--){var c=feeCell(yy,sid,m);if(c&&c.st&&c.st.a){v=+c.st.a;return true}}});return v}
+function feeParts(sid){var a=typeof feeAmt==='function'?(+feeAmt(sid).t||0):0,sci=feeSci(sid),si=teachers().indexOf('과학'),hs=false,hm=false;
   Object.keys(S.classes).forEach(function(k){var C=S.classes[k];if(!C||C.link||C.clinic||(C.academy||'블랙엑스')==='베다'||roster(k).indexOf(sid)<0)return;if(si>=0&&mainTeacher(k)===si)hs=true;else hm=true});
-  var m=isElem(sid)?f.ele:f.mid;if(hs&&!hm)return {m:0,s:f.sciS};return {m:m,s:hs?f.sciC:0}}
+  if(hs&&!hm)return {m:0,s:(sci||a)/10000};return {m:a/10000,s:sci/10000}}
 function feeOf(sid){var p=feeParts(sid);return p.m+p.s}
 function won(n){return n.toLocaleString()+'만원'}
 function mbar(a,b,color){var p=b?Math.round(a/b*100):0;return '<div class="mbar"><div class="prog"><i style="width:'+p+'%'+(color?';background:'+color:'')+'"></i></div><span>'+(b?a+'/'+b:'—')+'</span></div>'}
-function flow(A){var H=S.meta.hist||{},until=H.until||'0000-00',ms=[],m=ym(today()),i;for(i=0;i<6;i++){ms.unshift(m);m=prevMonth(m)}
+function flow(A,ms){var H=S.meta.hist||{},until=H.until||'0000-00',m=ym(today()),i;if(!ms){ms=[];for(i=0;i<6;i++){ms.unshift(m);m=prevMonth(m)}}
   return ms.map(function(m){var a=0,o=0;['블랙엑스','베다'].forEach(function(ac){if(A!=='전체'&&A!==ac)return;
     if(m<=until){a+=((H['in']||{})[ac]||{})[m]||0;o+=((H.out||{})[ac]||{})[m]||0}
     else Object.keys(S.students).forEach(function(s){var x=S.students[s];if((x.academy||'블랙엑스')!==ac)return;if(x.start&&ym(x.start)===m)a++;if(x.outDate&&ym(x.outDate)===m&&x.grade!=='졸업')o++})});
     return {m:m,i:a,o:o}})}
 function vedaGroups(){var g={};Object.keys(S.classes).forEach(function(c){var C=cls(c);if(C.academy!=='베다')return;var t=C.vt||'담당 미정';(g[t]=g[t]||[]).push(c)});return g}
-var OVA='전체';
+var OVA='전체',OVY=0;
+/* 월별 신규 · 퇴원 표 (한 해 1~12월) */
+function monthCard(A){var cy=+today().slice(0,4),y=OVY||cy,now=ym(today()),ms=[],i;for(i=1;i<=12;i++)ms.push(y+'-'+(i<10?'0':'')+i);
+  var L=flow(A,ms),ti=0,to=0;L.forEach(function(x){if(x.m<=now){ti+=x.i;to+=x.o}});
+  var yrs='';if(cy>2026){yrs='<div class="tabs2">';for(i=2026;i<=cy;i++)yrs+='<button type="button" data-ovy="'+i+'" class="'+(i===y?'on':'')+'">'+i+'년</button>';yrs+='</div>'}
+  var cell=function(x,k,sign){if(x.m>now)return '<td></td>';var v=x[k];return '<td class="'+(v?k:'z')+(x.m===now?' now':'')+'">'+(v?sign+v:'0')+'</td>'};
+  return '<section class="card mon"><div class="card-h"><h3>월별 신규 · 퇴원</h3><span class="r">'+y+'년</span>'+yrs+'</div><div class="mon-w"><table class="mon-t"><thead><tr><th></th>'+
+   L.map(function(x){return '<th class="'+(x.m===now?'now':'')+'">'+(+x.m.slice(5))+'월</th>'}).join('')+'<th class="sum">합계</th></tr></thead><tbody>'+
+   '<tr><th>신규</th>'+L.map(function(x){return cell(x,'i','+')}).join('')+'<td class="sum i">+'+ti+'</td></tr>'+
+   '<tr><th>퇴원</th>'+L.map(function(x){return cell(x,'o','−')}).join('')+'<td class="sum o">−'+to+'</td></tr></tbody></table></div>'+
+   (y===2026&&(S.meta.hist||{}).until?'<div class="hint" style="margin-top:8px">11월까지는 노션 기록(날짜가 들어간 학생만), 12월부터는 이 페이지 기록이에요.</div>':'')+'</section>'}
 function ovCtx(){var A=OVA,t=today(),inA=function(s){return A==='전체'||acad(s)===A};return {A:A,t:t,m:ym(t),f:fees(),inA:inA,act:active().filter(inA)}}
 function ovBar(){return '<div class="toolbar"><div class="tabs2">'+['전체','블랙엑스','베다'].map(function(x){return '<button data-ac="'+x+'" class="'+(x===OVA?'on':'')+'">'+x+'</button>'}).join('')+'</div><span class="sp"></span><span class="hint">'+md(today())+' 기준 · 입력하는 대로 바뀌어요</span></div>'}
-function ovAfter(){$$('[data-ac]').forEach(function(b){b.onclick=function(){OVA=b.dataset.ac;render()}});$$('.ln[data-sid]').forEach(function(r){r.onclick=function(){stuDetail(r.dataset.sid)}})}
+function ovAfter(){$$('[data-ovy]').forEach(function(b){b.onclick=function(){OVY=+b.dataset.ovy;render()}});$$('[data-ac]').forEach(function(b){b.onclick=function(){OVA=b.dataset.ac;render()}});$$('.ln[data-sid]').forEach(function(r){r.onclick=function(){stuDetail(r.dataset.sid)}})}
 
-V.overview=function(){var c=ovCtx(),A=c.A,t=c.t,f=c.f,act=c.act,bx=act.filter(isBX).length,vd=act.length-bx;
-  var rev=act.reduce(function(a,s){return a+feeOf(s)},0),vMiss=vd&&!f.veda,fl=flow(A),cur=fl[fl.length-1];
+V.overview=function(){if(typeof feeLoad==='function'&&typeof __vx!=='undefined'&&!FEE.ld)feeLoad();var c=ovCtx(),A=c.A,t=c.t,f=c.f,act=c.act,bx=act.filter(isBX).length,vd=act.length-bx;
+  var rev=act.reduce(function(a,s){return a+feeOf(s)},0),fLd=typeof FEE!=='undefined'&&FEE.ld,nof=act.filter(function(s){return !feeOf(s)}).length,fl=flow(A),cur=fl[fl.length-1];
   var from=addDays(t,-6),tot=0,okn=0;act.forEach(function(x){var q=attSum(stuAtt(x,from,t));tot+=q.n;okn+=q.n-q.결석});
   var h=ovBar()+'<div class="kpis ov">'+
    '<div class="kpi"><span>재원생</span><b>'+act.length+'</b><small>명</small><em class="sub">'+(A==='전체'?'블랙엑스 '+bx+' · 베다 '+vd:A)+'</em></div>'+
-   '<div class="kpi"><span>이번 달 신규 · 퇴원</span><div class="kio"><div><i>신규</i><b style="color:var(--ok)">+'+cur.i+'</b><small>명</small></div><div><i>퇴원</i><b style="color:var(--bad)">−'+cur.o+'</b><small>명</small></div></div><em class="sub">'+(+c.m.slice(5))+'월 등원일·퇴원일 기준</em></div>'+
-   '<div class="kpi"><span>예상 월 원비</span><b>'+rev.toLocaleString()+'</b><small>만원</small><em class="sub">'+(vMiss?'베다 원비는 설정에서 넣어 주세요':'재원생 × 원비')+'</em></div>'+
+   '<div class="kpi"><span>'+(+c.m.slice(5))+'월 신규 · 퇴원</span><div class="kio"><div><i>신규</i><b style="color:var(--ok)">+'+cur.i+'</b><small>명</small></div><div><i>퇴원</i><b style="color:var(--bad)">−'+cur.o+'</b><small>명</small></div></div><em class="sub">등원일·퇴원일 기준</em></div>'+
+   '<div class="kpi"><span>예상 월 원비</span><b>'+(fLd?Math.round(rev).toLocaleString():'…')+'</b><small>만원</small><em class="sub">'+(!fLd?'원비 체크 불러오는 중':nof?'금액 안 정한 '+nof+'명은 빠졌어요':'원비 체크 금액 합계')+'</em></div>'+
    '<div class="kpi"><span>최근 7일 출석률</span><b>'+(tot?Math.round(okn/tot*100)+'%':'—')+'</b><em class="sub">'+(tot?'입력 없는 수업일은 출석으로 세요':'출결이 쌓이면 보여요')+'</em></div>'+
    '<div class="kpi"><span>처리 대기</span><b>'+(mkOpen()+bookReq().length)+'</b><small>건</small><em class="sub">잡힌 보강 '+mkOpen()+' · 교재 주문 '+bookReq().length+'</em></div></div>';
+  h+=monthCard(A);
   var rows=[];if(A!=='베다')teachers().forEach(function(tn,i){var cs=Object.keys(S.classes).filter(function(k){var C=cls(k);return (C.academy||'블랙엑스')!=='베다'&&mainTeacher(k)===i&&!C.link&&!C.clinic}),ss=studentsOfTeacher(i).filter(isBX);if(cs.length||ss.length)rows.push(['블랙엑스',tn,cs.length,ss.length,ss.reduce(function(a,s){var p=feeParts(s);return a+(tn==='과학'?p.s:p.m)},0),tcN(tn)])});
   if(A!=='블랙엑스'){var vg=vedaGroups();Object.keys(vg).sort().forEach(function(tn){var u={};vg[tn].forEach(function(k){roster(k).forEach(function(s){u[s]=1})});var ss=Object.keys(u);rows.push(['베다',tn,vg[tn].length,ss.length,ss.reduce(function(a,s){return a+feeOf(s)},0),tcN(tn)])})}
   var mx=Math.max.apply(null,rows.map(function(r){return r[3]}).concat([1]));
   h+='<section class="card"><div class="card-h"><h3>선생님별 담당</h3><span class="r">두 선생님 반을 같이 듣는 학생은 양쪽에 모두 세요</span></div><table class="tb mini"><thead><tr><th>학원</th><th>선생님</th><th class="num">반</th><th style="width:38%">학생</th><th class="num">예상 원비</th></tr></thead><tbody>'+
-   (rows.length?rows.map(function(r){return '<tr class="'+r[5]+'"><td><span class="pill '+(r[0]==='베다'?'veda':'gold')+'">'+r[0]+'</span></td><td><b style="color:var(--tc)">'+esc(r[1])+'</b></td><td class="num">'+r[2]+'개</td><td><div class="mbar"><div class="prog"><i style="width:'+(r[3]/mx*100)+'%;background:var(--tc)"></i></div><span>'+r[3]+'명</span></div></td><td class="num">'+(r[0]==='베다'&&!f.veda?'<span class="hint">원비 미입력</span>':won(r[4]))+'</td></tr>'}).join(''):'<tr><td colspan="5"><div class="empty">없어요</div></td></tr>')+'</tbody></table></section>';
+   (rows.length?rows.map(function(r){return '<tr class="'+r[5]+'"><td><span class="pill '+(r[0]==='베다'?'veda':'gold')+'">'+r[0]+'</span></td><td><b style="color:var(--tc)">'+esc(r[1])+'</b></td><td class="num">'+r[2]+'개</td><td><div class="mbar"><div class="prog"><i style="width:'+(r[3]/mx*100)+'%;background:var(--tc)"></i></div><span>'+r[3]+'명</span></div></td><td class="num">'+(fLd?won(Math.round(r[4]*10)/10):'…')+'</td></tr>'}).join(''):'<tr><td colspan="5"><div class="empty">없어요</div></td></tr>')+'</tbody></table></section>';
   return h+gradeCard(c)};
 after.overview=ovAfter;
 
@@ -4641,5 +4659,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798108465"></script>
+<script src="shim.js?v=1798108930"></script>
 </body></html>
