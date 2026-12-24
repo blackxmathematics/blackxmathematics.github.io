@@ -56,11 +56,11 @@ var dbShim={
 
 /* 월간 리포트: 요청문 복사 → Claude에 붙여넣기 → 답 붙여넣기 */
 var AI_URL='https://vx-ai.blackxmathematics.workers.dev';
-function sampleShim(pr,opt){if(!AI_URL)return pasteShim(pr);opt=opt||{};
+function sampleShim(pr,opt){if(!AI_URL)return pasteShim(pr,opt&&opt.plain);opt=opt||{};
   return auth.currentUser.getIdToken().then(function(tk){return fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({prompt:pr,fast:opt.modelTier==='fast',max:opt.max||2500})})})
   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.text){var e=new Error(j.error||('AI 오류 '+r.status));e.code='ai';throw e}return {text:j.text}})})
-  .catch(function(e){if(e&&e.code==='ai'&&/login required|not staff|origin not allowed/.test(e.message))throw e;console.warn('AI 직접 호출 실패, 붙여넣기로 바꿔요',e);return pasteShim(pr)})}
-function pasteShim(pr){return new Promise(function(res,rej){
+  .catch(function(e){if(e&&e.code==='ai'&&/login required|not staff|origin not allowed/.test(e.message))throw e;console.warn('AI 직접 호출 실패, 붙여넣기로 바꿔요',e);return pasteShim(pr,opt.plain)})}
+function pasteShim(pr,plain){return new Promise(function(res,rej){
   var w=document.createElement('div');w.id='vxai';
   w.innerHTML='<div class="vxai-c"><h3>Claude로 문장 쓰기</h3><ol><li><b>요청문 복사</b>를 누르고 Claude 창에 붙여넣어 보내 주세요.</li><li>Claude가 준 답을 통째로 복사해서 아래 칸에 붙여넣어 주세요.</li></ol>'+
    '<div class="vxai-r"><button type="button" class="btn pri" id="vxcp">요청문 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a></div>'+
@@ -69,7 +69,7 @@ function pasteShim(pr){return new Promise(function(res,rej){
   function close(){w.remove()}
   w.querySelector('#vxcp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(pr):Promise.reject()).then(function(){b.textContent='복사했어요 ✓'}).catch(function(){var t=document.createElement('textarea');t.value=pr;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='복사했어요 ✓'}catch(e){}t.remove()})};
   w.querySelector('#vxno').onclick=function(){close();var e=new Error('cancel');e.code='cancel';rej(e)};
-  w.querySelector('#vxok').onclick=function(){var t=w.querySelector('#vxans').value;if(!/\{[\s\S]*\}/.test(t)){w.querySelector('#vxans').focus();return}close();res({text:t})};
+  w.querySelector('#vxok').onclick=function(){var t=w.querySelector('#vxans').value;if(plain?!t.trim():!/\{[\s\S]*\}/.test(t)){w.querySelector('#vxans').focus();return}close();res({text:t})};
 })}
 
 window.claude={use:function(k){

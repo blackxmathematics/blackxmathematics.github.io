@@ -2338,6 +2338,15 @@ table.cst{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;f
 .cs-s{min-width:240px}.cs-s b{font-size:12.5px}.cs-s i{font-style:normal;color:var(--sub);font-size:12px}.cs-s p{margin:2px 0 0;color:#5c574d;font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 html.dark .cs-wrap,html.dark .cs-seg button{background:#2a2826}html.dark .cst th,html.dark .cs-g td{background:#34312d}html.dark .cst td{border-color:#3a3631}html.dark .cst td.now,html.dark .cst th.now{background:#3a352b}html.dark .cs-r:hover td{background:#37332d}html.dark .cs-s p{color:#b4afa7}html.dark .cs-seg button.on{background:#5a4a24;color:#f3e3b8}
 
+.cst th.m button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:3px 8px;border-radius:7px}.cst th.m button:hover{background:#ece4d2}.cst .w{text-align:right;padding-right:14px;width:230px}.cst th.w{text-align:center}
+.cs-w{display:flex;gap:6px;justify-content:flex-end;align-items:center}.cs-w .btn{white-space:nowrap}
+.cw-s{border:1px solid #e3b7ae;background:#fdf4f2;color:#a33a2c;border-radius:999px;padding:5px 11px;font:700 12px/1.3 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.cw-s.on{border-color:#a9d3b1;background:#eaf6ec;color:#2b6a39}
+.cw-f{background:#faf6ec;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:13px;max-height:190px;overflow:auto}.cw-f>b{font-size:13.5px}.cw-f>div{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-top:5px}.cw-f span{color:var(--sub);font-weight:700}.cw-f div p{margin:0;line-height:1.5}
+.cw-ai{display:flex;gap:8px;margin-bottom:4px}.cw-ai .in{flex:1;min-width:0}.cw-ai .btn{white-space:nowrap}
+.cw-st{min-height:20px;font-size:12.5px;color:#8a6420;margin:4px 0}.cw-st.bad{color:#a33a2c}#cwt{min-height:230px;line-height:1.7;font-size:14px}.cw-b{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+html.dark .cw-f{background:#34312d}html.dark .cw-s{background:#3d2b28;color:#f0b3a8;border-color:#6b4039}html.dark .cw-s.on{background:#26382a;color:#a6d8b1;border-color:#40634a}html.dark .cw-st{color:#e2c27a}
+@media(max-width:820px) and (hover:none){.cw-ai{flex-wrap:wrap}.cw-ai .in{flex:1 1 100%}}
+
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
 .sq-m{white-space:pre-wrap;font-size:13.5px;color:var(--sub);background:var(--bg,#faf8f4);border-radius:8px;padding:8px 10px;margin:6px 0}.sq-a{display:flex;gap:6px;margin-top:6px}
@@ -2561,7 +2570,7 @@ function tcPill(cid){var t=(cls(cid)||{}).academy==='베다'?'v':Math.max(0,main
 function setSync(t,st){var e=$('#sync');e.querySelector('b').textContent=t;e.className='sync'+(st?' '+st:'')}
 function col(c){return db.collection(c)}
 async function save(c,id,data){if(PREV){toast('미리보기 중이라 저장하지 않았어요');return}if(!db){toast('저장소에 연결되지 않았어요');return}snapU(c,id);try{await col(c).doc(id).set(data);savedFlash()}catch(e){fail(e)}}
-async function patch(c,id,data){if(!db)return;snapU(c,id);try{await col(c).doc(id).update(data);savedFlash()}catch(e){if(e&&e.code==='invalid_argument'){try{await col(c).doc(id).set(data);savedFlash()}catch(e2){fail(e2)}}else fail(e)}}
+async function patch(c,id,data){if(PREV){toast('미리보기 중이라 저장하지 않았어요');return}if(!db)return;snapU(c,id);try{await col(c).doc(id).update(data);savedFlash()}catch(e){if(e&&e.code==='invalid_argument'){try{await col(c).doc(id).set(data);savedFlash()}catch(e2){fail(e2)}}else fail(e)}}
 async function remove(c,id){if(PREV){toast('미리보기 중이라 저장하지 않았어요');return}if(!db)return;snapU(c,id);try{if(ARC&&ARC[c]&&ARC[c][id]){await col(c).doc(id).set({_del:true})}else await col(c).doc(id).delete();savedFlash()}catch(e){fail(e)}}
 function fail(e){setSync(e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장 안 됨 — 권한 확인','err');toast(e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장하지 못했어요. 이 작업 권한이 없을 수 있어요.');console.error(e)}
 var rq=0,pendingRender=false;
@@ -3351,6 +3360,56 @@ function testDlg(id){var T=id?S.scores[id]:{date:today(),type:'월말평가',max
   $('#tch').onchange=function(){cid='';$('#tc').innerHTML=clsOpts(this.value);$('#tl').innerHTML=body('');upd()}}
 
 /* ---------- 상담 ---------- */
+
+/* 상담 코멘트: 발송 여부 · 작성 */
+function coIsCmt(c){return !c.method||c.method==='코멘트'||c.method==='문자'}
+function coFb(c){var m=ym(c.date||''),i=m&&S.sends[m]&&S.sends[m].items&&S.sends[m].items[c.sid];return i?i.fb:undefined}
+function coSent(c){if(!coIsCmt(c))return !!c.sent;var f=coFb(c);return f==null?!!c.sent:!!f}
+function coSyncFb(c,v){var m=ym(c.date||'');if(!m||!coIsCmt(c)||!!coFb(c)===v)return;var it={};it[c.sid]={fb:v};S.sends[m]=S.sends[m]||{items:{}};S.sends[m].items=S.sends[m].items||{};S.sends[m].items[c.sid]=Object.assign({},S.sends[m].items[c.sid]||{},{fb:v});patch('sends',m,{items:it})}
+function coSetSent(k,v){if(PREV){toast('미리보기 중이라 저장하지 않았어요');return}var c=S.counsel[k];if(!c)return;c.sent=v;save('counsel',k,c);coSyncFb(c,v)}
+function coMonth(sid,m){return Object.keys(S.counsel).filter(function(k){var c=S.counsel[k];return c.sid===sid&&ym(c.date||'')===m&&coIsCmt(c)}).sort(function(a,b){return S.counsel[b].date.localeCompare(S.counsel[a].date)})[0]||''}
+/* 그달(1일~말일) 학습 정보 모으기 */
+function coFacts(sid,m){var D={att:{},abs:[],hw:[0,0],good:{},bad:{},ud:{},notes:[],prog:[],tests:[],aw:[]},n=0;
+  Object.keys(S.att).filter(function(d){return ym(d)===m}).sort().forEach(function(d){var A=S.att[d]||{},E=A.entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(!e||!e.s)return;n++;var C=cls(c)||{};
+    D.att[e.s]=(D.att[e.s]||0)+1;if(e.s!=='출석')D.abs.push(md(d)+' '+e.s);
+    if(e.s!=='결석'&&e.hw){D.hw[1]++;if(e.hw==='✕')D.hw[0]++}
+    (e.good||[]).forEach(function(g){D.good[g]=(D.good[g]||0)+1});(e.bad||[]).forEach(function(g){D.bad[g]=(D.bad[g]||0)+1});if(e.ud)D.ud[e.ud]=(D.ud[e.ud]||0)+1;
+    if(e.note&&e.s==='출석')D.notes.push(md(d)+' '+e.note);if(e.score!=null&&e.score!=='')D.tests.push({t:md(d)+' 수업 테스트',v:+e.score,max:100});
+    var P=(A.prog||{})[c];if(P&&!C.clinic&&D.prog.indexOf(P)<0)D.prog.push(P)})});
+  Object.keys(S.scores).forEach(function(k){var T=S.scores[k],v=T&&T.scores&&T.scores[sid];if(!T||ym(T.date||'')!==m||v==null||v==='')return;D.tests.push({t:(T.type&&(T.title||'').indexOf(T.type)<0?T.type+' ':'')+(T.title||'테스트'),v:+v,max:+T.max||100})});
+  var I=(S.awards[m]||{}).items||{};Object.keys(I).forEach(function(k){if(I[k].sid===sid)D.aw.push(I[k].award)});
+  D.n=n+D.tests.length+D.aw.length;return D}
+function coCnt(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]}).map(function(k){return k+(o[k]>1?' '+o[k]+'번':'')})}
+function coFactRows(D){var R=[],a=['출석','지각','조퇴','결석'].filter(function(k){return D.att[k]}).map(function(k){return k+' '+D.att[k]+'번'});
+  if(a.length)R.push(['출결',a.join(' · ')+(D.abs.length?' ('+D.abs.join(', ')+')':'')]);if(D.hw[1])R.push(['숙제',D.hw[0]?D.hw[1]+'번 중 '+D.hw[0]+'번 안 함':D.hw[1]+'번 모두 함']);
+  if(D.prog.length)R.push(['진도',D.prog.join(', ')]);if(D.tests.length)R.push(['시험',D.tests.map(function(t){return t.t+' '+t.v+(t.max!==100?'/'+t.max:'점')}).join(', ')]);
+  if(coCnt(D.good).length)R.push(['잘한 점',coCnt(D.good).join(', ')]);if(coCnt(D.bad).length)R.push(['보완할 점',coCnt(D.bad).join(', ')]);if(coCnt(D.ud).length)R.push(['이해도',coCnt(D.ud).join(', ')]);
+  if(D.notes.length)R.push(['수업 메모',D.notes.join(' / ')]);if(D.aw.length)R.push(['상장',D.aw.join(', ')]);return R}
+function cmtDlg(sid,m,k){var s=stu(sid);if(!s)return;k=k||coMonth(sid,m);var c=k?S.counsel[k]:null,D=coFacts(sid,m),F=coFactRows(D),ai=!!sample&&aiOk(sid),cn=rptCall(s.name),busy=false,st=c?coSent(c):false,mo=+m.slice(5);
+  modal('<div class="cv-h">'+emb(sid)+'<h2>'+esc(s.name)+' '+mo+'월 코멘트</h2><span class="muted small">'+esc([s.grade,(function(){var x=classesOf(sid).filter(function(q){return !cls(q).clinic&&!cls(q).link})[0];return x?cls(x).name:''})()].filter(Boolean).join(' · '))+'</span></div>'+
+    '<div class="cw-f"><b>'+mo+'월 학습 정보</b>'+(F.length?F.map(function(f){return '<div><span>'+f[0]+'</span><p>'+esc(f[1])+'</p></div>'}).join(''):'<p class="muted" style="margin:4px 0 0">이 달에 입력된 출결·성적·수업 메모가 없어요.</p>')+'</div>'+
+    (ai?'<div class="cw-ai"><input class="in" id="cwn" placeholder="꼭 넣고 싶은 말 (선택) — 예: 다음 달부터 분수 단원 시작"><button type="button" class="btn pri" id="cwai">'+ic('spark',15)+'<span>'+(c?'AI로 다시 쓰기':'AI로 쓰기')+'</span></button></div>':'')+
+    '<div class="cw-st" id="cwst"></div><textarea class="in" id="cwt" placeholder="'+esc(cn)+' 학부모님께 보낼 코멘트">'+esc(c?c.content||'':'')+'</textarea>'+
+    '<div class="cw-b"><button type="button" class="cw-s" id="cws"></button><span style="flex:1"></span><button type="button" class="btn sm" id="cwc">복사</button>'+(s.phone?'<a class="btn sm" id="cwm" target="_blank" rel="noopener" href="#">문자 앱으로 보내기</a>':'<span class="muted small">학부모 연락처 없음</span>')+'</div>',
+    [['취소'],['저장','pri',function(){var t=$('#cwt').value.trim();if(busy){toast('글을 다 쓴 뒤에 저장해 주세요');return false}if(!t){toast('코멘트를 적어 주세요');$('#cwt').focus();return false}
+      var td=today(),end=ymd(new Date(+m.slice(0,4),mo,0)),o=Object.assign({sid:sid,date:ym(td)===m?td:end,method:'코멘트',by:ME||'',report:''},c||{},{content:t,sent:st});if(!o.gr)o.gr=gradeAt(sid,o.date);if(!o.tn)o.tn=tnAt(sid,o.date).join('·');
+      var id=k||nid();if(PREV){toast('미리보기 중이라 저장하지 않았어요');return true}S.counsel[id]=o;save('counsel',id,o);coSyncFb(o,st);return true}]],true);
+  var T=$('#cwt'),dirty=false,say=function(x,bad){var e=$('#cwst');if(e){e.textContent=x||'';e.className='cw-st'+(bad?' bad':'')}};
+  var pS=function(){var b=$('#cws');b.className='cw-s'+(st?' on':'');b.textContent=st?'✓ 발송 완료':'발송 안 함'};pS();$('#cws').onclick=function(){st=!st;pS()};
+  T.oninput=function(){dirty=true};
+  $('#cwc').onclick=function(){T.select();var ok=function(){toast('복사했어요')};if(navigator.clipboard)navigator.clipboard.writeText(T.value).then(ok).catch(function(){document.execCommand('copy');ok()});else{document.execCommand('copy');ok()}};
+  var L=$('#cwm');if(L)L.onclick=function(e){if(!T.value.trim()){e.preventDefault();toast('코멘트를 먼저 적어 주세요');return}L.href=smsHref(s.phone,T.value);say('보내셨으면 왼쪽 「발송 안 함」을 눌러 「발송 완료」로 바꾸고 저장해 주세요.')};
+  var run=async function(){if(busy)return;if(T.value.trim()&&!confirm('지금 적힌 글을 지우고 AI가 새로 쓸까요?'))return;var note=$('#cwn').value.trim();if(!F.length&&!note){say('이 달 기록이 없어서 AI가 쓸 내용이 없어요. 「꼭 넣고 싶은 말」을 적거나 직접 써 주세요.',1);return}
+    busy=true;dirty=false;var b=$('#cwai'),old=T.value;b.disabled=true;T.readOnly=true;say('AI가 '+mo+'월 학습 정보로 쓰고 있어요…');
+    var pv=Object.keys(S.counsel).map(function(x){return S.counsel[x]}).filter(function(x){return x.sid===sid&&coIsCmt(x)&&x.content&&(x.date||'')<m}).sort(function(a,b2){return b2.date.localeCompare(a.date)})[0];
+    var pr='수학학원 선생님이 학부모님께 보내는 '+mo+'월 학습 코멘트를 써 주세요.\n\n규칙\n- 존댓말로 따뜻하지만 담백하게, 5~8문장(300~500자). 제목·목록·별표 없이 문단으로만.\n- 첫 문장은 "'+cn+' 학부모님, 안녕하세요."로 시작.\n- 순서: 이번 달 배운 내용과 시험 → 잘한 점 → 함께 노력할 점과 지도 계획. 자료에 없는 순서는 건너뜀.\n- 아래 자료에 있는 사실만 쓰고, 없는 단원·점수·행동·계획은 절대 지어내지 않음.\n- 부정적인 표현은 부드럽게 바꾸고, 결석 이유와 출석 횟수는 쓰지 않음.\n- 코멘트 본문만 출력.\n\n학생: '+cn+' ('+(gradeAt(sid,m+'-15')||s.grade||'')+')\n'+mo+'월 자료\n'+(F.length?F.map(function(f){return '- '+f[0]+': '+f[1]}).join('\n'):'- 입력된 기록 없음')+(note?'\n\n선생님이 꼭 넣어 달라고 한 말: '+note:'')+(pv?'\n\n지난 코멘트 (말투만 참고하고 내용은 가져오지 않음)\n+pv.content.slice(0,700)+':'');
+    var alive=function(){return document.body.contains(T)};
+    try{var r=await sample(pr,{modelTier:'default',max:1500,plain:true});if(!alive())return;var t=String(r.text||'').trim().replace(/^"+|"+$/g,'');if(!t)throw new Error('빈 답');T.value=t;say('AI가 쓴 초안이에요. 꼭 읽어 보고 고친 뒤 저장해 주세요.')}
+    catch(e){if(alive()){T.value=old;say(e&&e.code==='cancel'?'':'AI가 쓰지 못했어요: '+((e&&e.message)||'')+' — 직접 쓰거나 다시 눌러 주세요.',1)}}
+    busy=false;if(alive()){b.disabled=false;b.querySelector('span').textContent='AI로 다시 쓰기';T.readOnly=false}};
+  if(ai)$('#cwai').onclick=run;else say(aiOk(sid)?'지금은 AI를 부를 수 없어요. 위 학습 정보를 보고 직접 써 주세요.':'AI 쓰기는 베다와 초등만 쓰기로 되어 있어요. 위 학습 정보를 보고 써 주세요.');
+  var rich=F.some(function(f){return f[0]!=='출결'});if(!c&&ai&&rich)run();else if(!c&&ai){say((F.length?'이 달은 출결 말고 기록이 없어요.':'이 달은 입력된 기록이 없어요.')+' 「꼭 넣고 싶은 말」에 배운 내용을 적고 「AI로 쓰기」를 눌러 주세요.');$('#cwn').focus()}else if(!c)T.focus()}
+
 V.counsel=function(){var adm=isAdmin(),q=sub.q||'',ca=sub.ca||'전체',ct=adm?(sub.ct||''):'',cg=sub.cg||'',cc=sub.cc||'',my=adm?null:mySids();
   var myCls=adm?[]:Object.keys(S.classes).filter(function(c){var C=cls(c);return canSee(c)&&!C.clinic&&!C.link&&roster(c).length}).sort(function(a,b){return clsGr(a)-clsGr(b)||cls(a).name.localeCompare(cls(b).name,'ko')});
   if(!adm){ca='전체';cg='';if(myCls.indexOf(cc)<0)cc=myCls[0]||'';sub.cc=cc}
@@ -3374,37 +3433,41 @@ V.counsel=function(){var adm=isAdmin(),q=sub.q||'',ca=sub.ca||'전체',ct=adm?(s
       for(var i0=0;i0<first;i0++)h+='<div class="co-cd x"></div>';
       for(var d0=1;d0<=nd;d0++){var ds=cm+'-'+String(d0).padStart(2,'0'),it=by[ds]||[],dw=(first+d0-1)%7;h+='<div class="co-cd'+(it.length?' has':'')+(ds===tdy?' now':'')+(dw===0?' sun':dw===6?' sat':'')+'"><span class="dn">'+d0+'</span>'+it.map(function(k){var c=S.counsel[k];return '<button class="co-ce" data-co="'+k+'"><b>'+esc(c.method||'상담')+'</b> '+esc(c.by||'')+'<span>'+esc((c.content||'').slice(0,40))+'</span></button>'}).join('')+'</div>'}
       h+='</div></div>';return h+'</div>'}
-    h+=L.length?'<div class="co-tl">'+L.map(function(k){var c=S.counsel[k];return '<div class="co-tli" data-co="'+k+'"><div class="co-td"><b>'+md(c.date)+'</b><small>'+esc((c.date||'').slice(0,4))+'</small></div><div class="co-tc"><div class="co-tm">'+(c.method?'<span class="pill blue">'+esc(c.method)+'</span>':'')+'<span class="muted small">'+esc(c.gr||gradeAt(c.sid,c.date))+' · 담당 '+esc(c.tn||tnAt(c.sid,c.date).join('·')||'-')+' · 상담 '+esc(c.by||'')+'</span>'+(c.report?'<span class="pill '+({초안:'',수정요청:'amber',검토완료:'green'}[c.report]||'')+'">'+esc(c.report)+'</span>':'')+(c.sent?'<span class="pill green">발송</span>':'')+'</div><div class="co-tx">'+esc(c.content||'').replace(/\n/g,'<br>')+'</div></div></div>'}).join('')+'</div>':'<div class="card"><div class="empty">아직 상담 기록이 없어요</div></div>';
+    h+=L.length?'<div class="co-tl">'+L.map(function(k){var c=S.counsel[k];return '<div class="co-tli" data-co="'+k+'"><div class="co-td"><b>'+md(c.date)+'</b><small>'+esc((c.date||'').slice(0,4))+'</small></div><div class="co-tc"><div class="co-tm">'+(c.method?'<span class="pill blue">'+esc(c.method)+'</span>':'')+'<span class="muted small">'+esc(c.gr||gradeAt(c.sid,c.date))+' · 담당 '+esc(c.tn||tnAt(c.sid,c.date).join('·')||'-')+' · 상담 '+esc(c.by||'')+'</span>'+(c.report?'<span class="pill '+({초안:'',수정요청:'amber',검토완료:'green'}[c.report]||'')+'">'+esc(c.report)+'</span>':'')+(coSent(c)?'<span class="pill green">발송 완료</span>':'')+'</div><div class="co-tx">'+esc(c.content||'').replace(/\n/g,'<br>')+'</div></div></div>'}).join('')+'</div>':'<div class="card"><div class="empty">아직 상담 기록이 없어요</div></div>';
     return h+'</div>'}
   /* 학생별 한눈에 보기 */
   var bs={};Object.keys(S.counsel).forEach(function(k){var x=S.counsel[k].sid;(bs[x]=bs[x]||[]).push(k)});
   Object.keys(bs).forEach(function(x){bs[x].sort(function(a,b){return (S.counsel[b].date||'').localeCompare(S.counsel[a].date||'')})});
-  var now=parse(today()),MS=[];for(var mi=5;mi>=0;mi--)MS.push(ym(ymd(new Date(now.getFullYear(),now.getMonth()-mi,1))));var tm=MS[5];
+  var now=parse(today()),MS=[];for(var mi=5;mi>=0;mi--)MS.push(ym(ymd(new Date(now.getFullYear(),now.getMonth()-mi,1))));var tm=MS.indexOf(sub.wm)>=0?sub.wm:MS[5],tmN=+tm.slice(5)+'월';
   var mainCls=function(x){return classesOf(x).filter(function(c){return !cls(c).clinic&&!cls(c).link})};
   var SL=Object.keys(S.students).filter(function(x){var st=stu(x);if(!st)return false;if(st.status==='퇴원'&&!(q&&bs[x]))return false;if(my&&!my[x])return false;if(ca!=='전체'&&acad(x)!==ca)return false;if(ct&&!tOf(x)[ct])return false;if(cg&&st.grade!==cg)return false;if(cc&&roster(cc).indexOf(x)<0)return false;
     return !q||sname(x).indexOf(q)>=0||(bs[x]||[]).some(function(k){return (S.counsel[k].content||'').indexOf(q)>=0})});
   var hasM=function(x){return (bs[x]||[]).some(function(k){return ym(S.counsel[k].date||'')===tm})};
-  var none=SL.filter(function(x){return !hasM(x)}),onlyN=!!sub.cn,show=onlyN?none:SL;
-  h+='<div class="cs-top"><div class="cs-seg"><button data-cn="" class="'+(onlyN?'':'on')+'">전체 학생 <b>'+SL.length+'</b></button><button data-cn="1" class="'+(onlyN?'on':'')+'">이번 달 상담 없음 <b>'+none.length+'</b></button></div>'+
+  var CM={};SL.forEach(function(x){CM[x]=(bs[x]||[]).filter(function(k){var c=S.counsel[k];return ym(c.date||'')===tm&&coIsCmt(c)})[0]||''});var none=SL.filter(function(x){return !CM[x]}),uns=SL.filter(function(x){return CM[x]&&!coSent(S.counsel[CM[x]])}),onlyN=sub.cn||'',show=onlyN==='1'?none:onlyN==='2'?uns:SL;
+  h+='<div class="cs-top"><div class="cs-seg"><button data-cn="" class="'+(onlyN?'':'on')+'">전체 학생 <b>'+SL.length+'</b></button><button data-cn="1" class="'+(onlyN==='1'?'on':'')+'">'+tmN+' 작성 전 <b>'+none.length+'</b></button><button data-cn="2" class="'+(onlyN==='2'?'on':'')+'">발송 안 함 <b>'+uns.length+'</b></button></div>'+
     '<span class="cs-lg"><i class="cm 전화">전화</i><i class="cm 대면">대면</i><i class="cm 문자">문자</i><i class="cm 코멘트">코멘트</i></span><span style="flex:1"></span>'+(ca!=='전체'||ct||cg||(adm&&cc)||q?'<button class="lnk" id="coclr">필터 지우기</button>':'')+'</div>';
-  if(!show.length)return h+'<div class="card"><div class="empty">'+(onlyN&&SL.length?'이번 달은 모두 상담했어요 👏':'학생이 없어요')+'</div></div>';
+  if(!show.length)return h+'<div class="card"><div class="empty">'+(onlyN==='1'&&SL.length?tmN+' 코멘트를 모두 썼어요 👏':onlyN==='2'&&SL.length?'안 보낸 코멘트가 없어요':'학생이 없어요')+'</div></div>';
   var G={};show.forEach(function(x){var g=stu(x).grade||'학년 없음';(G[g]=G[g]||[]).push(x)});
   var gs=Object.keys(G).sort(function(a,b){var x=GRADES.indexOf(a),y=GRADES.indexOf(b);return (x<0?99:x)-(y<0?99:y)});
-  h+='<div class="cs-wrap"><table class="cst"><thead><tr><th class="l">학생</th>'+MS.map(function(m){return '<th class="m'+(m===tm?' now':'')+'">'+(+m.slice(5))+'월</th>'}).join('')+'<th class="n">전체</th><th class="l">가장 최근 상담</th></tr></thead><tbody>';
-  gs.forEach(function(g){var A=G[g].sort(byName),dn=A.filter(hasM).length;
-    h+='<tr class="cs-g"><td colspan="9"><b>'+esc(g)+'</b> <span>'+A.length+'명 · 이번 달 '+dn+'명 상담</span></td></tr>';
-    A.forEach(function(x){var K=bs[x]||[],lk=K.filter(function(k){return S.counsel[k].date&&(!q||sname(x).indexOf(q)>=0||(S.counsel[k].content||'').indexOf(q)>=0)})[0]||K[0],lc=lk&&S.counsel[lk],cn=mainCls(x).map(function(c){return cls(c).name});
+  h+='<div class="cs-wrap"><table class="cst"><thead><tr><th class="l">학생</th>'+MS.map(function(m){return '<th class="m'+(m===tm?' now':'')+'"><button type="button" data-wm="'+m+'">'+(+m.slice(5))+'월</button></th>'}).join('')+'<th class="n">전체</th><th class="w">'+tmN+' 코멘트</th></tr></thead><tbody>';
+  gs.forEach(function(g){var A=G[g].sort(byName),dn=A.filter(function(x){return CM[x]}).length,sn=A.filter(function(x){return CM[x]&&coSent(S.counsel[CM[x]])}).length;
+    h+='<tr class="cs-g"><td colspan="9"><b>'+esc(g)+'</b> <span>'+A.length+'명 · '+tmN+' 작성 '+dn+'명 · 발송 '+sn+'명</span></td></tr>';
+    A.forEach(function(x){var K=bs[x]||[],ck=CM[x],ok=ck&&coSent(S.counsel[ck]),cn=mainCls(x).map(function(c){return cls(c).name});
       h+='<tr class="cs-r" data-cos="'+x+'"><td class="l"><div class="cs-n">'+emb(x)+'<div><b>'+esc(sname(x))+'</b><small title="'+esc(cn.join(' · '))+'">'+esc(cn[0]||'반 없음')+'</small></div></div></td>'+
         MS.map(function(m){var L=K.filter(function(k){return ym(S.counsel[k].date||'')===m}),by={};L.forEach(function(k){var t=S.counsel[k].method||'상담';(by[t]=by[t]||[]).push(k)});
-          return '<td class="m'+(m===tm?' now':'')+'">'+(L.length?Object.keys(by).map(function(t){return '<button type="button" class="cm '+esc(t)+'" '+(by[t].length===1?'data-cok="'+by[t][0]+'"':'data-cos2="'+x+'"')+' title="'+esc(by[t].map(function(k){return md(S.counsel[k].date)}).join(', '))+'">'+esc(t)+(by[t].length>1?' '+by[t].length:'')+'</button>'}).join(''):'<span class="z">–</span>')+'</td>'}).join('')+
-        '<td class="n">'+(K.length?K.length+'건':'<span class="z">0</span>')+'</td><td class="l cs-s">'+(lc?'<b>'+(lc.date?md(lc.date):'날짜 없음')+'</b>'+(lc.by?' <i>'+esc(lc.by)+'</i>':'')+'<p>'+esc((lc.content||'').replace(/\s+/g,' ').replace(/^안녕하세요[^.!?~]*[.!?~]+\s*/,'').slice(0,120))+'</p>':'<span class="z">아직 상담 기록이 없어요</span>')+'</td></tr>'})});
-  return h+'</tbody></table></div><div class="hint">학생을 누르면 그 학생의 상담이 모두 펼쳐져요. 달 칸의 「전화」「코멘트」를 누르면 그 상담만 바로 볼 수 있어요.</div>'};
+          return '<td class="m'+(m===tm?' now':'')+'">'+(L.length?Object.keys(by).map(function(t){return '<button type="button" class="cm '+esc(t)+'" '+(by[t].length===1?'data-cok="'+by[t][0]+'"':'data-cos2="'+x+'"')+' title="'+esc(by[t].map(function(k){return md(S.counsel[k].date)}).join(', '))+'">'+esc(t)+(by[t].length>1?' '+by[t].length:'')+(by[t].some(function(k){return coSent(S.counsel[k])})?' ✓':'')+'</button>'}).join(''):'<span class="z">–</span>')+'</td>'}).join('')+
+        '<td class="n">'+(K.length?K.length+'건':'<span class="z">0</span>')+'</td><td class="w"><div class="cs-w">'+(ck?'<button type="button" class="cw-s'+(ok?' on':'')+'" data-snt="'+ck+'" title="눌러서 바꾸기">'+(ok?'✓ 발송 완료':'발송 안 함')+'</button><button type="button" class="btn sm" data-wr="'+x+'">고치기</button>':'<button type="button" class="btn sm pri" data-wr="'+x+'">작성하기</button>')+'</div>'+'</td></tr>'})});
+  return h+'</tbody></table></div><div class="hint">학생을 누르면 그 학생의 상담이 모두 펼쳐져요. 표 위의 달을 누르면 그 달 코멘트를 쓸 수 있어요. ✓는 발송한 상담이에요.</div>'};
 after.counsel=function(){var cq=$('#cq');if(cq)cq.onchange=function(){sub.q=cq.value;render()};$('#conew').onclick=function(){counselDlg(null,{})};$$('[data-co]').forEach(function(r){r.onclick=function(){counselView(r.dataset.co)}});
   $$('[data-coa]').forEach(function(b){b.onclick=function(){sub.ca=b.dataset.coa;sub.cc='';render()}});
   $$('[data-mycc]').forEach(function(b){b.onclick=function(){sub.cc=b.dataset.mycc;sub.cs='';render()}});
   var t=$('#cot');if(t)t.onchange=function(){sub.ct=this.value;sub.cc='';render()};var _g=$('#cog');if(_g)_g.onchange=function(){sub.cg=this.value;sub.cc='';render()};var _c=$('#coc');if(_c)_c.onchange=function(){sub.cc=this.value;sub.cs='';render()};
   var cl=$('#coclr');if(cl)cl.onclick=function(){sub.ca='전체';sub.ct='';sub.cg='';sub.cc='';sub.q='';sub.cs='';sub.cn='';render()};
-  $$('[data-cn]').forEach(function(b){b.onclick=function(){sub.cn=b.dataset.cn;render()}});
+  $$('[data-wm]').forEach(function(b){b.onclick=function(){sub.wm=b.dataset.wm;render()}});
+  $$('[data-wr]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var td=today();cmtDlg(b.dataset.wr,sub.wm||ym(td))}});
+  $$('[data-snt]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=b.dataset.snt;coSetSent(k,!coSent(S.counsel[k]));render()}});
+  var cwr=document.querySelector('.cs-wrap');if(cwr){cwr.scrollTop=window._csY||0;cwr.onscroll=function(){window._csY=cwr.scrollTop}}
+  $$('[data-cn]').forEach(function(b){b.onclick=function(){sub.cn=b.dataset.cn;window._csY=0;render()}});
   $$('[data-cok]').forEach(function(b){b.onclick=function(e){e.stopPropagation();counselView(b.dataset.cok)}});
   $$('[data-cos]').forEach(function(b){b.onclick=function(){sub.cs=b.dataset.cos;sub.cm='';render();window.scrollTo(0,0)}});
   var bk=$('#coback');if(bk)bk.onclick=function(){sub.cs='';sub.cm='';render()};
@@ -3437,10 +3500,10 @@ function stuPicker(inp,list,cb){var cur=-1,L=[];
   inp.onblur=function(){setTimeout(function(){list.classList.remove('on')},150)};
   inp.onkeydown=function(e){if(!L.length||!list.classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;$$('.sp-it',list).forEach(function(b,i){b.classList.toggle('on',i===cur)})}else if(e.key==='Enter'&&!e.isComposing&&cur>=0){e.preventDefault();pickIt(L[cur])}}}
 function counselView(k){var c=S.counsel[k];if(!c)return;var st=stu(c.sid)||{};
-  modal('<div class="cv-h">'+emb(c.sid)+'<h2>'+esc(sname(c.sid))+'</h2><span class="muted small">'+esc([st.grade,st.school].filter(Boolean).join(' · '))+'</span></div><div class="cv-m"><b>'+esc(c.date||'')+' ('+WK[new Date(c.date).getDay()]+')</b>'+(c.method?'<span class="pill blue">'+esc(c.method)+'</span>':'')+'<span class="muted small">'+esc(c.gr||gradeAt(c.sid,c.date))+' · 담당 '+esc(c.tn||tnAt(c.sid,c.date).join('·')||'-')+' · 상담자 '+esc(c.by||'-')+'</span>'+(c.report?'<span class="pill '+({초안:'',수정요청:'amber',검토완료:'green'}[c.report]||'')+'">리포트 '+esc(c.report)+'</span>':'')+(c.sent?'<span class="pill green">발송 완료</span>':'')+'</div><div class="cv-t">'+(esc(c.content||'').replace(/\n/g,'<br>')||'<span class="muted">내용 없음</span>')+'</div>',
+  modal('<div class="cv-h">'+emb(c.sid)+'<h2>'+esc(sname(c.sid))+'</h2><span class="muted small">'+esc([st.grade,st.school].filter(Boolean).join(' · '))+'</span></div><div class="cv-m"><b>'+esc(c.date||'')+' ('+WK[new Date(c.date).getDay()]+')</b>'+(c.method?'<span class="pill blue">'+esc(c.method)+'</span>':'')+'<span class="muted small">'+esc(c.gr||gradeAt(c.sid,c.date))+' · 담당 '+esc(c.tn||tnAt(c.sid,c.date).join('·')||'-')+' · 상담자 '+esc(c.by||'-')+'</span>'+(c.report?'<span class="pill '+({초안:'',수정요청:'amber',검토완료:'green'}[c.report]||'')+'">리포트 '+esc(c.report)+'</span>':'')+(coSent(c)?'<span class="pill green">발송 완료</span>':coIsCmt(c)?'<span class="pill">발송 안 함</span>':'')+'</div><div class="cv-t">'+(esc(c.content||'').replace(/\n/g,'<br>')||'<span class="muted">내용 없음</span>')+'</div>',
    [['수정','',function(){closeModal();counselDlg(k,S.counsel[k]);return false}],['닫기','pri']])}
-function counselDlg(id,c){modal('<h2>'+(id?'상담 고치기':'상담 기록')+'</h2><div class="f2"><div><label>학생</label><select class="in" id="cs"><option value="">학생 고르기</option>'+stuOptions(c.sid)+'</select></div><div><label>날짜</label><input type="date" class="in" id="cd" value="'+esc(c.date||today())+'"></div><div><label>방법</label><select class="in" id="cmth">'+COUNSEL_M.map(function(m){return '<option'+(m===c.method?' selected':'')+'>'+m+'</option>'}).join('')+'</select></div><div><label>상담자</label><select class="in" id="cby">'+staff().map(function(t){return '<option'+((c.by||ME)===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div></div><label>내용</label><textarea class="in" id="cc" style="min-height:120px">'+esc(c.content||'')+'</textarea><div class="f2"><div><label>리포트 상태</label><select class="in" id="crs">'+['','초안','수정요청','검토완료'].map(function(x){return '<option value="'+x+'"'+((c.report||'')===x?' selected':'')+'>'+(x||'리포트 없음')+'</option>'}).join('')+'</select></div><div><label>&nbsp;</label><label class="small"><input type="checkbox" id="csent"'+(c.sent?' checked':'')+'> 학부모님께 발송 완료</label></div></div>',
-  [id?['삭제','del',function(){if(!confirmDel('이 상담 기록을 지울까요?'))return false;remove('counsel',id);delete S.counsel[id];render();return true}]:null,['취소'],['저장','pri',function(){var s=$('#cs').value;if(!s){toast('학생을 골라 주세요');return false}var k=id||nid(),o={sid:s,date:$('#cd').value,method:$('#cmth').value,by:$('#cby').value,content:$('#cc').value.trim(),report:$('#crs').value,sent:$('#csent').checked};o.gr=(c.sid===s&&c.gr)?c.gr:gradeAt(s,o.date);o.tn=(c.sid===s&&c.tn)?c.tn:tnAt(s,o.date).join('·');S.counsel[k]=o;save('counsel',k,o);render();return true}]])}
+function counselDlg(id,c){modal('<h2>'+(id?'상담 고치기':'상담 기록')+'</h2><div class="f2"><div><label>학생</label><select class="in" id="cs"><option value="">학생 고르기</option>'+stuOptions(c.sid)+'</select></div><div><label>날짜</label><input type="date" class="in" id="cd" value="'+esc(c.date||today())+'"></div><div><label>방법</label><select class="in" id="cmth">'+COUNSEL_M.map(function(m){return '<option'+(m===c.method?' selected':'')+'>'+m+'</option>'}).join('')+'</select></div><div><label>상담자</label><select class="in" id="cby">'+staff().map(function(t){return '<option'+((c.by||ME)===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div></div><label>내용</label><textarea class="in" id="cc" style="min-height:120px">'+esc(c.content||'')+'</textarea><div class="f2"><div><label>리포트 상태</label><select class="in" id="crs">'+['','초안','수정요청','검토완료'].map(function(x){return '<option value="'+x+'"'+((c.report||'')===x?' selected':'')+'>'+(x||'리포트 없음')+'</option>'}).join('')+'</select></div><div><label>&nbsp;</label><label class="small"><input type="checkbox" id="csent"'+((id?coSent(c):c.sent)?' checked':'')+'> 학부모님께 발송 완료</label></div></div>',
+  [id?['삭제','del',function(){if(!confirmDel('이 상담 기록을 지울까요?'))return false;remove('counsel',id);delete S.counsel[id];render();return true}]:null,['취소'],['저장','pri',function(){var s=$('#cs').value;if(!s){toast('학생을 골라 주세요');return false}var k=id||nid(),o={sid:s,date:$('#cd').value,method:$('#cmth').value,by:$('#cby').value,content:$('#cc').value.trim(),report:$('#crs').value,sent:$('#csent').checked};o.gr=(c.sid===s&&c.gr)?c.gr:gradeAt(s,o.date);o.tn=(c.sid===s&&c.tn)?c.tn:tnAt(s,o.date).join('·');S.counsel[k]=o;save('counsel',k,o);if(id||o.sent)coSyncFb(o,o.sent);render();return true}]])}
 
 /* ---------- 상장 ---------- */
 V.awards=function(){var m=sub.m||prevMonth(ym(today())),A=S.awards[m]||{},it=A.items||{};
@@ -4356,5 +4419,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798102611"></script>
+<script src="shim.js?v=1798103220"></script>
 </body></html>
