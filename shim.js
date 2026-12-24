@@ -57,7 +57,7 @@ var dbShim={
 /* 월간 리포트: 요청문 복사 → Claude에 붙여넣기 → 답 붙여넣기 */
 var AI_URL='https://vx-ai.blackxmathematics.workers.dev';
 function sampleShim(pr,opt){if(!AI_URL)return pasteShim(pr,opt&&opt.plain);opt=opt||{};
-  return auth.currentUser.getIdToken().then(function(tk){return fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({prompt:pr,fast:opt.modelTier==='fast',max:opt.max||2500})})})
+  return auth.currentUser.getIdToken().then(function(tk){return fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({prompt:pr,fast:opt.modelTier==='fast',max:opt.max||4000})})})
   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.text){var e=new Error(j.error||('AI 오류 '+r.status));e.code='ai';throw e}return {text:j.text}})})
   .catch(function(e){if(e&&e.code==='ai'&&/login required|not staff|origin not allowed/.test(e.message))throw e;console.warn('AI 직접 호출 실패, 붙여넣기로 바꿔요',e);return pasteShim(pr,opt.plain)})}
 function pasteShim(pr,plain){return new Promise(function(res,rej){

@@ -3404,7 +3404,7 @@ function cmtDlg(sid,m,k){var s=stu(sid);if(!s)return;k=k||coMonth(sid,m);var c=k
     var pv=Object.keys(S.counsel).map(function(x){return S.counsel[x]}).filter(function(x){return x.sid===sid&&coIsCmt(x)&&x.content&&(x.date||'')<m}).sort(function(a,b2){return b2.date.localeCompare(a.date)})[0];
     var pr='수학학원 선생님이 학부모님께 보내는 '+mo+'월 학습 코멘트를 써 주세요.\n\n규칙\n- 존댓말로 따뜻하지만 담백하게, 5~8문장(300~500자). 제목·목록·별표 없이 문단으로만.\n- 첫 문장은 "'+cn+' 학부모님, 안녕하세요."로 시작.\n- 순서: 이번 달 배운 내용과 시험 → 잘한 점 → 함께 노력할 점과 지도 계획. 자료에 없는 순서는 건너뜀.\n- 아래 자료에 있는 사실만 쓰고, 없는 단원·점수·행동·계획은 절대 지어내지 않음.\n- 부정적인 표현은 부드럽게 바꾸고, 결석 이유와 출석 횟수는 쓰지 않음.\n- 코멘트 본문만 출력.\n\n학생: '+cn+' ('+(gradeAt(sid,m+'-15')||s.grade||'')+')\n'+mo+'월 자료\n'+(F.length?F.map(function(f){return '- '+f[0]+': '+f[1]}).join('\n'):'- 입력된 기록 없음')+(note?'\n\n선생님이 꼭 넣어 달라고 한 말: '+note:'')+(pv?'\n\n지난 코멘트 (말투만 참고하고 내용은 가져오지 않음)\n+pv.content.slice(0,700)+':'');
     var alive=function(){return document.body.contains(T)};
-    try{var r=await sample(pr,{modelTier:'default',max:1500,plain:true});if(!alive())return;var t=String(r.text||'').trim().replace(/^"+|"+$/g,'');if(!t)throw new Error('빈 답');T.value=t;say('AI가 쓴 초안이에요. 꼭 읽어 보고 고친 뒤 저장해 주세요.')}
+    try{var r=await sample(pr,{modelTier:'default',max:4000,plain:true});if(!alive())return;var t=String(r.text||'').trim().replace(/^"+|"+$/g,'');if(!t)throw new Error('빈 답');T.value=t;say('AI가 쓴 초안이에요. 꼭 읽어 보고 고친 뒤 저장해 주세요.')}
     catch(e){if(alive()){T.value=old;say(e&&e.code==='cancel'?'':'AI가 쓰지 못했어요: '+((e&&e.message)||'')+' — 직접 쓰거나 다시 눌러 주세요.',1)}}
     busy=false;if(alive()){b.disabled=false;b.querySelector('span').textContent='AI로 다시 쓰기';T.readOnly=false}};
   if(ai)$('#cwai').onclick=run;else say(aiOk(sid)?'지금은 AI를 부를 수 없어요. 위 학습 정보를 보고 직접 써 주세요.':'AI 쓰기는 베다와 초등만 쓰기로 되어 있어요. 위 학습 정보를 보고 써 주세요.');
@@ -4419,5 +4419,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798103220"></script>
+<script src="shim.js?v=1798103463"></script>
 </body></html>
