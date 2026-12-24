@@ -4418,6 +4418,7 @@ V.fees=function(){if(!FEE.ld){feeLoad();return '<div class="card"><div class="em
   var main='';
   [['bx','블랙엑스','중고등'],['veda','베다','초등']].forEach(function(A){if(FEE.ac&&FEE.ac!==A[0])return;
     var L=all.filter(function(id){var s=stu(id);return feeAc(s)===A[0]&&(!FEE.q||s.name.indexOf(FEE.q)>=0)}),BG=feeByGrade(L);
+    if(A[0]==='bx'){var el=[];BG.ks=BG.ks.filter(function(k){if(/^초/.test(k)){el=el.concat(BG.G[k]);return false}return true});if(el.length){BG.ks.unshift('초등');BG.G['초등']=el}}
     main+='<div class="fbk fbk-'+A[0]+'"><div class="fbk-h"><b>'+A[1]+'</b><span>'+A[2]+' · '+L.length+'명</span></div>';
     if(!L.length){main+='<div class="card"><div class="empty">학생이 없어요</div></div></div>';return}
     BG.ks.forEach(function(g){var ids=BG.G[g],gt=0,gb=0;
@@ -4663,5 +4664,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798109203"></script>
+<script src="shim.js?v=1798109262"></script>
 </body></html>
