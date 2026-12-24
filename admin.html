@@ -2422,6 +2422,14 @@ html.dark .kb-c,html.dark .kb-c.c1,html.dark .kb-c.c2{background:#2a2826}html.da
 #poptray{position:fixed;right:18px;bottom:14px;z-index:290;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:70vw}.ptc{display:inline-flex;align-items:center;background:#fffaf0;border:1px solid #e2d5b4;border-radius:10px;box-shadow:0 6px 18px rgba(80,60,20,.18);overflow:hidden}.ptc button{border:0;background:none;cursor:pointer;font-family:inherit;color:#6b4f12;padding:9px 11px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px}.ptc .c{padding:9px 11px 9px 5px;font-size:16px;color:#8a7a5a}.ptc button:hover{background:#f6e7bf}.ptc .emb{width:18px;height:18px}
 html.dark #scrim.pop .dlg{border-color:#544a35}html.dark .pop-bar{background:#3a342a}html.dark .pop-t,html.dark .pop-bar button{color:#e2c27a}html.dark .pop-bar button:hover{background:#4a4233}html.dark .ptc{background:#2f2b24;border-color:#544a35}html.dark .ptc button{color:#e2c27a}@media print{#poptray{display:none}}
 
+.absum.a3{grid-template-columns:repeat(3,1fr)}.abcols.two{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}.abcol .abch b{font-size:15px}
+.abdh{display:flex;align-items:center;gap:7px;padding:12px 14px 6px}.abdh b{font-size:14px;font-weight:800}.abdh span{font-size:12px;color:var(--sub)}.abdh i{font-style:normal;font-size:11.5px;font-weight:700;background:#fbe6e2;color:#b0352a;border-radius:999px;padding:2px 8px}.abdh i.f{background:#e8eefb;color:#2f5fa7}
+.abg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:7px;padding:0 12px 8px}.abk1{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 4px 7px 10px;background:var(--sf);min-width:0}.abk1 .emb{width:20px;height:20px}.abk1 .i{flex:1;min-width:0}.abk1 .i b{font-size:14px;font-weight:700}.abk1 .i small{font-size:11.5px;color:var(--sub);margin-left:5px}.abk1 p{margin:1px 0 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abk1 p em{font-style:normal;color:var(--ink)}
+.mkp{border:1px solid #d9c389;background:#fff;color:#7a5a16;border-radius:8px;padding:7px 10px;font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.mkp:hover{background:#f6e7bf}.mkp.b{background:#e8eefb;border-color:#bccdee;color:#2f5fa7}.mkp.g{background:#eaf6ec;border-color:#a9d3b1;color:#2b6a39}.abxx{border:0;background:none;color:#b8b0a0;font-size:16px;width:24px;height:28px;cursor:pointer;border-radius:6px;padding:0;flex:none}.abxx:hover{background:#fbe6e2;color:#b0352a}
+.abr.plan.due .mkd b,.abhint .due{color:#b0352a}
+html.dark .mkp{background:#34312d;border-color:#6a5a34;color:#e2c27a}html.dark .mkp.b{background:#2b3445;color:#9db8e6;border-color:#47597a}html.dark .mkp.g{background:#26382b;color:#93cfa1;border-color:#3f6349}
+@media(max-width:1000px){.abcols.two{grid-template-columns:1fr}.abcols.two .plan{order:-1}}@media(max-width:820px) and (hover:none){.abg{grid-template-columns:1fr}.absum.a3{grid-template-columns:repeat(3,1fr)}}
+
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
 .sq-m{white-space:pre-wrap;font-size:13.5px;color:var(--sub);background:var(--bg,#faf8f4);border-radius:8px;padding:8px 10px;margin:6px 0}.sq-a{display:flex;gap:6px;margin-top:6px}
@@ -2694,7 +2702,7 @@ var HELP={pmsg:['학부모 메시지','학부모님이 학부모 페이지에서
  abook:['출석부','한 달 출석을 반별로 한눈에 보고, 월말에 원장님께 드릴 출석부를 인쇄해요.',['위에서 달과 학원(블랙엑스·베다)을 골라요. 반을 고르면 그 반만 보여요.','<b>출석부 인쇄</b>를 누르면 반마다 한 장씩 A4 가로로 나와요. 결석·지각 사유는 비고 칸에 모여요.','○ 출석 · 지 지각 · 결 결석 · 조 조퇴예요. 출결 화면에서 넣은 기록이 그대로 반영돼요.']],
  att:['출결','오늘 수업 학생들의 출석·지각·결석·조퇴를 넣어요.',['반마다 <b>전원 출석</b>을 누르면 그 반에서 아직 안 누른 학생이 모두 출석이 돼요.','<b>결석</b>을 누르면 사유 칸이 열려요. 쓰고 엔터나 입력완료를 누르면 고정돼요.','누르는 대로 바로 저장돼요. 잘못 눌렀으면 Ctrl+Z 또는 아래 「되돌리기」.','원장·부원장·실장은 학원과 선생님을 골라 다른 반도 볼 수 있어요.']],
  rec:['수업 기록','숙제와 수업 중 관찰을 학생별로 남겨요.',['숙제 ○△✕를 눌러요.','✏️를 누르면 메모·이해도·태도·테스트 점수·잘한 점·보완할 점을 넣을 수 있어요.','여기 남긴 태그는 학생 정보의 「자주 나온 관찰」에 모여요.','출석·결석은 「출결」 페이지에서 넣어요.']],
- absent:['결석 · 보강','결석한 학생의 보강을 잡고 처리해요.',['<b>보강 필요</b> — 보강 잡기 / 안 함을 골라요.','<b>보강 예정</b> — 잡힌 보강. 끝나면 완료에 체크해요.','<b>처리 끝</b> — 보강 완료나 보강 안 함으로 정리된 결석이에요.','위에서 학원과 기간(최근 30일/전체)을 고를 수 있어요.']],
+ absent:['결석 · 보강','결석한 학생의 보강을 잡고 처리해요.',['결석하면 <b>기본은 보강 없음</b>이에요. 보강할 학생만 결석자 명단에서 「보강 잡기」를 누르세요.','<b>보강 일정</b> — 잡힌 보강이 날짜 순서로 보여요. 끝나면 완료에 체크해요.','잘못 넣은 결석은 이름 옆 ×로 지워요.','위에서 학원과 기간(최근 30일/전체)을 고를 수 있어요.']],
  events:['일정','베다·블랙엑스 학원 일정 달력이에요.',['빨강 베다 · 노랑 블랙엑스 · 초록 공통 · 파랑 기타.','일정을 누르면 그날 일정이 먼저 뜨고, 연필 버튼을 누르면 고칠 수 있어요.','일정 막대를 끌어서 다른 날로 옮길 수 있어요.','날짜를 누르면 새 일정을 넣어요.']],
  students:['학생 명단','베다·블랙엑스 전체 학생 정보예요.',['학생을 누르면 반·출결·성적·상담·상장을 한눈에 볼 수 있어요.','+ 학생 등록에서 학년·학원을 고르면 들어갈 수 있는 반만 떠요.','생일은 월·일만 넣고, 몇 년생인지는 학년으로 자동 계산돼요.','매년 1월 1일에 학년이 자동으로 올라가고 고3은 졸업으로 바뀌어요.']],
  classes:['반 관리','반별 학생 명단과 특징을 관리해요.',['반을 누르면 학생 수·출석률·최근 시험·반 특징이 보여요.','학생 넣기 — 반 창의 「+ 학생 넣기」를 누르면 그 반 학년 학생이 카드로 떠요. 여러 명 골라 한 번에 넣어요.','김T(ICE)는 베다 초3~초6 학생을 학년별로 관리해요.']],
@@ -2818,37 +2826,30 @@ after.today=function(){memoBind();if(!window._homeAnimT||Date.now()-window._home
 function absList(from){var out=[],mk={};Object.keys(S.makeups).forEach(function(k){var m=S.makeups[k];if(m.from)mk[m.from]=[k,m]});
   Object.keys(S.att).sort().reverse().forEach(function(d){if(d<from)return;var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){Object.keys(E[c]).forEach(function(s){var e=E[c][s];if(e.s==='결석'&&stu(s)){var key=d+'|'+c+'|'+s;out.push({key:key,d:d,c:c,s:s,e:e,mk:mk[key]})}})})});return out}
 V.absent=function(){var mySidsC=isAdmin()?{}:mySids(),ADM,tf,L0,tns,SO,t=today(),from=sub.all?'0000':addDays(t,-30),acf=sub.abac||'전체',ADM=isAdmin(),tf=ADM?(sub.abt||(ME&&teachesAny(ME)?'me':'all')):'me',L0=absList(from).filter(function(x){return (acf==='전체'||acOf(x.s)===acf)&&(ADM||canSee(x.c))}),tns=[];L0.forEach(function(x){var n=entTn(x.e,x.c,x.d);if(n&&tns.indexOf(n)<0)tns.push(n)});var SO=staff();tns.sort(function(a,b){return SO.indexOf(a)-SO.indexOf(b)});var L=L0.filter(function(x){return !ADM||tf==='all'||entTn(x.e,x.c,x.d)===(tf==='me'?ME:tf)});
-  var need=[],plan=[],done=[];
-  function fromNotion(x){try{var a=ARC.att[x.d].entries[x.c][x.s];var r=((((RAW.att||{})[x.d]||{}).entries||{})[x.c]||{})[x.s];return !!a&&!(r&&(r.s||r.noMakeup!=null))}catch(e){return false}}
-  L.forEach(function(x){var m=x.mk&&x.mk[1];if(!m&&!x.e.noMakeup&&x.d<t&&fromNotion(x))x.nt=1;if(m&&m.done||(!m&&(x.e.noMakeup||x.nt)))done.push(x);else if(m)plan.push(x);else need.push(x)});
+  /* 기본은 보강 안 함: 결석자 명단에서 필요한 학생만 보강을 잡아요 */
+  var plan=L.filter(function(x){return x.mk&&!x.mk[1].done});
   var lone=Object.keys(S.makeups).filter(function(k){var m=S.makeups[k];return !m.from&&!m.done&&m.date>=t&&(acf==='전체'||!m.sid||acOf(m.sid)===acf)&&(isAdmin()||!m.sid||mySidsC[m.sid])&&(!ADM||tf==='all'||(m.teacher||'')===(tf==='me'?ME:tf))});
-  var byDS=function(a,b){return b.d.localeCompare(a.d)||stuCmp(a.s,b.s)};need.sort(byDS);done.sort(byDS);
+  var list=L.slice().sort(function(a,b){return b.d.localeCompare(a.d)||stuCmp(a.s,b.s)});
   plan.sort(function(a,b){var x=a.mk[1],y=b.mk[1];return (x.date+(x.time||'')).localeCompare(y.date+(y.time||''))});
   var todayN=L.filter(function(x){return x.d===t}).length,weekEnd=addDays(t,7-((parse(t).getDay()+6)%7)-1);
   var planWeek=plan.filter(function(x){return x.mk[1].date<=weekEnd}).length+lone.filter(function(k){return S.makeups[k].date<=weekEnd}).length;
   var h='<div class="toolbar"><div class="tabs2">'+['전체','베다','블랙엑스'].map(function(a){return '<button data-abac="'+a+'" class="'+(a===acf?'on':'')+'">'+a+'</button>'}).join('')+'</div>'+(ADM?'<div class="tabs2">'+(ME&&teachesAny(ME)?'<button data-abt="me" class="'+(tf==='me'?'on':'')+'">내 반</button>':'')+'<button data-abt="all" class="'+(tf==='all'?'on':'')+'">전체 쌤</button>'+tns.filter(function(n){return n!==ME}).map(function(n){return '<button data-abt="'+esc(n)+'" class="'+(tf===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>':'')+'<div class="tabs2"><button data-aw="0" class="'+(sub.all?'':'on')+'">최근 30일</button><button data-aw="1" class="'+(sub.all?'on':'')+'">전체 기간</button></div><span class="sp"></span><button class="btn" id="mknew">'+ic('plus',15)+'보강만 잡기</button><button class="btn pri" id="abnew">'+ic('plus',15)+'결석 등록</button></div>';
   var dueMk=plan.filter(function(x){return x.mk[1].date<=t}).length+lone.filter(function(k){return S.makeups[k].date<=t}).length;
-  var todo=[];if(need.length)todo.push('<button class="ab-do" data-abgo="need"><b>①</b><span><strong>보강할지 정하기</strong> · 결석 <em>'+need.length+'건</em>이 기다려요</span><i>「보강 함」 또는 「보강 안 함」 누르기 ›</i></button>');
-  if(dueMk)todo.push('<button class="ab-do" data-abgo="plan"><b>②</b><span><strong>오늘까지 보강 완료 체크</strong> · <em>'+dueMk+'건</em></span><i>보강이 끝났으면 「완료」 체크 ›</i></button>');
-  h+='<div class="ab-now'+(todo.length?'':' ok')+'"><div class="ab-nh">🔔 지금 할 일</div>'+(todo.length?todo.join(''):'<div class="ab-ok">할 일이 없어요. 결석이 생기면 출결에서 「결석」을 누르면 여기로 와요 👏</div>')+'</div>';
-  h+='<div class="absum"><div><span>오늘 결석</span><b>'+todayN+'</b></div><div class="warn"><span>보강 결정 전</span><b>'+need.length+'</b></div><div><span>이번 주 보강</span><b>'+planWeek+'</b></div><div class="mut"><span>처리 끝</span><b>'+done.length+'</b></div></div>';
-  function row(x,kind){var m=x.mk&&x.mk[1];
-    var left='<span class="abd'+(x.d===t?' tod':x.d>t?' fut':'')+'">'+md(x.d)+'</span>';
-    var who='<div class="abw">'+emb(x.s)+'<div><b>'+esc(sname(x.s))+'</b><span class="gr">'+esc(gradeAt(x.s,x.d))+'</span><div class="sm">'+esc(nb(x.e.cn)||clsNameAt(x.c,x.d))+(x.e.note?' · <em>'+esc(x.e.note)+'</em>':'')+'</div></div></div>';
-    var act='';
-    if(kind==='need')act='<span class="mkq">보강할까요?</span><button class="btn sm pri" data-mk="'+esc(x.key)+'">보강 함</button><button class="btn sm" data-skip="'+esc(x.key)+'">보강 안 함</button>';
-    else if(kind==='plan')act='<label class="mkchk" data-stop><input type="checkbox" data-mdone="'+x.mk[0]+'"> 완료</label>';
-    else act=m?'<span class="pill green">'+(m.date?esc(md(m.date))+' ':'')+'보강 완료'+(m.teacher?' · '+esc(m.teacher):'')+'</span><button class="btn sm ghost" data-stop data-mundo="'+x.mk[0]+'" title="보강 예정으로 되돌려요">완료 취소</button>':x.nt?'<span class="hint">노션 기록</span>':'<span class="hint">보강 안 함</span><button class="btn sm ghost" data-stop data-unskip="'+esc(x.key)+'" title="결석자 명단으로 되돌려요">되돌리기</button>';
-    act+='<button class="btn sm ghost abx" data-stop data-abx="'+esc(x.key)+(m?'|'+(x.mk[0]):'')+'" title="잘못 넣은 결석을 지워요">결석 취소</button>';
-    if(kind==='plan')return '<div class="abr plan" data-medit="'+x.mk[0]+'"><span class="mkd"><b>'+md(m.date)+'</b><small>'+esc([m.time,m.teacher].filter(Boolean).join(' · '))+'</small></span>'+who+'<span class="org">'+md(x.d)+' 결석</span><div class="aba">'+act+'</div></div>';
-    return '<div class="abr '+kind+'">'+left+who+'<div class="aba">'+act+'</div></div>'}
-  h+='<div class="abcols">';
-  h+='<section class="abcol need" id="abc-need"><div class="abch"><i class="abn">1</i><b>보강 정하기</b><span>'+need.length+'</span><small class="abhint">결석한 학생 · 보강을 할지 골라요</small></div>'+(need.length?need.map(function(x){return row(x,'need')}).join(''):'<div class="empty">결정할 결석이 없어요 👍</div>')+'</section>';
-  h+='<section class="abcol plan" id="abc-plan"><div class="abch"><i class="abn">2</i><b>보강 예정</b><span>'+(plan.length+lone.length)+'</span><small class="abhint">보강이 끝나면 「완료」 체크 · 누르면 날짜 고치기</small></div>'+(plan.length?plan.map(function(x){return row(x,'plan')}).join(''):'')+lone.map(function(k){var m=S.makeups[k];return '<div class="abr plan" data-medit="'+k+'"><span class="mkd"><b>'+md(m.date)+'</b><small>'+esc([m.time,m.teacher].filter(Boolean).join(' · '))+'</small></span><div class="abw">'+(m.sid?emb(m.sid):'')+'<div><b>'+esc(m.name||sname(m.sid))+'</b><div class="sm">'+esc(m.note||'보강')+'</div></div></div><span class="org"></span><div class="aba"><label class="mkchk" data-stop><input type="checkbox" data-mdone="'+k+'"> 완료</label></div></div>'}).join('')+(plan.length||lone.length?'':'<div class="empty">잡힌 보강이 없어요</div>')+'</section>';
-  h+='<section class="abcol done"><div class="abch"><i class="abn">3</i><b>처리 끝</b><span>'+done.length+'</span><small class="abhint">보강 완료 · 보강 안 함</small></div>'+(done.length?done.slice(0,40).map(function(x){return row(x,'done')}).join('')+(done.length>40?'<div class="hint" style="padding:8px">최근 40건만 보여요</div>':''):'<div class="empty">아직 없어요</div>')+'</section>';
+  h+='<div class="absum a3"><div><span>오늘 결석</span><b>'+todayN+'</b></div><div><span>'+(sub.all?'전체':'최근 30일')+' 결석</span><b>'+list.length+'</b></div><div><span>이번 주 보강</span><b>'+planWeek+'</b></div></div>';
+  var card=function(x){var m=x.mk&&x.mk[1],nt=x.e.note;
+    return '<div class="abk1'+(m?(m.done?' dn':' pl'):'')+'">'+emb(x.s)+'<div class="i"><b>'+esc(sname(x.s))+'</b><small>'+esc(gradeAt(x.s,x.d)||'')+'</small><p>'+esc(nb(x.e.cn)||clsNameAt(x.c,x.d))+(nt?' · <em>'+esc(nt)+'</em>':'')+'</p></div>'+
+      (m?(m.done?'<button type="button" class="mkp g" data-mundo="'+x.mk[0]+'" title="누르면 완료를 취소해요">✓ '+(m.date?md(m.date).replace(/\(.\)/,'')+' ':'')+'보강 완료</button>':'<button type="button" class="mkp b" data-medit="'+x.mk[0]+'" title="누르면 보강 날짜를 고쳐요">'+md(m.date)+(m.time?' '+esc(m.time):'')+' 보강</button>'):'<button type="button" class="mkp n" data-mk="'+esc(x.key)+'">보강 잡기</button>')+
+      '<button type="button" class="abxx" data-abx="'+esc(x.key)+(m?'|'+x.mk[0]:'')+'" title="잘못 넣은 결석을 지워요" aria-label="결석 취소">×</button></div>'};
+  h+='<div class="abcols two"><section class="abcol need"><div class="abch"><b>🙅 결석자 명단</b><span>'+list.length+'</span><small class="abhint">보강이 필요한 학생만 「보강 잡기」를 누르세요. 안 누르면 보강 없이 끝나요.</small></div>';
+  var lim=sub.abn||80,cur='',sh=list.slice(0,lim),cntD={};list.forEach(function(x){cntD[x.d]=(cntD[x.d]||0)+1});
+  if(!list.length)h+='<div class="empty">결석한 학생이 없어요 👍</div>';
+  sh.forEach(function(x){if(x.d!==cur){if(cur)h+='</div>';cur=x.d;h+='<div class="abdh'+(x.d===t?' tod':'')+'"><b>'+md(x.d)+'</b>'+(x.d===t?'<i>오늘</i>':x.d>t?'<i class="f">예정</i>':'')+'<span>'+cntD[x.d]+'명</span></div><div class="abg">'}h+=card(x)});
+  if(sh.length)h+='</div>';if(list.length>lim)h+='<button type="button" class="kb-m" id="abmore">'+(list.length-lim)+'명 더 보기</button>';h+='</section>';
+  var P=plan.map(function(x){return {k:x.mk[0],m:x.mk[1],s:x.s,sm:md(x.d)+' 결석 · '+(nb(x.e.cn)||clsNameAt(x.c,x.d))}}).concat(lone.map(function(k){var m=S.makeups[k];return {k:k,m:m,s:m.sid,nm:m.name,sm:m.note||'보강'}})).sort(function(a,b){return (a.m.date+(a.m.time||'')).localeCompare(b.m.date+(b.m.time||''))});
+  h+='<section class="abcol plan" id="abc-plan"><div class="abch"><b>📅 보강 일정</b><span>'+P.length+'</span><small class="abhint">'+(dueMk?'<strong class="due">오늘까지 할 보강 '+dueMk+'건</strong> · ':'')+'끝나면 「완료」 체크 · 누르면 날짜 고치기</small></div>'+(P.length?P.map(function(p){return '<div class="abr plan'+(p.m.date<=t?' due':'')+'" data-medit="'+p.k+'"><span class="mkd"><b>'+md(p.m.date)+'</b><small>'+esc([p.m.time,p.m.teacher].filter(Boolean).join(' · '))+'</small></span><div class="abw">'+(p.s?emb(p.s):'')+'<div><b>'+esc(p.nm||sname(p.s))+'</b><div class="sm">'+esc(p.sm)+'</div></div></div><div class="aba"><label class="mkchk" data-stop><input type="checkbox" data-mdone="'+p.k+'"> 완료</label></div></div>'}).join(''):'<div class="empty">잡힌 보강이 없어요</div>')+'</section>';
   return h+'</div>'};
 after.absent=function(){$$('[data-abgo]').forEach(function(b){b.onclick=function(){var el=$('#abc-'+b.dataset.abgo);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1400)}}});$$('[data-abt]').forEach(function(b){b.onclick=function(){sub.abt=b.dataset.abt;render()}});$$('[data-aw]').forEach(function(b){b.onclick=function(){sub.all=b.dataset.aw==='1';render()}});$$('[data-abac]').forEach(function(b){b.onclick=function(){sub.abac=b.dataset.abac;render()}});
-  $('#mknew').onclick=function(){mkDlg(null,{})};$('#abnew').onclick=absDlg;
+  $('#mknew').onclick=function(){mkDlg(null,{})};$('#abnew').onclick=absDlg;if($('#abmore'))$('#abmore').onclick=function(){sub.abn=(sub.abn||80)+120;render()};
   $$('[data-abx]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var p=b.dataset.abx.split('|');if(!confirmDel(sname(p[2])+' '+md(p[0])+' 결석을 취소할까요?'+(p[3]?' 잡아 둔 보강도 같이 지워져요.':'')))return;attSet(p[0],p[1],p[2],{s:'',note:'',noMakeup:false});if(p[3]&&S.makeups[p[3]]){remove('makeups',p[3]);delete S.makeups[p[3]]}toast('결석을 취소했어요');render()}});
   $$('[data-mk]').forEach(function(b){b.onclick=function(){var p=b.dataset.mk.split('|');mkDlg(null,{from:b.dataset.mk,sid:p[2],note:(cls(p[1])||{}).name+' '+md(p[0])+' 결석 보강'})}});
   $$('[data-skip]').forEach(function(b){b.onclick=function(){var p=b.dataset.skip.split('|');attSet(p[0],p[1],p[2],{noMakeup:true});render()}});
@@ -3149,6 +3150,7 @@ async function aiAtt(t){var inp=$('#aitext'),txt=inp.value.trim(),msg=$('#aimsg'
   finally{var b=$('#aigo');if(b)b.disabled=false}}
 
 /* ---------- 보강 ---------- */
+function mkOpen(){return Object.keys(S.makeups).filter(function(k){return !S.makeups[k].done&&S.makeups[k].date>=addDays(today(),-30)}).length}
 function needMakeup(){var out=[],done={};Object.keys(S.makeups).forEach(function(k){var m=S.makeups[k];if(m.from)done[m.from]=1});
   var lim=addDays(today(),-30),td0=today();Object.keys(S.att).sort().forEach(function(d){if(d<lim)return;var E=S.att[d].entries||{};Object.keys(E).forEach(function(c){Object.keys(E[c]).forEach(function(s){var e=E[c][s];var key=d+'|'+c+'|'+s;var nt=false;try{nt=d<td0&&!!ARC.att[d].entries[c][s]&&!((((((RAW.att||{})[d]||{}).entries||{})[c]||{})[s]||{}).s||(((((RAW.att||{})[d]||{}).entries||{})[c]||{})[s]||{}).noMakeup!=null)}catch(x){}if(e.s==='결석'&&!done[key]&&!e.noMakeup&&!nt&&stu(s))out.push({key:key,date:d,cid:c,sid:s,note:e.note})})})});return out}
 V.makeup=function(){var nm=needMakeup(),t=today();
@@ -3166,7 +3168,8 @@ after.makeup=function(){$('#mkall').onchange=function(){sub.all=this.checked;ren
   $$('[data-medit]').forEach(function(b){b.onclick=function(){mkDlg(b.dataset.medit,S.makeups[b.dataset.medit])}})};
 function stuOptions(sel){return active().sort(byName).map(function(s){return '<option value="'+s+'"'+(s===sel?' selected':'')+'>'+esc(sname(s))+' ('+esc(stu(s).grade||'-')+')</option>'}).join('')}
 function mkTn(sid,cid){if(cid&&!(S.classes[cid]&&(!S.classes[cid].yr||+S.classes[cid].yr===CY())))cid='';var c=cid||classesOf(sid).filter(function(c){var C=cls(c)||{};return !C.clinic&&!C.auto&&!C.link})[0];return c?clsTn(c):''}
-function mkDlg(id,m){var nd=m.date||addDays(today(),((6-new Date().getDay())+7)%7||7),sel=m.sid||'',dt=m.teacher||mkTn(sel,m.from?m.from.split('|')[1]:'')||ME;
+function nextOpen(){var d=addDays(today(),1),n=0;while(!openDay(d)&&n++<40)d=addDays(d,1);return d}
+function mkDlg(id,m){var nd=m.date||nextOpen(),sel=m.sid||'',dt=m.teacher||mkTn(sel,m.from?m.from.split('|')[1]:'')||ME;
   modal('<h2>'+(id?'보강 고치기':'보강 잡기')+'</h2><label>학생</label><div class="mksel" id="mksel"></div><div class="mksrch" id="mkbox"><input class="in" id="mkq" placeholder="이름을 입력해 찾아요" autocomplete="off"><div class="mkres" id="mkres"></div></div><div class="f2"><div><label>날짜</label><input type="date" class="in" id="mkd" value="'+nd+'"></div><div><label>담당</label><select class="in" id="mkte">'+staff().map(function(t){return '<option'+(dt===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div></div>',
    [id?['삭제','del',function(){remove('makeups',id);delete S.makeups[id];render();return true}]:null,['취소'],['저장','pri',function(){if(!sel){toast('학생을 골라 주세요');$('#mkq').focus();return false}
      var o=Object.assign({},m,{sid:sel,name:'',date:$('#mkd').value,teacher:$('#mkte').value,note:m.note||'',from:m.from||'',done:!!m.done,by:ME||''});var k=id||nid();S.makeups[k]=o;save('makeups',k,o);render();return true}]]);
@@ -4529,7 +4532,7 @@ V.overview=function(){var c=ovCtx(),A=c.A,t=c.t,f=c.f,act=c.act,bx=act.filter(is
    '<div class="kpi"><span>이번 달 신규 · 퇴원</span><div class="kio"><div><i>신규</i><b style="color:var(--ok)">+'+cur.i+'</b><small>명</small></div><div><i>퇴원</i><b style="color:var(--bad)">−'+cur.o+'</b><small>명</small></div></div><em class="sub">'+(+c.m.slice(5))+'월 등원일·퇴원일 기준</em></div>'+
    '<div class="kpi"><span>예상 월 원비</span><b>'+rev.toLocaleString()+'</b><small>만원</small><em class="sub">'+(vMiss?'베다 원비는 설정에서 넣어 주세요':'재원생 × 원비')+'</em></div>'+
    '<div class="kpi"><span>최근 7일 출석률</span><b>'+(tot?Math.round(okn/tot*100)+'%':'—')+'</b><em class="sub">'+(tot?'입력 없는 수업일은 출석으로 세요':'출결이 쌓이면 보여요')+'</em></div>'+
-   '<div class="kpi"><span>처리 대기</span><b>'+(needMakeup().length+bookReq().length)+'</b><small>건</small><em class="sub">보강 '+needMakeup().length+' · 교재 주문 '+bookReq().length+'</em></div></div>';
+   '<div class="kpi"><span>처리 대기</span><b>'+(mkOpen()+bookReq().length)+'</b><small>건</small><em class="sub">잡힌 보강 '+mkOpen()+' · 교재 주문 '+bookReq().length+'</em></div></div>';
   var rows=[];if(A!=='베다')teachers().forEach(function(tn,i){var cs=Object.keys(S.classes).filter(function(k){var C=cls(k);return (C.academy||'블랙엑스')!=='베다'&&mainTeacher(k)===i&&!C.link&&!C.clinic}),ss=studentsOfTeacher(i).filter(isBX);if(cs.length||ss.length)rows.push(['블랙엑스',tn,cs.length,ss.length,ss.reduce(function(a,s){var p=feeParts(s);return a+(tn==='과학'?p.s:p.m)},0),tcN(tn)])});
   if(A!=='블랙엑스'){var vg=vedaGroups();Object.keys(vg).sort().forEach(function(tn){var u={};vg[tn].forEach(function(k){roster(k).forEach(function(s){u[s]=1})});var ss=Object.keys(u);rows.push(['베다',tn,vg[tn].length,ss.length,ss.reduce(function(a,s){return a+feeOf(s)},0),tcN(tn)])})}
   var mx=Math.max.apply(null,rows.map(function(r){return r[3]}).concat([1]));
@@ -4638,5 +4641,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798108267"></script>
+<script src="shim.js?v=1798108465"></script>
 </body></html>
