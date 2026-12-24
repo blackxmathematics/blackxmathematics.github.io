@@ -2411,6 +2411,8 @@ html.dark .kb-c,html.dark .kb-c.c1,html.dark .kb-c.c2{background:#2a2826}html.da
 
 #abc,#hc,#coc{max-width:280px;text-overflow:ellipsis}.bk-hint .rn{color:#6b4f12;font-weight:600}html.dark .bk-hint .rn{color:#e2c27a}
 
+.sd-pr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.sd-pr>span{font-size:12.5px;color:var(--sub)}.sd-pr .seg2{display:inline-flex;background:#f3eee2;border-radius:9px;padding:3px}.sd-pr .seg2 button{border:0;background:none;font:700 12.5px/1 inherit;font-family:inherit;color:#8a7a5a;padding:7px 12px;border-radius:7px;cursor:pointer}.sd-pr .seg2 button.on{background:#fff;color:#6b4f12;box-shadow:0 1px 3px rgba(90,70,20,.18)}html.dark .sd-pr .seg2{background:#2a2826}html.dark .sd-pr .seg2 button.on{background:#46413a;color:#e2c27a}
+
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
 .sq-m{white-space:pre-wrap;font-size:13.5px;color:var(--sub);background:var(--bg,#faf8f4);border-radius:8px;padding:8px 10px;margin:6px 0}.sq-a{display:flex;gap:6px;margin-top:6px}
@@ -3218,7 +3220,7 @@ function sdRank(T,id){var v=Object.keys(T.scores||{}).map(function(k){return T.s
 function sdChart(sc){var pts=sc.slice(0,12).reverse();if(pts.length<2)return '';var W=560,H=120,vals=[];pts.forEach(function(x){var m=+x[1].max||100;vals.push(+x[1].scores[SDV.id]/m,testAvg(x[1])/m)});var lo=Math.max(0,Math.floor((Math.min.apply(null,vals)-.08)*10)/10),px=function(i){return 24+i*(W-48)/(pts.length-1)},py=function(v){return 18+(1-Math.max(0,Math.min(1,(v-lo)/(1-lo||1))))*(H-40)};
   var me=pts.map(function(x,i){return px(i)+','+py(+x[1].scores[SDV.id]/(+x[1].max||100))}).join(' '),av=pts.map(function(x,i){return px(i)+','+py(testAvg(x[1])/(+x[1].max||100))}).join(' ');
   return '<svg class="sd-ch" viewBox="0 0 '+W+' '+H+'"><line x1="0" x2="'+W+'" y1="'+py(1)+'" y2="'+py(1)+'"/><line x1="0" x2="'+W+'" y1="'+py(.5)+'" y2="'+py(.5)+'"/><polyline class="av" points="'+av+'"/><polyline class="me" points="'+me+'"/>'+pts.map(function(x,i){var v=+x[1].scores[SDV.id];return '<circle cx="'+px(i)+'" cy="'+py(v/(+x[1].max||100))+'" r="3.5"/><text x="'+px(i)+'" y="'+(py(v/(+x[1].max||100))-8)+'">'+v+'</text><text class="dt" x="'+px(i)+'" y="'+(H-4)+'">'+md(x[1].date).replace(/\(.\)/,'')+'</text>'}).join('')+'</svg><div class="sd-lg"><i class="me"></i>학생 <i class="av"></i>반 평균</div>'}
-var SDV={id:null,pg:'home'};
+var SDV={id:null,pg:'home'},SDP='all';
 function stuDetail(id,pg){var s=stu(id);if(!s)return;SDV={id:id,pg:pg||'home'};var D=sdData(id),cs=classesOf(id),all=D.all;
   var cnt={출석:0,지각:0,결석:0,조퇴:0},hw={'○':0,'△':0,'✕':0},tg={};all.forEach(function(x){if(x.e.s&&cnt[x.e.s]!=null)cnt[x.e.s]++;if(x.e.hw&&hw[x.e.hw]!=null)hw[x.e.hw]++;(x.e.good||[]).concat(x.e.bad||[]).forEach(function(t){tg[t]=(tg[t]||0)+1})});
   var tot=cnt.출석+cnt.지각+cnt.결석+cnt.조퇴,rate=tot?Math.round((cnt.출석+cnt.지각)/tot*100)+'':'—',avgSc=D.sc.length?Math.round(D.sc.slice(0,5).reduce(function(a,x){return a+(+x[1].scores[id])/(+x[1].max||100)*100},0)/Math.min(5,D.sc.length)):'—';
@@ -3228,11 +3230,15 @@ function stuDetail(id,pg){var s=stu(id);if(!s)return;SDV={id:id,pg:pg||'home'};v
   var lk=function(p,t,n){return '<button class="sd-lk" data-sdpg="'+p+'">'+t+(n!=null?' <small>'+n+'</small>':'')+' ›</button>'};
   var h=head,P=SDV.pg;
   if(P==='home'){
-    var info=[['학년',s.grade],['학교',s.school],['학원',s.academy],['상태',s.status||'재원'],['생일',s.birth?(+s.birth.slice(5,7))+'월 '+(+s.birth.slice(8))+'일':''],['등원 시작',s.start],['연락처',s.phone]].filter(function(x){return x[1]});
+    var info=[['🎓 학년',s.grade],['🏫 학교',s.school],['📚 학원',s.academy],['🌱 상태',s.status||'재원'],['🎂 생일',s.birth?(+s.birth.slice(5,7))+'월 '+(+s.birth.slice(8))+'일':''],['📅 등원 시작',s.start],['📞 연락처',s.phone]].filter(function(x){return x[1]});
     h+='<div class="sd-info">'+info.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>';
     if(s.memo)h+='<div class="sd-memo">'+esc(s.memo)+'</div>';
     h+='<div class="row" style="margin:10px 0">'+(cs.length?cs.map(function(c){var C=cls(c);return '<button class="pill tc '+tcOfCls(c)+'" data-sdcls="'+c+'">'+esc(C.name)+(C.yr?' · '+C.yr:'')+' · '+esc(slotTxt(c))+'</button>'}).join(''):'<span class="muted small">들어간 반이 없어요</span>')+'</div>';
-    h+='<div class="kpis sd-k">'+kpi('출석률',rate,tot?'%':'')+kpi('결석',cnt.결석,'회')+kpi('지각',cnt.지각,'회')+kpi('숙제 ✕',hw['✕'],'회')+kpi('최근 성적',avgSc,D.sc.length?'점':'')+'</div>';
+    var from=addDays(today(),-30),PL=SDP==='mon'?all.filter(function(x){return x.d>=from&&x.d<=today()}):all,pc={출석:0,지각:0,결석:0,조퇴:0},pw=0;
+    PL.forEach(function(x){if(x.e.s&&pc[x.e.s]!=null)pc[x.e.s]++;if(x.e.hw==='✕')pw++});
+    var pt=pc.출석+pc.지각+pc.결석+pc.조퇴,pr=pt?Math.round((pc.출석+pc.지각)/pt*100)+'':'—',f0=SDP==='mon'?from:(all.length?all[all.length-1].d:'');
+    h+='<div class="sd-pr"><div class="seg2"><button type="button" data-sdp="all" class="'+(SDP==='all'?'on':'')+'">전체 기간</button><button type="button" data-sdp="mon" class="'+(SDP==='mon'?'on':'')+'">최근 한 달</button></div><span>'+(f0?f0.replace(/-/g,'.')+' ~ 오늘 · 출결 '+pt+'회 기준':'아직 출결 기록이 없어요')+'</span></div>';
+    h+='<div class="kpis sd-k">'+kpi('출석률',pr,pt?'%':'')+kpi('결석',pc.결석,'회')+kpi('지각',pc.지각,'회')+kpi('숙제 ✕',pw,'회')+kpi('최근 성적',avgSc,D.sc.length?'점':'')+'</div>';
     h+='<div class="grid2"><div class="card sd-click" data-sdpg="scores"><div class="card-h">'+lk('scores','성적',D.sc.length)+'<span class="r">최근 5개 시험 평균 '+avgSc+'</span></div>'+(D.sc.length?(sdChart(D.sc)||'')+D.sc.slice(0,3).map(function(x){var T=x[1],v=+T.scores[id],a=testAvg(T),R=sdRank(T,id);return '<div class="sd-it"><span class="d">'+md(T.date)+'</span><span class="t">'+esc(T.title)+'</span><b class="'+(v>=a?'g':'r')+'">'+v+'</b><span class="muted small">'+(R.n>1?R.r+'/'+R.n+'등':'')+'</span></div>'}).join(''):'<div class="empty">성적 기록이 없어요</div>')+'</div>';
     h+='<div class="card sd-click" data-sdpg="obs"><div class="card-h">'+lk('obs','관찰',obs.length)+'<span class="r">수업 기록의 잘한 점·보완할 점</span></div>'+(Object.keys(tg).length?'<div class="row" style="margin-bottom:8px">'+Object.keys(tg).sort(function(a,b){return tg[b]-tg[a]}).slice(0,10).map(function(t){return '<span class="pill '+(GOOD.indexOf(t)>=0?'green':'red')+'">'+esc(t)+' '+tg[t]+'</span>'}).join('')+'</div>':'')+(obs.length?obs.slice(0,3).map(function(x){return sdObs(x,true)}).join(''):'<div class="empty">수업 기록에서 ✏️로 남긴 관찰이 여기 모여요</div>')+'</div></div>';
     h+='<div class="sd-3"><div class="card sd-click" data-sdpg="absent"><div class="card-h">'+lk('absent','결석 · 지각',abs.length)+'</div>'+(abs.length?abs.slice(0,3).map(sdAbs).join(''):'<div class="muted small sd-e">결석·지각 없음</div>')+'</div>';
@@ -3254,6 +3260,7 @@ function stuDetail(id,pg){var s=stu(id);if(!s)return;SDV={id:id,pg:pg||'home'};v
   else if(P==='awards'){h+=nav('상장',D.aw.length)+'<div class="card">'+(D.aw.length?D.aw.map(function(a2){return '<div class="sd-it"><span class="d">'+a2[0].slice(0,4)+'년 '+(+a2[0].slice(5))+'월</span><b class="o">'+esc(a2[1])+'</b><span class="muted small">'+esc(a2[2])+'</span></div>'}).join(''):'<div class="empty">상장 없음</div>')+'</div>'}
   modal(h,[['닫기']],'wide');var dl=$('#dlg');if(dl)dl.scrollTop=0;
   $('#sdedit').onclick=function(){closeModal();stuEdit(id)};
+  $$('[data-sdp]').forEach(function(b){b.onclick=function(){SDP=b.dataset.sdp;stuDetail(id,'home')}});
   $$('[data-sdpg]').forEach(function(b){b.onclick=function(e){e.stopPropagation();stuDetail(id,b.dataset.sdpg)}});
   $$('[data-sdcls]').forEach(function(b){b.onclick=function(){classDlg(b.dataset.sdcls)}})}
 function sdAbs(x){return '<div class="sd-it"><span class="d">'+md(x.d)+'</span><b class="'+({'결석':'r','지각':'y','조퇴':'g'}[x.e.s]||'')+'">'+esc(x.e.s)+'</b><span class="t">'+esc(x.e.note||'')+'</span><span class="muted small">'+esc((cls(x.c)||{}).name||'')+(x.e.by?' · '+esc(x.e.by):'')+'</span></div>'}
@@ -4555,5 +4562,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798105224"></script>
+<script src="shim.js?v=1798105362"></script>
 </body></html>
