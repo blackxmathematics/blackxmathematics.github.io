@@ -2366,6 +2366,18 @@ table.fgt .pm{font-style:normal;font-size:9.5px;font-weight:700;margin-left:3px;
 table.fgt td u{position:absolute;left:3px;top:1px;text-decoration:none;font-size:8.5px;font-weight:800;color:#3b7d8c}
 table.fgt tfoot td{font-weight:800;background:#f7f4ee;position:sticky;bottom:0}table.fgt tfoot td.fmo{background:#f7f4ee}
 select.fam{font:700 12px/1.2 inherit;font-family:inherit;border:1px solid #d9cdb5;border-radius:7px;padding:3px 6px;background:#fff;color:#7a5a1c;cursor:pointer;max-width:140px}select.fam.none{border-color:#e9b9b2;color:#c0392b;background:#fdf6f4}select.fam.auto{border-style:dashed}
+/* 검은 버튼·배경 없애기 */
+html:not(.dark) .seg button.on,html:not(.dark) .tabs2 button.on,html:not(.dark) .scmonths button.on,html:not(.dark) .btn.ttedit.on,html:not(.dark) .co-ms button.on,html:not(.dark) .mycls button.on,html:not(.dark) .owp button.on,html:not(.dark) .bk-steps span.on,html:not(.dark) .bk-fil button.on,html:not(.dark) .bk-pick button.on,html:not(.dark) .st-gr button.on,html:not(.dark) .fee-grs button.on,html:not(.dark) .seg2 button.on{background:#f6e7bf!important;color:#6b4f12!important;border-color:#dcbc6c!important;box-shadow:none!important}
+html:not(.dark) .seg button.on span,html:not(.dark) .tabs2 button.on span,html:not(.dark) .scmonths button.on span,html:not(.dark) .btn.ttedit.on span,html:not(.dark) .co-ms button.on span,html:not(.dark) .mycls button.on span,html:not(.dark) .owp button.on span,html:not(.dark) .bk-steps span.on span,html:not(.dark) .bk-fil button.on span,html:not(.dark) .bk-pick button.on span,html:not(.dark) .st-gr button.on span,html:not(.dark) .fee-grs button.on span,html:not(.dark) .seg2 button.on span{color:#9a7424!important}
+html:not(.dark) .btn.pri,html:not(.dark) .vxg-dk{background:#c9a14a!important;border-color:#c9a14a!important;color:#fff!important}html:not(.dark) .btn.pri:hover,html:not(.dark) .vxg-dk:hover{background:#b8913a!important;border-color:#b8913a!important}
+html:not(.dark) .toast,html:not(.dark) #prevbar{background:#fffaf0!important;color:#3a2f1e!important;border:1px solid #e6cf95!important;box-shadow:0 8px 24px rgba(120,90,30,.18)!important}
+html:not(.dark) .toast *{color:inherit}html:not(.dark) #prevbar select{background:#fff!important;color:#3a2f1e!important}html:not(.dark) #prevbar button{background:#c9a14a!important;color:#fff!important;border:0!important}
+html:not(.dark) table.sct tr.sec td,html:not(.dark) table.fxt tr.fsec td{background:#f6ecd4!important;color:#3a2f1e!important}html:not(.dark) table.sct tr.sec td b,html:not(.dark) table.fxt tr.fsec b{color:#8a6420!important}
+html:not(.dark) .brand .mk,html:not(.dark) .abch .abn,html:not(.dark) .vxg-tag,html:not(.dark) .hs .go{background:#f6e7bf!important;color:#8a6420!important}
+html:not(.dark) .hs:hover::before{background:#c9a14a!important}
+html:not(.dark) .cal-d.now .dn,html:not(.dark) .co-cd.now .dn,html:not(.dark) .mcal .md.now b,html:not(.dark) .mcal .md.now:hover b{background:#c9a14a!important;color:#fff!important}html:not(.dark) .mcal .md.now{background:#fff8e6!important}
+html:not(.dark) .backpill:hover,html:not(.dark) .backbtn:hover{background:#f6e7bf!important;color:#6b4f12!important;border-color:#dcbc6c!important}
+html:not(.dark) .saved,html:not(.dark) .stb.adm{background:#f6ecd4!important;color:#6b4f12!important}
 .fe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fe-b{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fe-b[hidden]{display:none}.fe-h{font-weight:800;font-size:13.5px;margin-bottom:6px}
 .fe-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fe-r .in.sm{width:auto;flex:1;min-width:110px;padding:7px 10px;font-size:13.5px}.fe-r .fe-d{flex:0 0 150px}
 .seg2{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg2 button{border:0;background:#fff;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--sub);font-family:inherit}.seg2 button.on{background:#2b241c;color:#fff}
@@ -4294,5 +4306,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798100537"></script>
+<script src="shim.js?v=1798101181"></script>
 </body></html>
