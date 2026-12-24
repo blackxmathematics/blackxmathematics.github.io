@@ -163,8 +163,9 @@ footer .fr{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;al
 
 .btn{background:#c9a14a!important;border-color:#c9a14a!important;color:#fff!important}.btn:hover{background:#b8913a!important}.chips input:checked+span{background:#f6e7bf!important;color:#6b4f12!important;border-color:#dcbc6c!important}.notice{background:#f6ecd4!important;color:#5a431a!important}.btn.ghost{background:transparent!important;color:#6b4f12!important;border-color:#dcbc6c!important}
 .ac.b{background:linear-gradient(140deg,#d2ab55,#a8822f)!important}.ac.b h3,.ac.b h2,.ac.b p,.ac.b span,.ac.b b{color:#fff!important;border-color:rgba(255,255,255,.6)!important}.bnote{background:linear-gradient(90deg,#fbf1d9,#f6e7bf)!important;color:#4a3712!important;border:1px solid #e6cf95}.bn-ic{background:#c9a14a!important;color:#fff!important}
-</style>
-</head>
+
+.ct{padding:0 0 16px;border-bottom:1px solid var(--line)}.ct-n{display:block;font-size:17px}.ct p{margin:3px 0 0}.ct-l{display:flex;gap:16px;flex-wrap:wrap}.ct-l a{color:#8a6420;font-weight:700}
+</style></head>
 <body>
 <div class="notice" id="notice"></div>
 <header id="hd"><div class="wrap hd">
@@ -249,12 +250,11 @@ footer .fr{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;al
     </form>
     <div class="card rv" id="map"><h3 style="margin-bottom:18px">오시는 길 · 연락처</h3>
       <div class="info" id="info">
-        <div class="ir"><i>📍</i><div><b>주소</b><span id="iaddr" class="pend">청주시 흥덕구 송절동</span></div></div>
-        <div class="ir" id="rphone"><i>📞</i><div><b>전화</b><span id="iphone" class="pend">준비 중</span></div></div>
-        <div class="ir" id="rhours"><i>🕒</i><div><b>전화상담 가능 시간</b><span id="ihours" class="pend">준비 중</span></div></div>
+        <div class="ct"><b class="ct-n">고려대학교 ICE 베다수학과학학원</b><p id="adv">충북 청주시 흥덕구 송화로 178, 3층</p><p class="ct-l"><a id="phv" href="tel:0432722777">📞 043-272-2777</a><a id="mpv" href="https://map.naver.com/p/search/%EB%B2%A0%EB%8B%A4%EC%88%98%ED%95%99%EA%B3%BC%ED%95%99%ED%95%99%EC%9B%90%20%EC%86%A1%ED%99%94%EB%A1%9C%20178" target="_blank" rel="noopener">📍 지도 보기</a></p></div>
+        <div class="ct"><b class="ct-n">블랙엑스프리미엄수학학원</b><p id="adb">충북 청주시 흥덕구 송화로 176, 2층</p><p class="ct-l"><a id="phb" href="tel:0437158209">📞 043-715-8209</a><a id="mpb" href="https://map.naver.com/p/search/%EB%B8%94%EB%9E%99%EC%97%91%EC%8A%A4%20%EC%88%98%ED%95%99%ED%95%99%EC%9B%90%20%EC%86%A1%ED%99%94%EB%A1%9C%20176" target="_blank" rel="noopener">📍 지도 보기</a></p></div>
+        <div class="ir" id="rhours"><i>🕒</i><div><b>전화상담 가능 시간</b><span id="ihours">평일 오후 2시 ~ 10시</span></div></div>
         <div class="ir"><i>📝</i><div><b>블로그</b><span><a href="https://blog.naver.com/blackxmath" target="_blank" rel="noopener">blog.naver.com/blackxmath</a></span></div></div>
       </div>
-      <a class="btn ghost" id="imap" href="https://map.naver.com/p/search/%EB%B8%94%EB%9E%99%EC%97%91%EC%8A%A4%EC%88%98%ED%95%99%ED%95%99%EC%9B%90" target="_blank" rel="noopener" style="margin-top:22px">네이버 지도에서 보기 ↗</a>
     </div>
   </div>
 </div></section>
@@ -280,11 +280,8 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es
 document.querySelectorAll('.rv').forEach(function(el,i){if(io)io.observe(el);else el.classList.add('shown')});
 /* 학원 정보 (관리 페이지에서 고침) */
 fs.doc('public/site').get().then(function(d){if(!d.exists)return;var s=d.data();
-  function put(id,v,row){var el=$(id);if(v){el.textContent=v;el.classList.remove('pend')}else if(row)$(row).style.display='none'}
-  put('#iaddr',s.address);
-  if(s.phone){$('#iphone').innerHTML='<a href="tel:'+s.phone.replace(/[^0-9+]/g,'')+'">'+s.phone.replace(/[<>&]/g,'')+'</a>';$('#iphone').classList.remove('pend')}else $('#rphone').style.display='none';
-  put('#ihours',s.hours,'#rhours');
-  if(s.address)$('#imap').href='https://map.naver.com/p/search/'+encodeURIComponent(s.address);
+  ['v','b'].forEach(function(k){var a=s['addr_'+k],p=s['phone_'+k];if(a)$('#ad'+k).textContent=a;if(p){$('#ph'+k).textContent='📞 '+p;$('#ph'+k).href='tel:'+p.replace(/[^0-9+]/g,'')}});
+  if(s.hours)$('#ihours').textContent=s.hours;
   if(s.notice){$('#notice').textContent=s.notice;$('#notice').classList.add('on')}
 }).catch(function(){});
 /* 상담 신청 */
