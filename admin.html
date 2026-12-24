@@ -4243,7 +4243,7 @@ V.site=function(){if(!SITE.ld){siteLoad();return '<div class="card"><div class="
   var h='<div class="toolbar"><div class="tabs2">'+T.map(function(t){return '<button data-stab="'+t[0]+'" class="'+(SITE.tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><span class="sp"></span><a class="btn sm" href="./" target="_blank">홈페이지 열기 ↗</a><a class="btn sm" href="login" target="_blank">로그인 페이지 ↗</a><button class="btn sm" id="sreload">새로고침</button></div>';
   if(SITE.tab==='inq'){
     if(!SITE.inq.length)return h+'<div class="card"><div class="empty">아직 들어온 상담 신청이 없어요</div></div>';
-    return h+'<div class="card"><div class="sinq">'+SITE.inq.map(function(x){var d=x.t?new Date(x.t):null;return '<div class="sq'+(x.status==='done'?' done':'')+'"><div class="sq-h"><b>'+esc(x.name)+'</b><span class="pill">'+esc(x.grade||'')+'</span>'+(x.subj||[]).map(function(s){return '<span class="pill">'+esc(s)+'</span>'}).join('')+'<span class="pill '+(x.acad==='베다'?'red':'gold')+'">'+esc(x.acad||'')+'</span><span class="sp"></span><span class="muted small">'+(d?(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'')+'</span></div><div class="sq-p"><a href="tel:'+esc(String(x.phone||'').replace(/[^0-9]/g,''))+'">'+esc(x.phone)+'</a></div>'+(x.msg?'<div class="sq-m">'+esc(x.msg)+'</div>':'')+'<div class="sq-a"><button class="btn sm'+(x.status==='done'?'':' pri')+'" data-qdone="'+x.id+'">'+(x.status==='done'?'↩ 다시 확인할 것으로':'연락 완료')+'</button><button class="btn sm" data-qdel="'+x.id+'">지우기</button></div></div>'}).join('')+'</div></div><div class="hint">상담이 끝나면 지워 주세요. 홈페이지에 개인정보는 상담 뒤 정리한다고 안내돼 있어요.</div>'}
+    return h+'<div class="card"><div class="sinq">'+SITE.inq.map(function(x){var d=x.t?new Date(x.t):null;return '<div class="sq'+(x.status==='done'?' done':'')+'"><div class="sq-h"><b>'+esc(x.name)+'</b><span class="pill">'+esc(x.grade||'')+'</span>'+(x.subj||[]).map(function(s){return '<span class="pill">'+esc(s)+'</span>'}).join('')+'<span class="sp"></span><span class="muted small">'+(d?(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'')+'</span></div><div class="sq-p"><a href="tel:'+esc(String(x.phone||'').replace(/[^0-9]/g,''))+'">'+esc(x.phone)+'</a></div>'+(x.msg?'<div class="sq-m">'+esc(x.msg)+'</div>':'')+'<div class="sq-a"><button class="btn sm'+(x.status==='done'?'':' pri')+'" data-qdone="'+x.id+'">'+(x.status==='done'?'↩ 다시 확인할 것으로':'연락 완료')+'</button><button class="btn sm" data-qdel="'+x.id+'">지우기</button></div></div>'}).join('')+'</div></div><div class="hint">상담이 끝나면 지워 주세요. 홈페이지에 개인정보는 상담 뒤 정리한다고 안내돼 있어요.</div>'}
   if(SITE.tab==='lec'){
     var E=SITE.edit,TG=siteTargets();
     var books={};SITE.lec.forEach(function(l){if(l.book)books[l.book]=1});['AURUM 중1-1','AURUM 중2-1','AURUM 중3-1','DARUM 중1-1','IRUM 중1-1'].forEach(function(b){books[b]=1});
@@ -4638,5 +4638,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798108106"></script>
+<script src="shim.js?v=1798108267"></script>
 </body></html>
