@@ -2306,6 +2306,22 @@ html.dark .ab-now{background:#2f2826;border-color:#5a3a34}html.dark .ab-do{backg
 html.dark .st-sum>div,html.dark .st-gr button{background:#2a2826;border-color:#3a3631}html.dark .st-sum b{color:#ecebe8}
 @media(max-width:820px){.st-sum{grid-template-columns:1fr 1fr}.st-tot{grid-column:1/-1}}
 
+.hcover .hcv-t{display:flex!important;align-items:center;gap:26px}
+.hcv-w{background:rgba(255,255,255,.78);border:1px solid rgba(184,145,58,.28);border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px);text-align:left;min-width:190px;max-width:260px}
+.hcv-w .hw-a{display:flex;align-items:center;gap:8px}.hcv-w .hw-i{font-size:26px;line-height:1}.hcv-w .hw-t{font-family:Outfit,sans-serif;font-size:30px;font-weight:300;color:#1c1a16;line-height:1}
+.hcv-w .hw-s{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:#3a342a;line-height:1.25}.hcv-w .hw-s small{font-size:11px;font-weight:500;color:#8a8275}
+.hcv-w .hw-r{display:flex;gap:10px;margin-top:6px;font-size:12px;font-weight:700;color:#3a342a}.hcv-w .hw-r i{font-style:normal;font-weight:500;color:#8a8275;margin-right:3px;font-size:11px}
+.hcv-w .hw-tip{margin-top:6px;font-size:11.5px;font-weight:700;color:#2f5fa7;line-height:1.35}
+html.dark .hcv-w{background:rgba(40,42,46,.8);border-color:#4a4d52}html.dark .hcv-w .hw-t,html.dark .hcv-w .hw-s,html.dark .hcv-w .hw-r{color:#e4e5e8}
+@media(max-width:820px) and (hover:none){.hcv-w{display:none}}
+.hboard .hbd-l,.hbd-stack .hbd-l{max-height:none!important;overflow:visible!important}
+
+.hcover .hcv-t .hcv-w span,.hcover .hcv-t .hcv-w i,.hcover .hcv-t .hcv-w small{opacity:1!important;letter-spacing:0!important}
+.hcover .hcv-t .hcv-w .hw-i{font-size:28px!important}.hcover .hcv-t .hcv-w .hw-t{font-size:34px!important;font-weight:300!important;color:#1c1a16!important;font-family:Outfit,sans-serif!important}
+.hcover .hcv-t .hcv-w .hw-s{font-size:14px!important;color:#3a342a!important}.hcover .hcv-t .hcv-w .hw-s small{font-size:11.5px!important;color:#8a8275!important}
+.hcover .hcv-t .hcv-w .hw-r span{font-size:12.5px!important;color:#3a342a!important;font-weight:700!important}.hcover .hcv-t .hcv-w .hw-r i{font-size:11.5px!important;color:#8a8275!important}
+html.dark .hcover .hcv-t .hcv-w .hw-t,html.dark .hcover .hcv-t .hcv-w .hw-s,html.dark .hcover .hcv-t .hcv-w .hw-r span{color:#e4e5e8!important}
+
 .sinq{display:grid;gap:10px}.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sq.done{opacity:.55}
 .sq-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sq-h b{font-size:15px;margin-right:4px}.sq-p{margin:4px 0;font-weight:600}.sq-p a{color:inherit}
 .sq-m{white-space:pre-wrap;font-size:13.5px;color:var(--sub);background:var(--bg,#faf8f4);border-radius:8px;padding:8px 10px;margin:6px 0}.sq-a{display:flex;gap:6px;margin-top:6px}
@@ -3520,6 +3536,9 @@ function wxHtml(){var w=(window.__wx&&window.__wx.date===today())?window.__wx:(S
   return '<div class="wx"><div class="wx-m"><span class="wx-i">'+wxIcon(w.sky,h)+'</span><span class="wx-t">'+Math.round(+w.temp)+'°</span><span class="wx-s">'+esc(w.sky||'')+'</span>'+
     '<span class="wx-r">'+(w.min!=null?'<i>최저</i>'+Math.round(+w.min)+'° ':'')+(w.max!=null?'<i>최고</i>'+Math.round(+w.max)+'° ':'')+(w.pop!=null?'<i>강수</i>'+(+w.pop)+'%':'')+'</span>'+
     '<span class="wx-u">'+esc(w.place||'청주')+' · '+esc(w.at||'')+' 기준</span></div>'+(tp?'<div class="wx-tip '+tp[0]+'">'+esc(tp[1])+'</div>':'')+'</div>'}
+function wxMini(){var w=(S.meta||{}).weather;if(!w||w.date!==today()||w.temp==null)return '';var h=new Date().getHours(),tp=wxTip(w);
+  return '<div class="hcv-w"><div class="hw-a"><span class="hw-i">'+wxIcon(w.sky,h)+'</span><span class="hw-t">'+Math.round(+w.temp)+'°</span><span class="hw-s">'+esc(w.sky||'')+'<small>'+esc(w.place||'청주')+'</small></span></div>'+
+    '<div class="hw-r">'+(w.min!=null?'<span><i>최저</i>'+Math.round(+w.min)+'°</span>':'')+(w.max!=null?'<span><i>최고</i>'+Math.round(+w.max)+'°</span>':'')+(w.pop!=null?'<span><i>강수</i>'+(+w.pop)+'%</span>':'')+'</div>'+(tp?'<div class="hw-tip '+tp[0]+'">'+esc(tp[1])+'</div>':'')+'</div>'}
 function heroHtml(){var c=clockTxt(),t=today(),d=parse(t),y=d.getFullYear(),mo=d.getMonth(),first=new Date(y,mo,1).getDay(),nd=new Date(y,mo+1,0).getDate();
   var evs=evKeys().map(function(k){return S.events[k]});
   var g='';for(var i=0;i<first;i++)g+='<span class="mx"></span>';
@@ -3527,11 +3546,11 @@ function heroHtml(){var c=clockTxt(),t=today(),d=parse(t),y=d.getFullYear(),mo=d
     g+='<button class="md'+(ds===t?' now':'')+(ds<t?' past':'')+(dw===0?' sun':dw===6?' sat':'')+(holi(ds)?' holi':'')+'" data-mday="'+ds+'"'+(holi(ds)?' title="'+esc(holi(ds))+'"':'')+'><b>'+dd+(holi(ds)?'<i class="hl-m">'+esc(holi(ds))+'</i>':'')+'</b><span class="ml">'+es.slice(0,2).map(function(e){return '<em class="'+evClass(e.kind,e)+'">'+esc(e.title)+'</em>'}).join('')+(es.length>2?'<em class="more">+'+(es.length-2)+'</em>':'')+'</span><span class="mdots">'+es.slice(0,3).map(function(e){return '<u class="'+evClass(e.kind,e)+'"></u>'}).join('')+'</span></button>'}
   var hi=greetHtml();
   var sym=['∑','π','√','∫','∞','x²','÷','≠','θ','Δ','±','%','∠','f(x)','√2','=','×','≤'],pat='';for(var r=0;r<5;r++)for(var q=0;q<18;q++){var sy=sym[(r*7+q*3)%sym.length];pat+='<text x="'+(q*80+(r%2?40:0))+'" y="'+(r*48+34)+'">'+sy+'</text>'}
-  var cover='<div class="hcover"><div class="hcv-t"><div class="hcv-d">'+(mo+1)+'월 '+d.getDate()+'일 <i id="hdate">'+WK[d.getDay()]+'요일</i></div><div class="hcv-c"><span class="hap2" id="hap">'+c.ap+'</span><span id="htime">'+c.time+'</span><span class="sec" id="hsec">'+c.sec+'</span></div></div></div><div class="hicon"><div class="vxm hvx"><span class="v">V</span><span class="x">X</span></div></div>';
+  var cover='<div class="hcover"><div class="hcv-t">'+wxMini()+'<div class="hcv-k"><div class="hcv-d">'+(mo+1)+'월 '+d.getDate()+'일 <i id="hdate">'+WK[d.getDay()]+'요일</i></div><div class="hcv-c"><span class="hap2" id="hap">'+c.ap+'</span><span id="htime">'+c.time+'</span><span class="sec" id="hsec">'+c.sec+'</span></div></div></div></div><div class="hicon"><div class="vxm hvx"><span class="v">V</span><span class="x">X</span></div></div>';
   var AE=(S.att[t]||{}).entries||{},ab=[];Object.keys(AE).forEach(function(c){Object.keys(AE[c]).forEach(function(s){var e=AE[c][s];if(e&&e.s==='결석'&&stu(s))ab.push([c,s,e])})});ab.sort(function(a,b){return stuCmp(a[1],b[1])});
   var abH='<div class="hab"><div class="hab-h"><button class="hlk" data-go="absent"><em class="hem">🙅</em>오늘 결석 <i>›</i></button><span class="n">'+(ab.length?ab.length+'명':'')+'</span><button class="hab-go" data-go="absent">보강 잡기 ›</button></div><div class="hab-l">'+(ab.length?ab.map(function(a){return '<div class="habi">'+emb(a[1])+'<b>'+esc(sname(a[1]))+'</b><span class="gr">'+esc(stu(a[1]).grade||'')+'</span><small>'+esc((cls(a[0])||{}).name||'')+'</small></div>'}).join(''):'<div class="hab-e">오늘 결석자가 없어요 👏</div>')+'</div></div>';
   return cover+'<div class="mhi"><div class="mhi-g">'+hi+'<div class="hnow m">'+nowTxt()+'</div></div>'+(ME?'<div class="hmemo mhi-m"><div class="hmh">MEMO</div><textarea id="hmemo" spellcheck="false" placeholder="메모를 적어 두세요"></textarea></div>':'')+'</div><div class="hsect"><i>📋</i><b>오늘 한눈에</b><small>결석 · 공지 · 할 일 · 다가오는 일정</small></div><section class="hero"><div class="hclock"><div class="hclk">'+abH+'</div><div class="hi">'+hi+'</div><div class="hbot">'+todayBox(t,evs)+'<div class="hnow d">'+nowTxt()+'</div></div></div>'+
-    '<div class="mcal hbd-wrap">'+wxHtml()+hboardHtml(t)+'</div></section>';}
+    '<div class="mcal hbd-wrap">'+hboardHtml(t)+'</div></section>';}
 function homeCalHtml(){var t=today(),d=parse(t),y=d.getFullYear(),mo=d.getMonth(),first=new Date(y,mo,1).getDay(),nd=new Date(y,mo+1,0).getDate(),evs=evKeys().map(function(k){return S.events[k]}),g='';for(var i=0;i<first;i++)g+='<span class="mx"></span>';
   for(var dd=1;dd<=nd;dd++){var ds=ymd(new Date(y,mo,dd)),dw=(first+dd-1)%7,es=evs.filter(function(e){return evHits(e,ds)}).sort(function(a,b){return a.date.localeCompare(b.date)});
     g+='<button class="md'+(ds===t?' now':'')+(ds<t?' past':'')+(dw===0?' sun':dw===6?' sat':'')+(holi(ds)?' holi':'')+'" data-mday="'+ds+'"'+(holi(ds)?' title="'+esc(holi(ds))+'"':'')+'><b>'+dd+(holi(ds)?'<i class="hl-m">'+esc(holi(ds))+'</i>':'')+'</b><span class="ml">'+es.slice(0,2).map(function(e){return '<em class="'+evClass(e.kind,e)+'">'+esc(e.title)+'</em>'}).join('')+(es.length>2?'<em class="more">+'+(es.length-2)+'</em>':'')+'</span><span class="mdots">'+es.slice(0,3).map(function(e){return '<u class="'+evClass(e.kind,e)+'"></u>'}).join('')+'</span></button>'}
@@ -3727,7 +3746,7 @@ V.sends=function(){var adm=isAdmin(),myAcs=adm?['블랙엑스','베다']:['블�
   var CL=Object.keys(S.classes).filter(function(c){var C=cls(c);return !C.clinic&&!C.link&&(C.academy||'블랙엑스')===ac&&canSee(c)&&roster(c).some(function(x){return wset[x]})}).sort(function(a,b){return clsGr(a)-clsGr(b)||cls(a).name.localeCompare(cls(b).name,'ko')});
   var groups=CL.map(function(c){var L=roster(c).filter(function(x){return wset[x]}).sort(byName);L.forEach(function(x){used[x]=1});L.forEach(function(x){if(window._rptWho.indexOf(x)<0)window._rptWho.push(x)});return [cls(c).name,clsTn(c),L]});
   var rest=who.filter(function(x){return !used[x]});if(rest.length)groups.push(['반 없음','',rest]);rest.forEach(function(x){window._rptWho.push(x)});
-  var row=function(s){var e=it[s]||{};return '<tr><td><b>'+esc(sname(s))+'</b></td><td class="muted">'+esc(e.gr||gradeAt(s,m+'-15'))+'</td>'+colsS.map(function(c){return '<td class="cen"><input type="checkbox" data-snd="'+c[0]+'" data-s="'+s+'"'+(e[c[0]]?' checked':'')+'></td>'}).join('')+'<td class="num"><span class="rpbtns"><button class="btn sm pri" data-rpt="'+s+'">'+ic('doc',14)+'리포트</button>'+(vd?'':'<button class="btn sm ghost" data-draft="'+s+'">'+ic('spark',14)+'문자 초안</button>')+'</span></td></tr>'};
+  var row=function(s){var e=it[s]||{};return '<tr><td><b>'+esc(sname(s))+'</b></td><td class="muted">'+esc(e.gr||gradeAt(s,m+'-15'))+'</td>'+colsS.map(function(c){return '<td class="cen"><input type="checkbox" data-snd="'+c[0]+'" data-s="'+s+'"'+(e[c[0]]?' checked':'')+'></td>'}).join('')+'<td class="num"><span class="rpbtns"><button class="btn sm pri" data-rpt="'+s+'">'+ic('doc',14)+'월말 리포트 보기</button>'+(vd?'':'<button class="btn sm ghost" data-draft="'+s+'">'+ic('spark',14)+'문자 초안 생성</button>')+'</span></td></tr>'};
   groups.forEach(function(g){var L=g[2],done=L.filter(function(x){var e=it[x]||{};return colsS.every(function(c){return e[c[0]]})}).length;
     h+='<section class="sgrp"><div class="sgh"><b>'+esc(g[0])+'</b>'+(g[1]?'<span class="tn">'+esc(g[1])+'</span>':'')+'<span class="cnt'+(done===L.length?' ok':'')+'">'+(done===L.length?'✓ 모두 완료':'완료 '+done+' / '+L.length)+'</span></div><div class="tbwrap"><table class="tb"><thead><tr><th>학생</th><th>학년</th>'+colsS.map(function(c){return '<th class="cen">'+c[1]+'</th>'}).join('')+'<th></th></tr></thead><tbody>'+L.map(row).join('')+'</tbody></table></div></section>'});
   return h};
@@ -4306,5 +4325,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798101181"></script>
+<script src="shim.js?v=1798101449"></script>
 </body></html>
