@@ -2,303 +2,380 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>고려대학교 ICE 베다수학과학학원 · 블랙엑스프리미엄수학학원</title>
-<meta name="description" content="청주 송절동 고려대학교 ICE 베다수학과학학원(초등)·블랙엑스프리미엄수학학원(중고등). 초등 문해력 수학부터 중고등 내신까지 한 곳에서 이어지는 수학.">
-<link rel="icon" href="emb_blackx.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&display=swap">
+<meta name="description" content="청주 송절동 초등·중등·고등 수학. 초등은 고려대학교 ICE 베다수학과학학원, 중·고등은 블랙엑스프리미엄수학학원입니다.">
+<meta name="theme-color" content="#fbf9f4">
+<link rel="canonical" href="https://blackxmathematics.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://blackxmathematics.github.io/">
+<meta property="og:title" content="고려대학교 ICE 베다수학과학학원 · 블랙엑스프리미엄수학학원">
+<meta property="og:description" content="청주 송절동 초등·중등·고등 수학. 초등은 고려대학교 ICE 베다수학과학학원, 중·고등은 블랙엑스프리미엄수학학원입니다.">
+<meta property="og:image" content="https://blackxmathematics.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#faf7f1;--sf:#fffdf9;--ink:#2b2622;--sub:#6f665c;--line:#e8e0d2;--gold:#b8913a;--gold2:#d8bd7a;--bur:#870717;--bur2:#a3343f;--dark:#1f1a17}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.serif{font-family:Gelasio,Georgia,serif}
-/* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+:root{--bg:#fbf9f4;--alt:#f6f1e6;--sf:#fff;--ink:#2a241c;--ink2:#4b443a;--sub:#6b6256;--line:#e9e1d2;--line2:#dcd3c1;
+ --gold:#b8913a;--gold-d:#7d5c17;--gold-t:#faf2df;--g1:#e9ce8e;--g2:#d1aa57;--gb:#c19a45;--gt:#3b2b0d;
+ --bur:#870717;--bur-t:#f9edef;--r:18px;--rc:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.7;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:3px solid #d9b765;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:12px 18px;z-index:99;border-radius:0 0 10px 0}.skip:focus{left:0}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+.nw{white-space:nowrap}
+/* 단추 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:var(--rc);border:1px solid var(--line2);background:var(--sf);font-size:15.5px;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--gb);background:#fffcf4}
+.btn.gold{background:linear-gradient(180deg,var(--g1),var(--g2));border-color:var(--gb);color:var(--gt);font-weight:750;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(140,105,35,.18)}
+.btn.gold:hover{background:linear-gradient(180deg,#e4c57b,#c89f49)}
+.btn.lg{min-height:54px;padding:0 26px;font-size:17px}
+.btn svg{width:18px;height:18px;flex:none}
+/* 알림띠 · 머리 */
+.notice{display:none;background:var(--gold-t);color:#5a431a;border-bottom:1px solid #ecdcb4;font-size:15px;font-weight:600;text-align:center;padding:10px 18px}.notice.on{display:block}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 header.sc{border-color:var(--line)}
-.hd{display:flex;align-items:center;gap:14px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand svg{width:44px;height:38px}
-.brand .nm{display:flex;flex-direction:column;line-height:1.25;font-size:12.5px;color:#4a433c;font-weight:600}
-.brand .nm span{display:flex;align-items:center;gap:5px}.brand .nm img{width:14px;height:14px}
-nav.mn{margin-left:auto;display:flex;gap:4px;align-items:center}
-nav.mn a{text-decoration:none;font-size:14.5px;font-weight:600;color:#4a433c;padding:8px 12px;border-radius:8px}
-nav.mn a:hover{background:#f1ebe0}
-.lg{position:relative}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--ink);color:#fbf6ea;font:inherit;font-size:14.5px;font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
-.lgm{position:absolute;right:0;top:calc(100% + 8px);background:var(--sf);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(40,30,20,.12);padding:8px;min-width:230px;display:none}
-.lgm.on{display:block}
-.lgm a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;text-decoration:none}
-.lgm a:hover{background:#f6f1e7}
-.lgm b{display:block;font-size:15px}.lgm small{display:block;color:var(--sub);font-size:12.5px;line-height:1.4}
-.lgm i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:18px;flex:none}
-.mtog{display:none;margin-left:auto;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
-/* hero */
-.hero{padding:84px 0 56px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,189,122,.28),transparent 70%);pointer-events:none}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.22;letter-spacing:-.03em;margin:14px 0 18px;font-weight:800}
-h1 em{font-style:normal;color:var(--gold)}
-.lead{font-size:clamp(16px,1.8vw,19px);color:#4f473f;max-width:640px;margin:0}
-.hcta{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-.acads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
-.ac{position:relative;border-radius:22px;padding:30px 30px 28px;overflow:hidden;min-height:230px;color:#fff}
-.ac.v{background:linear-gradient(140deg,#9b1f2b,#6a0f18)}
-.ac.b{background:linear-gradient(140deg,#2c2621,#171310)}
-.ac .em{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.95);display:grid;place-items:center}
-.ac .em img{width:32px;height:32px}
-.ac .tg{position:absolute;right:26px;top:28px;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px}
-.ac h3{font-size:24px;margin:18px 0 6px;letter-spacing:-.02em}
-.ac p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
-.ac .ln{position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
-.ac.b .ln{border-color:rgba(216,189,122,.35)}
-/* sections */
-section.sec{padding:84px 0}
-.sh{max-width:720px;margin-bottom:38px}
-.sh h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em;line-height:1.3;margin:10px 0 12px;font-weight:800}
-.sh p{color:var(--sub);margin:0;font-size:16.5px}
-.alt{background:#f3ede2}
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:f}
-.fc{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:26px}
-.fc .n{font-family:Gelasio,serif;font-size:30px;color:var(--gold);line-height:1}
-.fc h4{font-size:18.5px;margin:14px 0 6px;letter-spacing:-.02em}
-.fc p{margin:0;color:var(--sub);font-size:15px}
-.fc .who{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:14px}
-.who.v{background:#f6e3e5;color:var(--bur)}.who.b{background:#efe6d2;color:#7a5d1f}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:30px}
-.card h3{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 4px;letter-spacing:-.02em}
-.card h3 img{width:26px;height:26px}
-.card .sub{color:var(--sub);font-size:14.5px;margin:0 0 18px}
-.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.pts li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
-.pts li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:9px;background:var(--gold)}
-.card.v .pts li:before{background:var(--bur)}
-.pts b{font-weight:700}
-.steps3{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
-.steps3 span{flex:1;min-width:120px;text-align:center;background:#fbf3f3;border:1px solid #efd6d8;color:var(--bur);border-radius:12px;padding:10px 8px;font-size:14px;font-weight:700}
-.steps3 span small{display:block;font-weight:600;color:#a35a61;font-size:11.5px}
-/* books */
-.books{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.bk{text-align:left}
-.bk h4{font-family:Gelasio,serif;font-size:24px;margin:20px 0 2px;letter-spacing:.04em}
-.bk .tl{font-size:14px;color:var(--gold);font-weight:700;margin:0 0 8px}
-.bk p{margin:0;color:var(--sub);font-size:15px}
-.bnote{margin-top:34px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:linear-gradient(90deg,#2b241c,#3a3023);color:#f3ead7;text-decoration:none;font-size:15.5px;box-shadow:0 12px 30px rgba(40,30,20,.16);transition:transform .2s}.bnote:hover{transform:translateY(-2px)}.bnote b{color:#e2c27a}.bn-ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2b241c;display:grid;place-items:center;font-size:13px;padding-left:2px}.bn-go{margin-left:auto;flex:none;font-weight:700;font-size:14px;color:#e2c27a;white-space:nowrap}@media(max-width:640px){.bnote{font-size:14px;padding:14px 16px}.bn-go{display:none}}
-/* form */
-.cform{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f .full{grid-column:1/-1}
-label.l{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;color:#4a433c}
-.in{width:100%;border:1px solid #ddd3c2;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:15.5px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
-.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,145,58,.18)}
-textarea.in{min-height:110px;resize:vertical}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips label{cursor:pointer}
-.chips input{display:none}
-.chips span{display:inline-block;border:1px solid #ddd3c2;background:#fff;border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
-.chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
-.agree{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--sub)}
-.agree input{margin-top:4px;accent-color:var(--gold)}
-.fmsg{font-size:14px;margin-top:10px;min-height:20px}
-.fmsg.ok{color:#2f7a3d}.fmsg.err{color:#b3261e}
+.hd{display:flex;align-items:center;gap:10px;height:76px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.brand svg{width:50px;height:44px;flex:none}
+.brand .nm{display:grid;gap:2px;font-size:13.5px;font-weight:650;line-height:1.4;color:var(--ink2);padding-left:14px;border-left:1px solid var(--line2)}
+.brand .nm span{display:flex;align-items:center;gap:7px;white-space:nowrap}.brand .nm img{width:13px;height:16px;object-fit:contain}
+nav.mn{margin-left:auto;display:flex;gap:2px}
+nav.mn a{text-decoration:none;font-size:16px;font-weight:600;color:var(--ink2);padding:10px 14px;border-radius:10px}
+nav.mn a:hover{background:var(--alt);color:var(--ink)}
+nav.mn .m{display:none}
+.hr{display:flex;gap:8px;margin-left:10px}
+.mtog{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--line);border-radius:var(--rc);background:var(--sf);cursor:pointer;place-items:center}
+.mtog svg{width:22px;height:22px}
+/* 첫 화면 */
+.hero{padding:64px 0 76px;background:radial-gradient(56% 90% at 100% 0%,rgba(222,190,118,.26),transparent 64%),radial-gradient(40% 80% at 0% 100%,rgba(135,7,23,.05),transparent 62%)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:48px;align-items:center}
+.where{font-size:16px;font-weight:650;color:var(--gold-d)}
+h1{font-size:clamp(29px,3.15vw,45px);line-height:1.32;letter-spacing:-.045em;font-weight:800;margin:12px 0 20px}
+.lead{font-size:18px;line-height:1.75;color:var(--ink2);max-width:34em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.hrs{margin-top:18px;font-size:15.5px;color:var(--sub)}.hrs b{color:var(--ink);font-weight:700;margin-left:5px}
+.acs{display:grid;gap:14px}
+.ac{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px 22px;box-shadow:0 14px 34px -22px rgba(110,80,25,.4);overflow:hidden}
+.ac::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#e2c277,#b88f38)}
+.ac.v::before{background:linear-gradient(180deg,#a5303f,#870717)}
+.ac-h{display:flex;align-items:center;gap:16px}
+.ac-h img{width:46px;height:54px;object-fit:contain;flex:none}
+.ac-h b{display:block;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
+.gr{display:inline-block;font-size:14px;font-weight:750;line-height:1;padding:6px 11px;border-radius:999px;background:var(--gold-t);color:var(--gold-d);margin-bottom:6px}
+.v .gr{background:var(--bur-t);color:var(--bur)}
+.ac p{font-size:16px;line-height:1.65;color:var(--ink2);margin:13px 0 16px}
+.ac-b{display:flex;gap:8px;flex-wrap:wrap}.ac-b .btn{font-size:15.5px}.ac-b .btn:first-child{flex:1 1 auto}
+.ac-b svg{color:var(--gold)}.v .ac-b svg{color:var(--bur)}
+/* 구역 */
+section.sec{padding:88px 0}.alt{background:var(--alt)}
+.sh{max-width:43em;margin-bottom:38px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.35;letter-spacing:-.04em;font-weight:800}
+.sh p{margin-top:12px;color:var(--ink2);font-size:17px}
+/* 학년 길 */
+.road{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.rd{display:flex;flex-direction:column}
+.nodes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin:0 -11px 22px}
+.nodes::before{content:"";position:absolute;left:0;right:0;top:25px;height:3px;background:#dbbd76}
+.rd.v .nodes::before{background:#c98791;left:8.33%}.rd.b .nodes::before{right:8.33%}
+.nodes button{position:relative;border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center}
+.nodes span{width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:var(--sf);border:2px solid #cfa953;color:var(--gold-d);font-size:15.5px;font-weight:750;transition:background .15s,color .15s,transform .15s}
+.rd.v .nodes span{border-color:#a5303f;color:var(--bur)}
+.nodes button:hover span,.nodes button:focus-visible span{background:linear-gradient(180deg,var(--g1),var(--g2));color:var(--gt);transform:translateY(-2px)}
+.rd.v .nodes button:hover span,.rd.v .nodes button:focus-visible span{background:var(--bur);color:#fff}
+.nodes button:focus-visible{outline:0}.nodes button:focus-visible span{outline:3px solid #d9b765;outline-offset:2px}
+.dt{flex:1;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:30px 32px 30px}
+.dt h3{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
+.dt h3 img{width:30px;height:36px;object-fit:contain}
+.pts{display:grid;gap:13px;margin:20px 0 26px}
+.pts li{position:relative;padding-left:19px;font-size:16.5px;line-height:1.65;color:var(--ink2)}
+.pts li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.v .pts li::before{background:var(--bur)}
+.pts b{color:var(--ink);font-weight:750}
+.st3{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;background:var(--gold-t);padding:15px 4px}
+.v .st3{background:var(--bur-t)}
+.st3 span{text-align:center;font-size:16px;font-weight:750;line-height:1.4;color:#5e4512;padding:0 6px;border-left:1px solid #e8d6a9}.st3 span:first-child{border-left:0}
+.v .st3 span{color:var(--bur);border-color:#ecd0d4}
+.st3 small{display:block;font-size:13.5px;font-weight:600;color:#8a6d2d}.v .st3 small{color:#a5505a}
+.sh p.tip{margin:22px 0 -14px;font-size:16px;font-weight:650;color:var(--gold-d)}
+/* 교재 */
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.bk{min-width:0}
+.bk h3{font-size:22px;font-weight:800;letter-spacing:.05em;margin-top:6px}
+.bk .tl{font-size:16px;color:var(--gold-d);font-weight:700;margin:1px 0 8px}
+.bk p{color:var(--ink2);font-size:16px;line-height:1.65}
+.peek{margin-top:16px}
+.fan{position:relative;aspect-ratio:1/.92;cursor:pointer;perspective:1400px;border-radius:14px}
+.fan i{position:absolute;left:50%;bottom:9%;width:50%;aspect-ratio:420/594;margin-left:-25%;border-radius:5px;background:#ddd center/cover no-repeat;box-shadow:0 10px 24px rgba(70,50,20,.2),0 1px 3px rgba(70,50,20,.14);transform-origin:50% 120%;transform:rotate(var(--r)) translateX(var(--x));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.fan i::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(0,0,0,0) 7%,rgba(255,255,255,.07) 9%,rgba(0,0,0,0) 14%)}
+.fan i.lift{z-index:40!important;transform:rotate(calc(var(--r)*.45)) translateX(var(--x)) translateY(-5%) scale(1.06);box-shadow:0 22px 40px rgba(70,50,20,.28)}
+.fan .cnt{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;z-index:45}.fan .cnt b{width:9px;height:9px;border-radius:50%}
+.lec{margin-top:52px;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:var(--r);border:1px solid #ecdcb4;background:var(--gold-t);text-decoration:none;color:#4a3712}
+.lec svg{width:44px;height:44px;flex:none}.lec b{font-weight:800;color:#3b2b0d}.lec .go{margin-left:auto;flex:none}
+/* 상담 · 길 */
+.cg{display:grid;grid-template-columns:1.06fr 1fr;gap:22px;align-items:start}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:30px 32px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}.f .full{grid-column:1/-1}
+.l{display:block;font-size:15.5px;font-weight:700;margin-bottom:7px}.l span{font-weight:500;color:var(--sub)}
+.in{width:100%;min-height:52px;border:1px solid var(--line2);background:#fff;border-radius:var(--rc);padding:11px 14px;font-size:17px;outline:none;transition:border-color .15s,box-shadow .15s}
+.in::placeholder{color:#9b9385}
+.in:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(209,170,87,.22)}
+.in.bad{border-color:#c2473a;box-shadow:0 0 0 4px rgba(194,71,58,.12)}
+textarea.in{min-height:118px;resize:vertical;line-height:1.6}
+.chips{display:flex;gap:8px}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:46px;border:1px solid var(--line2);background:#fff;border-radius:var(--rc);padding:0 22px;font-size:16.5px;font-weight:650;cursor:pointer}
+.chips input:checked+span{background:var(--gold-t);color:#5e4512;border-color:#d9b765;box-shadow:inset 0 0 0 1px #d9b765}
+.chips input:focus-visible+span{outline:3px solid #d9b765;outline-offset:2px}
+.agree{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.6;color:var(--ink2);cursor:pointer}
+.agree input{width:21px;height:21px;margin:2px 0 0;accent-color:#b8913a;flex:none}
+.send{width:100%}
+.fmsg{font-size:16px;font-weight:650;margin-top:12px;min-height:26px}.fmsg.ok{color:#256a47}.fmsg.err{color:#b23a2c}
 .hp{position:absolute;left:-9999px}
-.info{display:grid;gap:14px}
-.ir{display:flex;gap:14px;align-items:flex-start}
-.ir i{flex:none;width:40px;height:40px;border-radius:12px;background:#f1e8d6;display:grid;place-items:center;font-style:normal;font-size:18px}
-.ir b{display:block;font-size:13px;color:var(--sub);font-weight:600}
-.ir span{font-size:16px;font-weight:600}
-.ir a{text-decoration:none}
-.ir .pend{color:#a99f92;font-weight:500}
-footer{padding:40px 0 60px;color:#857b70;font-size:13.5px;border-top:1px solid var(--line)}
-footer .fr{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.notice{background:var(--ink);color:#f5ecd6;font-size:14px;text-align:center;padding:9px 16px;display:none}
-.notice.on{display:block}
-/* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.shown{opacity:1;transform:none}
-@media(max-width:880px){
- nav.mn{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);flex-direction:column;align-items:stretch;padding:10px 16px 18px;border-bottom:1px solid var(--line)}
- nav.mn.on{display:flex}.mtog{display:block}
- .lgm{position:static;box-shadow:none;margin-top:6px}
- .acads,.two,.flow,.books,.cform{grid-template-columns:1fr}
- .books{grid-template-columns:repeat(3,1fr);gap:12px}.bk h4{font-size:17px}.bk p{display:none}.books{grid-template-columns:1fr 1fr 1fr}.fan i{width:62%;margin-left:-31%}.peek{padding:6px 12px;font-size:12px;white-space:nowrap}.fan .cnt{display:none!important}.fan i.lift{transform:rotate(var(--r)) translateX(var(--x)) translateY(-10px) scale(1.03)}
- .f{grid-template-columns:1fr}
- section.sec{padding:60px 0}.hero{padding:50px 0 40px}
-}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-.fan{position:relative;aspect-ratio:1/1.02;margin-bottom:22px;cursor:pointer;outline:none;perspective:1400px}
-.fan i{position:absolute;left:50%;bottom:4%;width:54%;aspect-ratio:420/594;margin-left:-27%;border-radius:6px;background:#ddd center/cover no-repeat;box-shadow:0 10px 26px rgba(40,30,20,.22),0 1px 3px rgba(40,30,20,.12);transform-origin:50% 120%;transform:rotate(var(--r)) translateX(var(--x));transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.fan i:after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 7%,rgba(255,255,255,.06) 9%,rgba(0,0,0,0) 14%)}
-.fan:hover i,.fan:focus-visible i{transform:rotate(calc(var(--r)*1.3)) translateX(calc(var(--x)*1.35)) translateY(-6px)}
-.fan:hover i.top,.fan:focus-visible i.top{transform:rotate(0) translateY(-10px) scale(1.04);box-shadow:0 22px 44px rgba(40,30,20,.3)}
-.fan i.top{transform:rotate(0) translateY(-2px)}
-.fan .cnt{position:absolute;right:6%;top:4%;font-size:12px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;z-index:30}
-.bk h4{position:relative;z-index:25}.peek{margin-top:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);font-family:inherit}
-.peek:hover{border-color:var(--gold);color:var(--gold)}
-.fb{position:fixed;inset:0;z-index:80;background:rgba(24,19,15,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.map{display:block;width:100%;height:268px;border:0;border-radius:14px;background:var(--alt)}
+.way{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:3px 15px}
+.way img{grid-row:1/4;width:34px;height:41px;object-fit:contain;margin-top:3px}
+.way b{font-size:17.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4}.way p{font-size:16px;color:var(--ink2)}
+.way div{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.etc{display:grid;gap:9px;padding-top:20px;font-size:16.5px}.etc div{display:flex;gap:12px}.etc dt{flex:none;width:4.5em;color:var(--sub)}.etc dd{margin:0;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.etc dl{margin:0}
+/* 바닥 */
+footer{background:var(--alt);border-top:1px solid var(--line);padding:46px 0 52px;font-size:15.5px;color:var(--ink2)}
+.ft{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:30px}
+.ft b{display:block;font-size:16.5px;font-weight:750;color:var(--ink);margin-bottom:6px}
+.ft p{line-height:1.75}.ft a{text-decoration:none}.ft a:hover{text-decoration:underline}
+.ft .lk{display:grid;gap:5px;justify-items:start}
+.lawbox{font-size:14.5px;color:var(--sub);margin-top:7px;white-space:pre-line}
+.cp{margin-top:30px;padding-top:20px;border-top:1px solid var(--line2);font-size:14.5px;color:var(--sub)}
+/* 휴대폰 아래 단추 · 고르기 창 */
+.bar{display:none}
+.sheet{position:fixed;inset:0;z-index:90;background:rgba(80,64,34,.34);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
+.sheet>div{width:100%;max-width:520px;background:var(--sf);border-radius:22px 22px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:20px;font-weight:800;letter-spacing:-.035em;margin-bottom:14px}
+.sheet a.op{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border:1px solid var(--line2);border-radius:16px;padding:14px 16px;text-decoration:none;margin-bottom:10px}
+.sheet .op img{width:30px;height:36px;object-fit:contain}.sheet .op b{display:block;font-size:16.5px;font-weight:750;line-height:1.35}.sheet .op small{font-size:15px;color:var(--sub)}.sheet .op em{font-style:normal;font-size:14px;font-weight:750;padding:4px 10px;border-radius:999px;background:var(--gold-t);color:var(--gold-d)}
+.sheet .op.v em{background:var(--bur-t);color:var(--bur)}
+.sheet .btn{width:100%;margin-top:4px}
+/* 교재 넘겨보기 (밝은 바탕) */
+.fb{position:fixed;inset:0;z-index:95;background:rgba(251,248,241,.97);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
 .fb.on{display:flex}
-.fb-tt{color:#f3ead7;font-family:Gelasio,serif;font-size:22px;letter-spacing:.06em;margin-bottom:14px;text-align:center}
-.fb-tt small{display:block;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:500;font-size:13px;letter-spacing:0;color:#c9bca3;margin-top:2px}
-.fb-stage{perspective:2200px;height:min(74vh,calc((100vw - 140px)*1.414));aspect-ratio:420/594;position:relative}
-.fb-pg{position:absolute;inset:0;border-radius:4px 8px 8px 4px;background:#fff center/contain no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.45);transform-origin:0 50%;transition:transform .85s cubic-bezier(.45,.05,.25,1),box-shadow .85s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.fb-pg:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 6%);pointer-events:none}
-.fb-pg.cvr{background-size:cover}.fb-pg.turned{transform:rotateY(-178deg);box-shadow:0 10px 20px rgba(0,0,0,.1)}
-.fb-ctl{display:flex;align-items:center;gap:16px;margin-top:16px;color:#e9dfca;font-size:14px;font-weight:600}
-.fb-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
-.fb-ctl button:disabled{opacity:.3;cursor:default}
-.fb-x{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
-.fan i.lift{z-index:40!important;transform:rotate(var(--r)) translateX(var(--x)) translateY(-22px) scale(1.04);box-shadow:0 24px 44px rgba(40,30,20,.32)}
-.fan .cnt{display:inline-flex;align-items:center;gap:6px}.fan .cnt b{width:9px;height:9px;border-radius:50%;display:inline-block}
-.fb-gr{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:-4px 0 14px}.fb-gr button{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#d9ceb8;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
-.fb-gr button b{width:9px;height:9px;border-radius:50%}.fb-gr button.on{background:#f3ead7;color:#2b241c;border-color:#f3ead7}
-.fb-stage{transition:opacity .4s}.fb-stage.fade{opacity:0}.fb-stage.snap .fb-pg{transition:none!important}
-.fb-ctl .pl{font-size:13px}
-.fb-hint{color:#a99d86;font-size:12.5px;margin-top:8px}
-
-.btn{background:#c9a14a!important;border-color:#c9a14a!important;color:#fff!important}.btn:hover{background:#b8913a!important}.chips input:checked+span{background:#f6e7bf!important;color:#6b4f12!important;border-color:#dcbc6c!important}.notice{background:#f6ecd4!important;color:#5a431a!important}.btn.ghost{background:transparent!important;color:#6b4f12!important;border-color:#dcbc6c!important}
-.ac.b{background:linear-gradient(140deg,#d2ab55,#a8822f)!important}.ac.b h3,.ac.b h2,.ac.b p,.ac.b span,.ac.b b{color:#fff!important;border-color:rgba(255,255,255,.6)!important}.bnote{background:linear-gradient(90deg,#fbf1d9,#f6e7bf)!important;color:#4a3712!important;border:1px solid #e6cf95}.bn-ic{background:#c9a14a!important;color:#fff!important}
-
-.ct{padding:0 0 16px;border-bottom:1px solid var(--line)}.ct-n{display:block;font-size:17px}.ct p{margin:3px 0 0}.ct-l{display:flex;gap:16px;flex-wrap:wrap}.ct-l a{color:#8a6420;font-weight:700}
+.fb-tt{font-size:22px;font-weight:800;letter-spacing:.05em;margin-bottom:12px;text-align:center;line-height:1.4}
+.fb-tt small{display:block;font-weight:600;font-size:15px;letter-spacing:0;color:var(--sub)}
+.fb-stage{perspective:2200px;height:min(70vh,calc((100vw - 120px)*1.414));aspect-ratio:420/594;position:relative;transition:opacity .4s}
+.fb-pg{position:absolute;inset:0;border-radius:4px 8px 8px 4px;background:#fff center/contain no-repeat;box-shadow:0 0 0 1px rgba(90,65,20,.09);transform-origin:0 50%;transition:transform .85s cubic-bezier(.45,.05,.25,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fb-stage::before{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:0 20px 48px rgba(90,65,20,.28)}
+.fb-pg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,0) 6%);pointer-events:none}
+.fb-pg.cvr{background-size:cover}.fb-pg.turned{transform:rotateY(-178deg);box-shadow:none}
+.fb-ctl{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:16px;font-weight:700}
+.fb-ctl button,.fb-x{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:#fff;font-size:21px;cursor:pointer;display:grid;place-items:center}
+.fb-ctl button:hover,.fb-x:hover{border-color:var(--gb);background:var(--gold-t)}.fb-ctl button:disabled{opacity:.35;cursor:default}
+.fb-ctl .pl{font-size:14px}.fb-x{position:absolute;top:16px;right:18px}
+.fb-gr{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
+.fb-gr button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:650;cursor:pointer}
+.fb-gr button b{width:9px;height:9px;border-radius:50%}.fb-gr button.on{background:var(--gold-t);border-color:#d9b765;color:#5e4512}
+.fb-stage.fade{opacity:0}.fb-stage.snap .fb-pg{transition:none!important}
+.fb-hint{color:var(--sub);font-size:14.5px;margin-top:10px;text-align:center}
+@media(max-width:1060px){
+ .brand .nm{font-size:12.5px;padding-left:11px}nav.mn a{padding:10px 10px;font-size:15.5px}
+ .hero-g{gap:34px}.ac{padding:20px 20px 18px}.dt{padding:26px 24px}.nodes span{width:46px;height:46px;font-size:14.5px}.nodes::before{top:22px}
+ .st3 span{font-size:15px}
+}
+@media(max-width:900px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ html{scroll-padding-top:76px}
+ .wrap{padding:0 20px}.hd{height:66px}
+ .brand svg{width:44px;height:38px}.brand{gap:11px}
+ .hr{display:none}.mtog{display:grid}
+ nav.mn{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;gap:0;padding:6px 20px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(90,65,20,.35)}
+ nav.mn.on{display:flex}nav.mn a{padding:14px 4px;font-size:17.5px;border-radius:0;border-bottom:1px solid var(--line)}nav.mn a:last-child{border:0}nav.mn .m{display:block}
+ .hero{padding:34px 0 48px}.hero-g{grid-template-columns:minmax(0,1fr);gap:34px}
+ h1{margin:8px 0 14px}.lead{font-size:17px}.cta{margin-top:24px}.cta .btn{flex:1}
+ section.sec{padding:58px 0}.sh{margin-bottom:28px}
+ .road{grid-template-columns:minmax(0,1fr);gap:40px}.nodes{margin:0 0 18px}.nodes span{width:49px;height:49px}.nodes::before{top:23px}
+ .rd.v .nodes::before,.rd.b .nodes::before{left:8.33%;right:8.33%}
+ .dt{padding:24px 21px}
+ .books{grid-template-columns:minmax(0,1fr);gap:40px}
+ .bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:center}.bk .fan{grid-row:1/6;align-self:center}
+ .bk h3{margin:0;align-self:end}.peek{justify-self:start}
+ .fan .cnt{right:auto;left:50%;transform:translateX(-50%);top:-16px;font-size:13px;padding:2px 9px}
+ .lec{flex-wrap:wrap;margin-top:40px;padding:20px}.lec>span{flex:1 1 200px}.lec .go{width:100%;margin:0}
+ .cg{grid-template-columns:minmax(0,1fr)}.card{padding:24px 21px}
+ .way img{grid-row:1/3}.way div{grid-column:1/-1;margin-top:13px}.way .btn{flex:1 1 auto;padding:0 10px}
+ .ft{grid-template-columns:1fr;gap:26px}footer{padding:38px 0 34px}
+ .bar{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 97%,transparent);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+ .bar .btn{min-height:52px;padding:0 6px;font-size:16.5px}
+}
+@media(max-width:380px){.brand .nm{font-size:11.5px}.nodes span{width:44px;height:44px;font-size:14px}.nodes::before{top:21px}.bk{gap:0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head>
 <body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
 <div class="notice" id="notice"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h2.6l1.6 4.2-2 1.5a12.5 12.5 0 0 0 6.4 6.4l1.5-2 4.2 1.6v2.6a2.2 2.2 0 0 1-2.4 2.2A17.4 17.4 0 0 1 4 5.900a2.2 2.2 0 0 1 2.2-2.400z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11.200a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4a2.1 2.1 0 0 1 3 3L8 18.500z"/></symbol>
+</defs></svg>
 <header id="hd"><div class="wrap hd">
-  <a class="brand" href="#top" aria-label="처음으로"><svg class="vxlogo" xmlns="http://www.w3.org/2000/svg" width="46" height="40" viewBox="0 0 46 40" aria-label="VX"><defs><linearGradient id="vxv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a3a47"/><stop offset="1" stop-color="#6a1c28"/></linearGradient><linearGradient id="vxx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c579"/><stop offset=".6" stop-color="#c29a45"/><stop offset="1" stop-color="#a07c2e"/></linearGradient><linearGradient id="vxl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c29a45" stop-opacity="0"/><stop offset=".5" stop-color="#c29a45"/><stop offset="1" stop-color="#c29a45" stop-opacity="0"/></linearGradient></defs><path fill="url(#vxv)" d="M13.1494140625 31.2900390625 3.4814453125 10.7939453125Q3.2236328125 10.0849609375 2.75634765625 9.851318359375Q2.2890625 9.61767578125 1.78955078125 9.6015625Q1.2900390625 9.58544921875 0.88720703125 9.55322265625Q0.548828125 9.52099609375 0.427978515625 9.416259765625Q0.30712890625 9.3115234375 0.30712890625 8.95703125Q0.30712890625 8.77978515625 0.4521484375 8.45751953125Q0.59716796875 8.13525390625 0.85498046875 8.13525390625H11.4091796875Q11.68310546875 8.13525390625 11.820068359375 8.45751953125Q11.95703125 8.77978515625 11.95703125 8.95703125Q11.95703125 9.48876953125 11.42529296875 9.55322265625Q10.4423828125 9.6015625 9.7978515625 9.6337890625Q9.1533203125 9.666015625 9.1533203125 10.052734375Q9.1533203125 10.13330078125 9.20166015625 10.26220703125L15.6953125 25.40869140625L21.44775390625 10.74560546875Q21.47998046875 10.61669921875 21.47998046875 10.568359375Q21.47998046875 10.0849609375 20.6904296875 9.851318359375Q19.90087890625 9.61767578125 18.90185546875 9.55322265625Q18.3701171875 9.48876953125 18.3701171875 8.95703125Q18.3701171875 8.77978515625 18.507865716120936 8.45751953125Q18.64561424474187 8.13525390625 18.921111301983746 8.13525390625H26.294709010516254Q26.57020606775813 8.13525390625 26.707954596379064 8.45751953125Q26.845703125 8.77978515625 26.845703125 8.95703125Q26.845703125 9.3115234375 26.724853515625 9.42431640625Q26.60400390625 9.537109375 26.265625 9.55322265625Q25.36328125 9.58544921875 24.855712890625 9.722412109375Q24.34814453125 9.859375 24.07421875 10.1171875Q23.80029296875 10.375 23.623046875 10.7939453125L15.13134765625 31.2900390625Z"/><path fill="url(#vxx)" d="M22.11181640625 31.0Q21.85400390625 31.0 21.708984375 30.677734375Q21.56396484375 30.35546875 21.56396484375 30.17822265625Q21.56396484375 29.8076171875 21.684814453125 29.7109375Q21.8056640625 29.6142578125 22.14404296875 29.58203125Q22.546875 29.53369140625 23.054443359375 29.453125Q23.56201171875 29.37255859375 24.085693359375 29.122802734375Q24.609375 28.873046875 25.060546875 28.34130859375L31.84423828125 20.41357421875L24.81884765625 10.7939453125Q24.416015625 10.1494140625 23.863636363636363 9.915771484375Q23.311257102272727 9.68212890625 22.767933238636363 9.6337890625Q22.224609375 9.58544921875 21.82177734375 9.55322265625Q21.4833984375 9.52099609375 21.362548828125 9.416259765625Q21.24169921875 9.3115234375 21.24169921875 8.95703125Q21.24169921875 8.77978515625 21.38671875 8.45751953125Q21.53173828125 8.13525390625 21.78955078125 8.13525390625H32.983073535527566Q33.26220703125 8.13525390625 33.399169921875 8.45751953125Q33.5361328125 8.77978515625 33.5361328125 8.95703125Q33.5361328125 9.48876953125 33.00439453125 9.55322265625Q31.58642578125 9.61767578125 31.111083984375 9.74658203125Q30.6357421875 9.87548828125 30.6357421875 10.2138671875Q30.6357421875 10.29443359375 30.71630859375 10.42333984375L35.45361328125 16.96533203125L40.1748046875 10.74560546875Q40.28759765625 10.592145647321427 40.28759765625 10.42333984375Q40.28759765625 10.052734375 39.715576171875 9.8271484375Q39.1435546875 9.6015625 38.2734375 9.55322265625Q37.74169921875 9.48876953125 37.74169921875 8.95703125Q37.74169921875 8.77978515625 37.878662109375 8.45751953125Q38.015625 8.13525390625 38.28955078125 8.13525390625H45.62109375Q45.89501953125 8.13525390625 46.031982421875 8.45751953125Q46.1689453125 8.77978515625 46.1689453125 8.95703125Q46.1689453125 9.3115234375 46.048095703125 9.416259765625Q45.92724609375 9.52099609375 45.5888671875 9.55322265625Q45.2021484375 9.58544921875 44.694580078125 9.641845703125Q44.18701171875 9.6982421875 43.663330078125 9.93994140625Q43.1396484375 10.181640625 42.67236328125 10.7939453125L36.42041015625 18.3349609375L43.96142578125 28.34130859375Q44.38037109375 28.98583984375 44.90617290296053 29.219482421875Q45.431974712171055 29.453125 45.95777652138158 29.493408203125Q46.48357833059211 29.53369140625 46.8779296875 29.58203125Q47.21630859375 29.6142578125 47.337158203125 29.7109375Q47.4580078125 29.8076171875 47.4580078125 30.17822265625Q47.4580078125 30.35546875 47.321044921875 30.677734375Q47.18408203125 31.0 46.91015625 31.0H35.55029296875Q35.2763671875 31.0 35.139404296875 30.677734375Q35.00244140625 30.35546875 35.00244140625 30.17822265625Q35.00244140625 29.646484375 35.5341796875 29.58203125Q36.6298828125 29.6142578125 37.3388671875 29.477294921875Q38.0478515625 29.34033203125 38.0478515625 29.08251953125Q38.0478515625 28.82470703125 37.6611328125 28.2607421875L32.7626953125 21.654296875L27.59033203125 28.3896484375Q27.49365234375 28.53208984375 27.49365234375 28.66357421875Q27.49365234375 29.05029296875 28.1865234375 29.2919921875Q28.87939453125 29.53369140625 29.81396484375 29.58203125Q30.345703125 29.646484375 30.345703125 30.17822265625Q30.345703125 30.35546875 30.208740234375 30.677734375Q30.07177734375 31.0 29.7978515625 31.0Z"/><rect x="3" y="36" width="40" height="1.1" fill="url(#vxl)"/></svg><span class="nm"><span><img src="emb_veda.png" alt="">고려대학교 ICE 베다수학과학학원</span><span><img src="emb_blackx.png" alt="">블랙엑스프리미엄수학학원</span></span></a>
-  <button class="mtog" id="mtog" aria-label="메뉴">☰</button>
-  <nav class="mn" id="mn">
-    <a href="#about">학원 소개</a><a href="#books">자체 교재</a><a href="#contact">상담 신청</a><a href="#map">오시는 길</a>
-    <div class="lg"><button class="btn" id="lgb" type="button">로그인 · 가입 ▾</button>
-      <div class="lgm" id="lgm">
-        <a href="login"><i style="background:#efe6d2">🔑</i><span><b>로그인</b><small>학생 · 학부모</small></span></a>
-        <a href="login#join"><i style="background:#f6e3e5">✍️</i><span><b>회원가입</b><small>가입 후 학원 승인을 받으면 이용할 수 있어요</small></span></a>
-      </div></div>
-  </nav>
+  <a class="brand" href="#main" aria-label="처음 화면"><svg class="vxlogo" xmlns="http://www.w3.org/2000/svg" width="46" height="40" viewBox="0 0 46 40" aria-label="VX"><defs><linearGradient id="vxv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a3a47"/><stop offset="1" stop-color="#6a1c28"/></linearGradient><linearGradient id="vxx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c579"/><stop offset=".6" stop-color="#c29a45"/><stop offset="1" stop-color="#a07c2e"/></linearGradient><linearGradient id="vxl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c29a45" stop-opacity="0"/><stop offset=".5" stop-color="#c29a45"/><stop offset="1" stop-color="#c29a45" stop-opacity="0"/></linearGradient></defs><path fill="url(#vxv)" d="M13.1494140625 31.2900390625 3.4814453125 10.7939453125Q3.2236328125 10.0849609375 2.75634765625 9.851318359375Q2.2890625 9.61767578125 1.78955078125 9.6015625Q1.2900390625 9.58544921875 0.88720703125 9.55322265625Q0.548828125 9.52099609375 0.427978515625 9.416259765625Q0.30712890625 9.3115234375 0.30712890625 8.95703125Q0.30712890625 8.77978515625 0.4521484375 8.45751953125Q0.59716796875 8.13525390625 0.85498046875 8.13525390625H11.4091796875Q11.68310546875 8.13525390625 11.820068359375 8.45751953125Q11.95703125 8.77978515625 11.95703125 8.95703125Q11.95703125 9.48876953125 11.42529296875 9.55322265625Q10.4423828125 9.6015625 9.7978515625 9.6337890625Q9.1533203125 9.666015625 9.1533203125 10.052734375Q9.1533203125 10.13330078125 9.20166015625 10.26220703125L15.6953125 25.40869140625L21.44775390625 10.74560546875Q21.47998046875 10.61669921875 21.47998046875 10.568359375Q21.47998046875 10.0849609375 20.6904296875 9.851318359375Q19.90087890625 9.61767578125 18.90185546875 9.55322265625Q18.3701171875 9.48876953125 18.3701171875 8.95703125Q18.3701171875 8.77978515625 18.507865716120936 8.45751953125Q18.64561424474187 8.13525390625 18.921111301983746 8.13525390625H26.294709010516254Q26.57020606775813 8.13525390625 26.707954596379064 8.45751953125Q26.845703125 8.77978515625 26.845703125 8.95703125Q26.845703125 9.3115234375 26.724853515625 9.42431640625Q26.60400390625 9.537109375 26.265625 9.55322265625Q25.36328125 9.58544921875 24.855712890625 9.722412109375Q24.34814453125 9.859375 24.07421875 10.1171875Q23.80029296875 10.375 23.623046875 10.7939453125L15.13134765625 31.2900390625Z"/><path fill="url(#vxx)" d="M22.11181640625 31.0Q21.85400390625 31.0 21.708984375 30.677734375Q21.56396484375 30.35546875 21.56396484375 30.17822265625Q21.56396484375 29.8076171875 21.684814453125 29.7109375Q21.8056640625 29.6142578125 22.14404296875 29.58203125Q22.546875 29.53369140625 23.054443359375 29.453125Q23.56201171875 29.37255859375 24.085693359375 29.122802734375Q24.609375 28.873046875 25.060546875 28.34130859375L31.84423828125 20.41357421875L24.81884765625 10.7939453125Q24.416015625 10.1494140625 23.863636363636363 9.915771484375Q23.311257102272727 9.68212890625 22.767933238636363 9.6337890625Q22.224609375 9.58544921875 21.82177734375 9.55322265625Q21.4833984375 9.52099609375 21.362548828125 9.416259765625Q21.24169921875 9.3115234375 21.24169921875 8.95703125Q21.24169921875 8.77978515625 21.38671875 8.45751953125Q21.53173828125 8.13525390625 21.78955078125 8.13525390625H32.983073535527566Q33.26220703125 8.13525390625 33.399169921875 8.45751953125Q33.5361328125 8.77978515625 33.5361328125 8.95703125Q33.5361328125 9.48876953125 33.00439453125 9.55322265625Q31.58642578125 9.61767578125 31.111083984375 9.74658203125Q30.6357421875 9.87548828125 30.6357421875 10.2138671875Q30.6357421875 10.29443359375 30.71630859375 10.42333984375L35.45361328125 16.96533203125L40.1748046875 10.74560546875Q40.28759765625 10.592145647321427 40.28759765625 10.42333984375Q40.28759765625 10.052734375 39.715576171875 9.8271484375Q39.1435546875 9.6015625 38.2734375 9.55322265625Q37.74169921875 9.48876953125 37.74169921875 8.95703125Q37.74169921875 8.77978515625 37.878662109375 8.45751953125Q38.015625 8.13525390625 38.28955078125 8.13525390625H45.62109375Q45.89501953125 8.13525390625 46.031982421875 8.45751953125Q46.1689453125 8.77978515625 46.1689453125 8.95703125Q46.1689453125 9.3115234375 46.048095703125 9.416259765625Q45.92724609375 9.52099609375 45.5888671875 9.55322265625Q45.2021484375 9.58544921875 44.694580078125 9.641845703125Q44.18701171875 9.6982421875 43.663330078125 9.93994140625Q43.1396484375 10.181640625 42.67236328125 10.7939453125L36.42041015625 18.3349609375L43.96142578125 28.34130859375Q44.38037109375 28.98583984375 44.90617290296053 29.219482421875Q45.431974712171055 29.453125 45.95777652138158 29.493408203125Q46.48357833059211 29.53369140625 46.8779296875 29.58203125Q47.21630859375 29.6142578125 47.337158203125 29.7109375Q47.4580078125 29.8076171875 47.4580078125 30.17822265625Q47.4580078125 30.35546875 47.321044921875 30.677734375Q47.18408203125 31.0 46.91015625 31.0H35.55029296875Q35.2763671875 31.0 35.139404296875 30.677734375Q35.00244140625 30.35546875 35.00244140625 30.17822265625Q35.00244140625 29.646484375 35.5341796875 29.58203125Q36.6298828125 29.6142578125 37.3388671875 29.477294921875Q38.0478515625 29.34033203125 38.0478515625 29.08251953125Q38.0478515625 28.82470703125 37.6611328125 28.2607421875L32.7626953125 21.654296875L27.59033203125 28.3896484375Q27.49365234375 28.53208984375 27.49365234375 28.66357421875Q27.49365234375 29.05029296875 28.1865234375 29.2919921875Q28.87939453125 29.53369140625 29.81396484375 29.58203125Q30.345703125 29.646484375 30.345703125 30.17822265625Q30.345703125 30.35546875 30.208740234375 30.677734375Q30.07177734375 31.0 29.7978515625 31.0Z"/><rect x="3" y="36" width="40" height="1.1" fill="url(#vxl)"/></svg><span class="nm"><span><img src="emb_veda.svg" alt="">고려대학교 ICE 베다수학과학학원</span><span><img src="emb_blackx.svg" alt="">블랙엑스프리미엄수학학원</span></span></a>
+  <nav class="mn" id="mn" aria-label="메뉴"><a href="#about">학원 소개</a><a href="#books">자체 교재</a><a href="#map">오시는 길</a><a class="m" href="#contact">상담 신청</a><a class="m" href="login">학생 · 학부모 로그인</a></nav>
+  <div class="hr"><a class="btn" href="login">로그인</a><a class="btn gold" href="#contact">상담 신청</a></div>
+  <button class="mtog" id="mtog" type="button" aria-expanded="false" aria-controls="mn" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div class="eyebrow rv">청주 송절동 · 초등 · 중등 · 고등</div>
-  <h1 class="rv">읽고 이해하는 초등 수학에서<br><em>내신까지</em> 한 곳에서 이어집니다</h1>
-  <p class="lead rv">고려대학교 ICE 베다수학과학학원에서 문해력으로 수학의 기초를 다지고, 블랙엑스프리미엄수학학원에서 자체 교재와 꼼꼼한 관리로 중·고등 내신을 완성합니다.</p>
-  <div class="hcta rv"><a class="btn gold" href="#contact">상담 신청하기</a><a class="btn ghost" href="#about">학원 둘러보기</a></div>
-  <div class="acads">
-    <div class="ac v rv"><span class="tg">초등</span><div class="em"><img src="emb_veda.png" alt=""></div><h3>고려대학교 ICE 베다수학과학학원</h3><p>ICE 문해력 프로그램으로<br>문제를 읽고, 풀이를 말로 설명하는 초등 수학</p><span class="ln"></span></div>
-    <div class="ac b rv"><span class="tg" style="border-color:rgba(216,189,122,.45);color:#e6cf97">중등 · 고등</span><div class="em"><img src="emb_blackx.png" alt=""></div><h3>블랙엑스프리미엄수학학원</h3><p>자체 개발 교재와 학교별 기출 분석,<br>매일 붙잡아 주는 관리로 내신을 완성하는 <span style="white-space:nowrap">중·고등</span> 수학</p><span class="ln"></span></div>
+<main id="main">
+<section class="hero"><div class="wrap hero-g">
+  <div>
+    <p class="where">청주 송절동 · 초등 · 중등 · 고등</p>
+    <h1>읽고 이해하는 초등 수학에서<br>내신까지 한 곳에서 이어집니다</h1>
+    <p class="lead">고려대학교 ICE 베다수학과학학원에서 문해력으로 수학의 기초를 다지고, 블랙엑스프리미엄수학학원에서 자체 교재와 꼼꼼한 관리로 중·고등 내신을 완성합니다.</p>
+    <div class="cta"><a class="btn gold lg" href="#contact">상담 신청하기</a><a class="btn lg" href="#about">학원 둘러보기</a></div>
+    <p class="hrs">전화상담<b data-hours>평일 오후 2시 ~ 10시</b></p>
+  </div>
+  <div class="acs">
+    <article class="ac v"><div class="ac-h"><img src="emb_veda.svg" alt=""><div><span class="gr">초등</span><b>고려대학교 ICE 베다수학과학학원</b></div></div>
+      <p>ICE 문해력 프로그램으로 문제를 읽고, 풀이를 말로 설명하는 초등 수학</p>
+      <div class="ac-b"><a class="btn" data-tel="v" href="tel:0432722777"><svg><use href="#i-tel"/></svg><span>043-272-2777</span></a><a class="btn" data-map="v" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%B2%A0%EB%8B%A4%EC%88%98%ED%95%99%EA%B3%BC%ED%95%99%ED%95%99%EC%9B%90%20%EC%86%A1%ED%99%94%EB%A1%9C%20178"><svg><use href="#i-pin"/></svg>지도</a></div></article>
+    <article class="ac b"><div class="ac-h"><img src="emb_blackx.svg" alt=""><div><span class="gr">중등 · 고등</span><b>블랙엑스프리미엄수학학원</b></div></div>
+      <p>자체 개발 교재와 학교별 기출 분석, 매일 붙잡아 주는 관리로 내신을 완성하는 <span class="nw">중·고등</span> 수학</p>
+      <div class="ac-b"><a class="btn" data-tel="b" href="tel:0437158209"><svg><use href="#i-tel"/></svg><span>043-715-8209</span></a><a class="btn" data-map="b" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%B8%94%EB%9E%99%EC%97%91%EC%8A%A4%20%EC%88%98%ED%95%99%ED%95%99%EC%9B%90%20%EC%86%A1%ED%99%94%EB%A1%9C%20176"><svg><use href="#i-pin"/></svg>지도</a></div></article>
   </div>
 </div></section>
 
 <section class="sec alt" id="about"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Education</div><h2>초등부터 고등까지,<br>아이를 이미 아는 학원</h2><p>베다에서 자란 아이는 블랙엑스로 그대로 이어집니다. 아이의 특징과 강점·약점을 미리 알고 있어서, 중학교에 올라가도 처음부터 다시 시작하지 않습니다.</p></div>
-  <div class="flow">
-    <div class="fc rv"><div class="n">01</div><h4>읽고 이해하는 힘</h4><p>문제를 정확히 읽는 문해력이 모든 수학의 시작입니다. 고려대학교 ICE 문해력 프로그램으로 기초를 다집니다.</p><span class="who v">베다 · 초등</span></div>
-    <div class="fc rv"><div class="n">02</div><h4>스스로 세우는 풀이</h4><p>구하는 것 → 해결 전략 → 해결 완성, 세 단계로 풀이를 쓰고 앞에 나와 설명하며 생각을 정리합니다.</p><span class="who v">베다 · 초등</span></div>
-    <div class="fc rv"><div class="n">03</div><h4>내신으로 완성</h4><p>자체 교재로 개념·연산·시험 대비를 단계별로 다지고, 학교별 기출과 최신 평가문제로 내신을 준비합니다.</p><span class="who b">블랙엑스 · 중고등</span></div>
-  </div>
-  <div class="two" style="margin-top:22px">
-    <div class="card v rv"><h3><img src="emb_veda.png" alt="">고려대학교 ICE 베다수학과학학원</h3>
+  <div class="sh"><h2>초등부터 고등까지,<br>아이를 이미 아는 학원</h2><p>베다에서 자란 아이는 블랙엑스로 그대로 이어집니다. 아이의 특징과 강점·약점을 미리 알고 있어서, 중학교에 올라가도 처음부터 다시 시작하지 않습니다.</p><p class="tip">학년을 누르면 그 학년으로 바로 상담 신청할 수 있어요.</p></div>
+  <div class="road">
+    <div class="rd v"><div class="nodes" data-gs="초1,초2,초3,초4,초5,초6"></div>
+      <div class="dt"><h3><img src="emb_veda.svg" alt="">고려대학교 ICE 베다수학과학학원</h3>
       <ul class="pts">
-        <li><span><b>고려대학교 ICE 문해력 프로그램</b>으로 문제를 읽고 이해하는 힘부터 기릅니다.</span></li>
-        <li><span><b>3단계 풀이</b>로 답만 맞히는 수학이 아니라 생각하는 수학을 합니다.</span></li>
-        <li><span><b>서술형 노트</b>로 매주 풀이를 글로 쓰고, 매달 <b>말하는 수학</b>으로 풀이를 발표하고 영상으로 남깁니다.</span></li>
+        <li><b>고려대학교 ICE 문해력 프로그램</b>으로 문제를 읽고 이해하는 힘부터 기릅니다.</li>
+        <li><b>3단계 풀이</b>로 답만 맞히는 수학이 아니라 생각하는 수학을 합니다.</li>
+        <li><b>서술형 노트</b>로 매주 풀이를 글로 쓰고, 매달 <b>말하는 수학</b>으로 풀이를 발표하고 영상으로 남깁니다.</li>
       </ul>
-      <div class="steps3"><span><small>1단계</small>구하는 것</span><span><small>2단계</small>해결 전략</span><span><small>3단계</small>해결 완성</span></div>
-    </div>
-    <div class="card rv"><h3><img src="emb_blackx.png" alt="">블랙엑스프리미엄수학학원</h3>
+      <div class="st3"><span><small>1단계</small>구하는 것</span><span><small>2단계</small>해결 전략</span><span><small>3단계</small>해결 완성</span></div></div></div>
+    <div class="rd b"><div class="nodes" data-gs="중1,중2,중3,고1,고2,고3"></div>
+      <div class="dt"><h3><img src="emb_blackx.svg" alt="">블랙엑스프리미엄수학학원</h3>
       <ul class="pts">
-        <li><span>개념서 <b>AURUM</b> · 연산 <b>DARUM</b> · 시험 대비 <b>IRUM</b>, 학원이 직접 만든 <b>자체 교재</b>로 공부합니다.</span></li>
-        <li><span>교과서 출판사의 <b>최신 평가문제</b>와 주변 학교 <b>기출문제 데이터베이스</b>로 시험을 준비합니다.</span></li>
-        <li><span>부족한 부분은 학원으로 불러 <b>자습하며 매일 붙잡아 주는 관리</b>를 합니다.</span></li>
-        <li><span>금요일에는 <b>1:1 개별 클리닉</b>으로 부족한 부분을 보충합니다.</span></li>
+        <li>학원이 직접 만든 <b>자체 교재</b>로 개념부터 시험 대비까지 공부합니다.</li>
+        <li>교과서 출판사의 <b>최신 평가문제</b>와 주변 학교 <b>기출문제 데이터베이스</b>로 시험을 준비합니다.</li>
+        <li>부족한 부분은 학원으로 불러 <b>자습하며 매일 붙잡아 주는 관리</b>를 하고, 금요일에는 <b>1:1 개별 클리닉</b>으로 보충합니다.</li>
       </ul>
-    </div>
+      <div class="st3"><span><small>개념서</small>AURUM</span><span><small>연산</small>DARUM</span><span><small>시험 대비</small>IRUM</span></div></div></div>
   </div>
 </div></section>
 
 <section class="sec" id="books"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Black X Series</div><h2>개념에서 파이널까지,<br>직접 만든 교재 시리즈</h2><p>블랙엑스의 수업은 학원이 직접 집필하고 디자인한 교재로 진행됩니다. 학년마다 개념 → 연산 → 시험 대비 순서로 이어집니다.</p></div>
+  <div class="sh"><h2>개념에서 파이널까지,<br>직접 만든 교재 시리즈</h2><p>블랙엑스의 수업은 학원이 직접 집필하고 디자인한 교재로 진행됩니다. 학년마다 개념 → 연산 → 시험 대비 순서로 이어집니다.</p></div>
   <div class="books">
-    <div class="bk rv" data-bk="AURUM"><div class="fan" role="button" tabindex="0" aria-label="AURUM 넘겨보기"></div><h4>AURUM</h4><div class="tl">개념을 아우르다 · 개념서</div><p>한 단원의 개념을 빠짐없이 정리하고, 확인문제와 유제로 바로 익힙니다.</p><button class="peek" type="button">▶ 넘겨보기</button></div>
-    <div class="bk rv" data-bk="DARUM"><div class="fan" role="button" tabindex="0" aria-label="DARUM 넘겨보기"></div><h4>DARUM</h4><div class="tl">기본을 다루다 · 연산</div><p>꼭 필요한 계산을 충분한 반복으로 손에 익혀 실수를 줄입니다.</p><button class="peek" type="button">▶ 넘겨보기</button></div>
-    <div class="bk rv" data-bk="IRUM"><div class="fan" role="button" tabindex="0" aria-label="IRUM 넘겨보기"></div><h4>IRUM</h4><div class="tl">목표를 이루다 · 시험 대비</div><p>시험에 나올 수 있는 의미 있는 유형을 모은 파이널 교재입니다.</p><button class="peek" type="button">▶ 넘겨보기</button></div>
+    <div class="bk" data-bk="AURUM"><div class="fan" aria-hidden="true"></div><h3>AURUM</h3><div class="tl">개념을 아우르다 · 개념서</div><p>한 단원의 개념을 빠짐없이 정리하고, 확인문제와 유제로 바로 익힙니다.</p><button class="btn peek" type="button">안쪽 넘겨보기</button></div>
+    <div class="bk" data-bk="DARUM"><div class="fan" aria-hidden="true"></div><h3>DARUM</h3><div class="tl">기본을 다루다 · 연산</div><p>꼭 필요한 계산을 충분한 반복으로 손에 익혀 실수를 줄입니다.</p><button class="btn peek" type="button">안쪽 넘겨보기</button></div>
+    <div class="bk" data-bk="IRUM"><div class="fan" aria-hidden="true"></div><h3>IRUM</h3><div class="tl">목표를 이루다 · 시험 대비</div><p>시험에 나올 수 있는 의미 있는 유형을 모은 파이널 교재입니다.</p><button class="btn peek" type="button">표지 넘겨보기</button></div>
   </div>
-  <a class="bnote rv" href="login"><span class="bn-ic">▶</span><span><b>재원생은 로그인 후</b> 교재 <b>단원별 강의 영상</b>을 언제든 다시 볼 수 있습니다.</span><span class="bn-go">강의실 가기 →</span></a>
+  <a class="lec" href="login"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#fff" stroke="#d9b765"/><path d="M18 14.500v15l12.5-7.500z" fill="#b8913a"/></svg><span><b>재원생은 로그인하면</b> 교재 단원별 강의 영상을 언제든 다시 볼 수 있습니다.</span><span class="btn go">강의실 가기</span></a>
 </div></section>
 
 <section class="sec alt" id="contact"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Contact</div><h2>상담 신청</h2><p>남겨 주시면 확인 후 연락드립니다. 학년과 지금 고민을 적어 주시면 더 정확하게 안내해 드릴 수 있어요.</p></div>
-  <div class="cform">
-    <form class="card rv" id="cf" autocomplete="on" novalidate>
+  <div class="sh"><h2>상담 신청</h2><p>남겨 주시면 확인 후 연락드립니다. 학년과 지금 고민을 적어 주시면 더 정확하게 안내해 드릴 수 있어요.</p></div>
+  <div class="cg">
+    <form class="card" id="cf" autocomplete="on" novalidate>
       <div class="f">
-        <div><label class="l" for="cname">학생 이름</label><input class="in" id="cname" maxlength="20" required></div>
+        <div><label class="l" for="cname">학생 이름</label><input class="in" id="cname" maxlength="20" autocomplete="off" required></div>
         <div><label class="l" for="cgrade">학년</label><select class="in" id="cgrade" required><option value="">선택</option>
           <option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option></select></div>
-        <div class="full"><label class="l" for="cphone">학부모님 연락처</label><input class="in" id="cphone" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="20" required></div>
-        <div class="full"><label class="l">관심 과목</label><div class="chips">
+        <div class="full"><label class="l" for="cphone">학부모님 연락처</label><input class="in" id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20" required></div>
+        <div class="full" id="csubj"><span class="l">관심 과목</span><div class="chips">
           <label><input type="checkbox" name="cs" value="수학" checked><span>수학</span></label>
           <label><input type="checkbox" name="cs" value="과학"><span>과학</span></label></div></div>
-        <div class="full"><label class="l" for="cmsg">문의 내용 <span style="font-weight:500;color:var(--sub)">(선택)</span></label><textarea class="in" id="cmsg" maxlength="1000" placeholder="예) 중1 겨울방학 선행 상담을 받고 싶어요. 평일 저녁 통화가 편해요."></textarea></div>
+        <div class="full"><label class="l" for="cmsg">문의 내용 <span>(선택)</span></label><textarea class="in" id="cmsg" maxlength="1000" placeholder="예) 중1 겨울방학 선행 상담을 받고 싶어요. 평일 저녁 통화가 편해요."></textarea></div>
         <input class="hp" id="chp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="full"><label class="agree"><input type="checkbox" id="cagree"><span>상담을 위해 학생 이름·학년·연락처를 수집하는 데 동의합니다. 상담이 끝나면 정리하며, 다른 곳에 쓰지 않습니다.</span></label></div>
-        <div class="full"><button class="btn gold" id="csub" type="submit" style="width:100%;justify-content:center;padding:13px">상담 신청 보내기</button><div class="fmsg" id="cmsgout" role="status"></div></div>
+        <div class="full"><button class="btn gold lg send" id="csub" type="submit">상담 신청 보내기</button><div class="fmsg" id="cmsgout" role="status"></div></div>
       </div>
     </form>
-    <div class="card rv" id="map"><h3 style="margin-bottom:18px">오시는 길 · 연락처</h3>
-      <div class="info" id="info">
-        <div class="ct"><b class="ct-n">고려대학교 ICE 베다수학과학학원</b><p id="adv">충북 청주시 흥덕구 송화로 178, 3층</p><p class="ct-l"><a id="phv" href="tel:0432722777">📞 043-272-2777</a><a id="mpv" href="https://map.naver.com/p/search/%EB%B2%A0%EB%8B%A4%EC%88%98%ED%95%99%EA%B3%BC%ED%95%99%ED%95%99%EC%9B%90%20%EC%86%A1%ED%99%94%EB%A1%9C%20178" target="_blank" rel="noopener">📍 지도 보기</a></p></div>
-        <div class="ct"><b class="ct-n">블랙엑스프리미엄수학학원</b><p id="adb">충북 청주시 흥덕구 송화로 176, 2층</p><p class="ct-l"><a id="phb" href="tel:0437158209">📞 043-715-8209</a><a id="mpb" href="https://map.naver.com/p/search/%EB%B8%94%EB%9E%99%EC%97%91%EC%8A%A4%20%EC%88%98%ED%95%99%ED%95%99%EC%9B%90%20%EC%86%A1%ED%99%94%EB%A1%9C%20176" target="_blank" rel="noopener">📍 지도 보기</a></p></div>
-        <div class="ir" id="rhours"><i>🕒</i><div><b>전화상담 가능 시간</b><span id="ihours">평일 오후 2시 ~ 10시</span></div></div>
-        <div class="ir"><i>📝</i><div><b>블로그</b><span><a href="https://blog.naver.com/blackxmath" target="_blank" rel="noopener">blog.naver.com/blackxmath</a></span></div></div>
-      </div>
+    <div class="card" id="map">
+      <iframe class="map" id="gmap" title="학원 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EC%B6%A9%EB%B6%81%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%ED%9D%A5%EB%8D%95%EA%B5%AC%20%EC%86%A1%ED%99%94%EB%A1%9C%20176&amp;hl=ko&amp;z=17&amp;output=embed"></iframe>
+      <div class="way v"><img src="emb_veda.svg" alt=""><b>고려대학교 ICE 베다수학과학학원</b><p data-ad="v">충북 청주시 흥덕구 송화로 178, 3층</p><div><a class="btn" data-tel="v" href="tel:0432722777"><svg><use href="#i-tel"/></svg><span>043-272-2777</span></a><a class="btn" data-map="v" target="_blank" rel="noopener" href="#"><svg><use href="#i-pin"/></svg>네이버 지도</a></div></div>
+      <div class="way"><img src="emb_blackx.svg" alt=""><b>블랙엑스프리미엄수학학원</b><p data-ad="b">충북 청주시 흥덕구 송화로 176, 2층</p><div><a class="btn" data-tel="b" href="tel:0437158209"><svg><use href="#i-tel"/></svg><span>043-715-8209</span></a><a class="btn" data-map="b" target="_blank" rel="noopener" href="#"><svg><use href="#i-pin"/></svg>네이버 지도</a></div></div>
+      <div class="etc"><dl><div><dt>전화상담</dt><dd data-hours>평일 오후 2시 ~ 10시</dd></div></dl><dl><div><dt>블로그</dt><dd><a href="https://blog.naver.com/blackxmath" target="_blank" rel="noopener">blog.naver.com/blackxmath</a></dd></div></dl></div>
     </div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap fr"><span>고려대학교 ICE 베다수학과학학원 · 블랙엑스프리미엄수학학원 · 청주 송절동</span><span><a href="login">로그인</a> · <a href="login#join">회원가입</a> · <a href="admin">선생님 로그인</a></span></div></footer>
+<footer><div class="wrap">
+  <div class="ft">
+    <div><b>고려대학교 ICE 베다수학과학학원</b><p><span data-ad="v">충북 청주시 흥덕구 송화로 178, 3층</span><br><a data-tel="v" href="tel:0432722777"><span>043-272-2777</span></a></p><div class="lawbox" id="lawv" hidden></div></div>
+    <div><b>블랙엑스프리미엄수학학원</b><p><span data-ad="b">충북 청주시 흥덕구 송화로 176, 2층</span><br><a data-tel="b" href="tel:0437158209"><span>043-715-8209</span></a></p><div class="lawbox" id="lawb" hidden></div></div>
+    <div class="lk"><b>바로가기</b><a href="#contact">상담 신청</a><a href="login">학생 · 학부모 로그인</a><a href="login#join">회원가입</a><a href="https://blog.naver.com/blackxmath" target="_blank" rel="noopener">네이버 블로그</a><a href="admin">선생님 로그인</a></div>
+  </div>
+  <p class="cp">고려대학교 ICE 베다수학과학학원 · 블랙엑스프리미엄수학학원</p>
+</div></footer>
+
+<div class="bar"><button class="btn" type="button" data-sheet="tel"><svg><use href="#i-tel"/></svg>전화</button><a class="btn gold" href="#contact"><svg><use href="#i-pen"/></svg>상담 신청</a><button class="btn" type="button" data-sheet="map"><svg><use href="#i-pin"/></svg>길찾기</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div><h3 id="shT"></h3><div id="shB"></div><button class="btn" type="button" id="shX">닫기</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
-var cfg={"apiKey":"AIzaSyDKUS5Au370DE5IZqCsdKnGEpBFSlNSH6w","authDomain":"blackx-mathematics.firebaseapp.com","projectId":"blackx-mathematics","storageBucket":"blackx-mathematics.firebasestorage.app","messagingSenderId":"632639368253","appId":"1:632639368253:web:e800bc144ed0c2ce874e54"};
-var app=firebase.initializeApp(cfg),fs=firebase.firestore();
-var $=function(s){return document.querySelector(s)};
-/* header */
-window.addEventListener('scroll',function(){$('#hd').classList.toggle('sc',scrollY>8)},{passive:true});
-$('#lgb').onclick=function(e){e.stopPropagation();$('#lgm').classList.toggle('on')};
-document.addEventListener('click',function(e){if(!e.target.closest('.lg'))$('#lgm').classList.remove('on')});
-$('#mtog').onclick=function(){$('#mn').classList.toggle('on')};
-document.querySelectorAll('#mn a[href^="#"]').forEach(function(a){a.onclick=function(){$('#mn').classList.remove('on')}});
-/* reveal */
-var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
-document.querySelectorAll('.rv').forEach(function(el,i){if(io)io.observe(el);else el.classList.add('shown')});
-/* 학원 정보 (관리 페이지에서 고침) */
-fs.doc('public/site').get().then(function(d){if(!d.exists)return;var s=d.data();
-  ['v','b'].forEach(function(k){var a=s['addr_'+k],p=s['phone_'+k];if(a)$('#ad'+k).textContent=a;if(p){$('#ph'+k).textContent='📞 '+p;$('#ph'+k).href='tel:'+p.replace(/[^0-9+]/g,'')}});
-  if(s.hours)$('#ihours').textContent=s.hours;
-  if(s.notice){$('#notice').textContent=s.notice;$('#notice').classList.add('on')}
-}).catch(function(){});
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* 두 학원 정보 (관리 페이지 → 홈페이지 정보에서 고치면 바뀜) */
+var AC={v:{n:'고려대학교 ICE 베다수학과학학원',g:'초등',tel:'043-272-2777',ad:'충북 청주시 흥덕구 송화로 178, 3층',map:$('.ac.v [data-map]').href,img:'emb_veda.svg'},
+        b:{n:'블랙엑스프리미엄수학학원',g:'중등 · 고등',tel:'043-715-8209',ad:'충북 청주시 흥덕구 송화로 176, 2층',map:$('.ac.b [data-map]').href,img:'emb_blackx.svg'}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fill(){['v','b'].forEach(function(k){var a=AC[k];
+  $$('[data-tel="'+k+'"]').forEach(function(e){e.href='tel:'+a.tel.replace(/[^0-9+]/g,'');e.querySelector('span').textContent=a.tel});
+  $$('[data-ad="'+k+'"]').forEach(function(e){e.textContent=a.ad});
+  $$('[data-map="'+k+'"]').forEach(function(e){e.href=a.map});
+  var L=$('#law'+k),t=[a.reg?'학원 등록번호 '+a.reg:'',a.fee?'교습비 '+a.fee:''].filter(Boolean).join('\n');L.textContent=t;L.hidden=!t})}
+fill();
+/* 머리 · 메뉴 */
+var hd=$('#hd');addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>8)},{passive:true});
+function menu(on){$('#mn').classList.toggle('on',on);$('#mtog').setAttribute('aria-expanded',on);$('#mtog').setAttribute('aria-label',on?'메뉴 닫기':'메뉴 열기')}
+$('#mtog').onclick=function(e){e.stopPropagation();menu(!$('#mn').classList.contains('on'))};
+$$('#mn a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+document.addEventListener('click',function(e){if(!e.target.closest('#mn'))menu(false)});
+/* 전화 · 길찾기 고르기 */
+var sh=$('#sheet');
+function sheet(m){$('#shT').textContent=m==='tel'?'어디로 전화할까요?':'어디로 갈까요?';
+  $('#shB').innerHTML=['v','b'].map(function(k){var a=AC[k];return '<a class="op '+k+'" href="'+esc(m==='tel'?'tel:'+a.tel.replace(/[^0-9+]/g,''):a.map)+'"'+(m==='map'?' target="_blank" rel="noopener"':'')+'><img src="'+a.img+'" alt=""><span><b>'+esc(a.n)+'</b><small>'+esc(m==='tel'?a.tel:a.ad)+'</small></span><em>'+a.g+'</em></a>'}).join('');
+  sh.classList.add('on');$('#shX').focus()}
+function shOff(){sh.classList.remove('on')}
+$$('[data-sheet]').forEach(function(b){b.onclick=function(){sheet(b.dataset.sheet)}});$('#shX').onclick=shOff;
+sh.onclick=function(e){if(e.target===sh||e.target.closest('.op'))shOff()};document.addEventListener('keydown',function(e){if(e.key==='Escape')shOff()});
+/* 학년 */
+var gr=$('#cgrade');
+function subj(){var el=/^초/.test(gr.value);$('#csubj').hidden=el;if(el)$$('input[name=cs]').forEach(function(x){x.checked=x.value==='수학'})}
+gr.addEventListener('change',function(){gr.classList.remove('bad');subj()});
+$$('[data-gs]').forEach(function(w){w.innerHTML=w.dataset.gs.split(',').map(function(g){return '<button type="button" data-g="'+g+'" aria-label="'+g+' 상담 신청하기"><span>'+g+'</span></button>'}).join('')});
+$$('[data-g]').forEach(function(b){b.onclick=function(){gr.value=b.dataset.g;subj();$('#contact').scrollIntoView();setTimeout(function(){$('#cname').focus({preventScroll:true})},500)}});
 /* 상담 신청 */
-var out=$('#cmsgout');
-$('#cphone').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,11);this.value=d.length>7?d.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):d.length>3?d.replace(/(\d{3})(\d+)/,'$1-$2'):d});
-$('#cf').onsubmit=function(e){e.preventDefault();out.className='fmsg';
-  var name=$('#cname').value.trim(),grade=$('#cgrade').value,phone=$('#cphone').value.trim(),msg=$('#cmsg').value.trim(),subj=[].map.call(document.querySelectorAll('input[name=cs]:checked'),function(x){return x.value});
+var out=$('#cmsgout'),ph=$('#cphone');
+ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,11);ph.value=d.length>7?d.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):d.length>3?d.replace(/(\d{3})(\d+)/,'$1-$2'):d});
+$$('#cf .in').forEach(function(e){e.addEventListener('input',function(){e.classList.remove('bad')})});
+function bad(t,e){out.textContent=t;out.className='fmsg err';if(e){if(e.classList.contains('in'))e.classList.add('bad');e.focus()}}
+var fs=null;try{firebase.initializeApp({"apiKey":"AIzaSyDKUS5Au370DE5IZqCsdKnGEpBFSlNSH6w","authDomain":"blackx-mathematics.firebaseapp.com","projectId":"blackx-mathematics","storageBucket":"blackx-mathematics.firebasestorage.app","messagingSenderId":"632639368253","appId":"1:632639368253:web:e800bc144ed0c2ce874e54"});fs=firebase.firestore();
+  fs.doc('public/site').get().then(function(d){if(!d.exists)return;var s=d.data();
+    ['v','b'].forEach(function(k){var a=AC[k];if(s['addr_'+k])a.ad=s['addr_'+k];if(s['phone_'+k])a.tel=s['phone_'+k];a.reg=s['reg_'+k]||'';a.fee=s['fee_'+k]||''});fill();
+    if(s.hours)$$('[data-hours]').forEach(function(e){e.textContent=s.hours});
+    if(s.notice){$('#notice').textContent=s.notice;$('#notice').classList.add('on')}
+  }).catch(function(){})}catch(e){}
+$('#cf').onsubmit=function(e){e.preventDefault();out.className='fmsg';out.textContent='';
+  var name=$('#cname').value.trim(),grade=gr.value,phone=ph.value.trim(),msg=$('#cmsg').value.trim(),sj=$$('input[name=cs]:checked').map(function(x){return x.value});
   if($('#chp').value)return;
-  if(!name){out.textContent='학생 이름을 적어 주세요.';out.classList.add('err');$('#cname').focus();return}
-  if(!grade){out.textContent='학년을 골라 주세요.';out.classList.add('err');$('#cgrade').focus();return}
-  if(!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone)){out.textContent='연락처를 010-0000-0000 형식으로 적어 주세요.';out.classList.add('err');$('#cphone').focus();return}
-  if(!$('#cagree').checked){out.textContent='개인정보 수집에 동의해 주세요.';out.classList.add('err');return}
-  try{var last=+localStorage.getItem('vx_inq')||0;if(Date.now()-last<60000){out.textContent='방금 보내셨어요. 잠시 뒤에 다시 보내 주세요.';out.classList.add('err');return}}catch(_){}
+  if(!name)return bad('학생 이름을 적어 주세요.',$('#cname'));
+  if(!grade)return bad('학년을 골라 주세요.',gr);
+  if(!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone))return bad('연락처를 010-0000-0000 형식으로 적어 주세요.',ph);
+  if(!$('#cagree').checked)return bad('개인정보 수집에 동의해 주세요.',$('#cagree'));
+  try{var last=+localStorage.getItem('vx_inq')||0;if(Date.now()-last<60000)return bad('방금 보내셨어요. 잠시 뒤에 다시 보내 주세요.')}catch(_){}
+  if(!fs)return bad('보내지 못했어요. 위 번호로 전화 주시면 바로 안내해 드릴게요.');
   var b=$('#csub');b.disabled=true;b.textContent='보내는 중…';
-  fs.collection('inquiries').add({name:name,grade:grade,phone:phone,subj:subj,msg:msg,acad:/^초/.test(grade)?'베다':'블랙엑스',status:'new',at:firebase.firestore.FieldValue.serverTimestamp()})
-  .then(function(){try{localStorage.setItem('vx_inq',Date.now())}catch(_){}$('#cf').reset();out.textContent='상담 신청이 접수됐어요. 확인 후 연락드릴게요.';out.classList.add('ok')})
-  .catch(function(){out.textContent='보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';out.classList.add('err')})
+  fs.collection('inquiries').add({name:name,grade:grade,phone:phone,subj:sj,msg:msg,acad:/^초/.test(grade)?'베다':'블랙엑스',status:'new',at:firebase.firestore.FieldValue.serverTimestamp()})
+  .then(function(){try{localStorage.setItem('vx_inq',Date.now())}catch(_){}$('#cf').reset();subj();out.textContent='상담 신청이 접수됐어요. 확인 후 연락드릴게요.';out.className='fmsg ok'})
+  .catch(function(){bad('보내지 못했어요. 잠시 뒤 다시 시도해 주세요.')})
   .finally(function(){b.disabled=false;b.textContent='상담 신청 보내기'})};
 })();
 </script>
@@ -313,11 +390,11 @@ function pagesFor(k,g){var s=SK[k],a=(AV[s]||{})[g]||'',p=['cv_'+k+'_'+g+'.jpg']
 var RB=['cm1','m11','m12','m21','m22','m31','m32','cm2'];
 var LIFT={};
 document.querySelectorAll('[data-bk]').forEach(function(el,si){var k=el.dataset.bk,f=el.querySelector('.fan'),n=RB.length,h='';
-  RB.forEach(function(g,i){var c=i-(n-1)/2,z=20-Math.floor(Math.abs(c))*2+(c<0?1:0);h+='<i data-g="'+g+'" style="--r:'+(c*5)+'deg;--x:'+(c*6)+'%;z-index:'+z+';background-image:url(cv_'+k+'_'+g+'.jpg)" title="'+k+' '+GN[g]+'"></i>'});
+  RB.forEach(function(g,i){var c=i-(n-1)/2,z=20-Math.floor(Math.abs(c))*2+(c<0?1:0);h+='<i data-g="'+g+'" style="--r:'+(c*3.2)+'deg;--x:'+(c*4)+'%;z-index:'+z+';background-image:url(cv_'+k+'_'+g+'.jpg)" title="'+k+' '+GN[g]+'"></i>'});
   f.innerHTML=h+'<span class="cnt"></span>';
   var gi=(si*2)%GR.length;function lift(){var g=GR[gi];LIFT[k]=g;f.querySelectorAll('i').forEach(function(x){x.classList.toggle('lift',x.dataset.g===g)});var c=f.querySelector('.cnt');c.innerHTML='<b style="background:'+GC[g]+'"></b>'+GN[g];gi=(gi+1)%GR.length}
   lift();setInterval(function(){if(!document.hidden&&!fb.classList.contains('on')&&!f.matches(':hover'))lift()},2200);
-  var go=function(){open(k,LIFT[k])};f.onclick=go;f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};el.querySelector('.peek').onclick=function(){open(k,'m11')}});
+  var go=function(){open(k,LIFT[k])};f.onclick=go;el.querySelector('.peek').onclick=function(){open(k,'m11')}});
 var fb=document.getElementById('fb'),st=document.getElementById('fbs'),P=[],GI=[],cur=0,K='',T=null,PLAY=true;
 function open(k,g0){K=k;var html='',pi=0,start=0;P=[];GI=[];
   document.getElementById('fbt').innerHTML=k+'<small>'+SUB[k]+' · 중학 6권</small>';
@@ -327,7 +404,7 @@ function open(k,g0){K=k;var html='',pi=0,start=0;P=[];GI=[];
   P=[].slice.call(st.children);GI=all.map(function(a){return a.g});
   document.getElementById('fbg').innerHTML=GR.map(function(g){return '<button data-jg="'+g+'"><b style="background:'+GC[g]+'"></b>'+GN[g]+'</button>'}).join('');
   document.querySelectorAll('[data-jg]').forEach(function(b){b.onclick=function(){jump(GI.indexOf(b.dataset.jg));hold()}});
-  snap(start);fb.classList.add('on');document.body.style.overflow='hidden';PLAY=true;sched()}
+  snap(start);fb.classList.add('on');document.getElementById('fbx').focus();document.body.style.overflow='hidden';PLAY=true;sched()}
 function snap(i){st.classList.add('snap');cur=i;upd();void st.offsetWidth;st.classList.remove('snap')}
 function jump(i){if(i<0)return;if(Math.abs(i-cur)>1){snap(i)}else{cur=i;upd()}}
 function upd(){P.forEach(function(p,i){p.classList.toggle('turned',i<cur)});var g=GI[cur];
