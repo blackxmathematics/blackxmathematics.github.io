@@ -3737,7 +3737,7 @@ function noticeDlg(id){var adm=isAdmin(),n=id?S.notices[id]:{type:'개인',targe
 
 /* ---------- 교재 주문 ---------- */
 var BST=['요청','주문완료','입고완료'];
-function isBoss(){return ME==='원장'}
+function isBoss(){return ME==='원장'||ME==='부원장'}
 var PREV=null;
 function prevStart(t){if(!t)return;if(!PREV)PREV={me:ME};ME=t;try{ADMIN=false}catch(_){}sub={};view='today';document.body.classList.add('prev');prevBar();var nl=document.getElementById('navlist');if(nl)nl.innerHTML=navHtml();render()}
 function prevEnd(){if(!PREV)return;try{localStorage.setItem('bx-me',PREV.me)}catch(_){}location.reload()}
@@ -4127,7 +4127,7 @@ V.site=function(){if(!SITE.ld){siteLoad();return '<div class="card"><div class="
     else h+='<div class="smem">'+P.map(function(u){var d=u.t?new Date(u.t):null,link='';
       if(u.role==='student'){var g=SITE.pick[u.uid]||guessStu(u.name,u.grade);SITE.pick[u.uid]=g;link='<select class="in sm" data-pk="'+u.uid+'">'+stuOpts(g)+'</select>'}
       else if(u.role==='parent'){var ks=SITE.pick[u.uid]||guessKids(u.child);SITE.pick[u.uid]=ks;link='<div class="kpick">'+ks.map(function(k){return '<span class="pill">'+esc((stu(k)||{}).name||k)+' <a href="#" data-kx="'+u.uid+'|'+k+'">✕</a></span>'}).join('')+'<select class="in sm" data-ka="'+u.uid+'">'+stuOpts('').replace('학생 고르기','+ 자녀 더하기')+'</select></div>'}
-      else{var tn=SITE.pick[u.uid]||(staff().indexOf(u.name)>=0?u.name:'');SITE.pick[u.uid]=tn;link='<select class="in sm" data-pk="'+u.uid+'"><option value="">선생님 이름 고르기</option>'+staff().map(function(t){return '<option'+(t===tn?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select><label class="small"><input type="checkbox" data-adm="'+u.uid+'"> 관리자 권한</label>'}
+      else{var tn=SITE.pick[u.uid]||(staff().indexOf(u.name)>=0?u.name:'');SITE.pick[u.uid]=tn;link='<select class="in sm" data-pk="'+u.uid+'"><option value="">선생님 이름 고르기</option>'+staff().map(function(t){return '<option'+(t===tn?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select><label class="small"><input type="checkbox" data-adm="'+u.uid+'"'+(tn==='원장'||tn==='부원장'?' checked':'')+'> 관리자 권한 <small class="muted">(원장·부원장은 자동)</small></label>'}
       return '<div class="sm-r"><div class="sm-h"><span class="pill '+({student:'gold',parent:'green',teacher:'red'}[u.role])+'">'+RL[u.role]+'</span><b>'+esc(u.name)+'</b><span class="muted small">'+esc([u.grade,u.child,u.acad].filter(Boolean).join(' · '))+'</span><span class="sp"></span><span class="muted small">'+(d?(d.getMonth()+1)+'/'+d.getDate()+' 신청':'')+'</span></div>'+
         '<div class="muted small">'+(u.method==='id'?'아이디 <b>'+esc(u.loginId)+'</b>':'구글 '+esc(u.email))+(u.phone?' · '+esc(u.phone):'')+'</div>'+
         '<div class="sm-a"><span class="small">'+(u.role==='student'?'명단의 학생':u.role==='parent'?'자녀':'선생님 이름')+'</span>'+link+'<span class="sp"></span><button class="btn sm pri" data-ok="'+u.uid+'">승인</button><button class="btn sm" data-no="'+u.uid+'">거절</button></div></div>'}).join('')+'</div>';
@@ -4170,7 +4170,7 @@ setTimeout(function(){memberSync(true)},9000);setInterval(memberSync,10*60000);
 function memApprove(u){var F=__vx.fs,o={status:'ok',okBy:ME||'',okAt:Date.now()},pk=SITE.pick[u.uid];
   if(u.role==='student'){if(!pk){toast('명단의 학생을 골라 주세요');return}var s=stu(pk);o.sid=pk;o.grade=s.grade||'';o.academy=s.academy||'';o.classIds=accClasses(pk)}
   else if(u.role==='parent'){if(!pk||!pk.length){toast('자녀를 골라 주세요');return}o.sids=pk}
-  else{if(!pk){toast('선생님 이름을 골라 주세요');return}o.tname=pk;var a=$('[data-adm="'+u.uid+'"]');o.admin=!!(a&&a.checked)}
+  else{if(!pk){toast('선생님 이름을 골라 주세요');return}o.tname=pk;var a=$('[data-adm="'+u.uid+'"]');o.admin=pk==='원장'||pk==='부원장'||!!(a&&a.checked)}
   F.doc('users/'+u.uid).set(o,{merge:true}).then(function(){Object.assign(u,o);render();toast(u.name+'님을 승인했어요');if(u.role==='parent')memberSync(true)}).catch(function(e){console.error(e);toast('승인하지 못했어요')})}
 function memDelete(u,msg){if(!confirm(msg))return;var B=__vx.fs.batch();B.delete(__vx.fs.doc('users/'+u.uid));if(u.loginId)B.delete(__vx.fs.doc('logins/'+String(u.loginId).toLowerCase()));
   B.commit().then(function(){SITE.users=SITE.users.filter(function(x){return x.uid!==u.uid});render();toast('지웠어요')}).catch(function(){toast('지우지 못했어요')})}
@@ -4492,5 +4492,5 @@ var to=setTimeout(function(){if(!db)setSync('연결 안 됨 — 로그인 확인
 })();
 })();
 </script>
-<script src="shim.js?v=1798103970"></script>
+<script src="shim.js?v=1798104123"></script>
 </body></html>
