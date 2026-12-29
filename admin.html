@@ -5320,20 +5320,18 @@ V.fees=function(){if(!FEE.ld){feeLoad();return '<div class="card"><div class="em
   if(pre.length)side+='<div class="fs-pre"><div class="fs-gh">'+(ny!==y?ny+'년 ':'')+nm+'월 미리 낸 학생 <span>'+pre.length+'</span></div><div class="fs-ns">'+pre.map(function(id){return '<button class="ok" data-fe="'+id+'|'+nm+'|'+ny+'">'+esc(stu(id).name)+'</button>'}).join('')+'</div></div>';
   side+='</aside>';var SD=y>=FEE_Y0&&cy>=FEE_Y0;if(!SD)side='';
   return h+'<div class="fee-lay'+(SD?'':' solo')+'"><div class="fee-main">'+main+'</div>'+side+'</div><div class="hint">이름 아래에서 학생별 원비 금액을 골라 두면, 빈 칸을 누를 때 그 금액이 카드·오늘 날짜로 바로 들어가요. 들어간 칸을 누르면 방법·날짜·금액을 고칠 수 있어요. 베다 교재 칸은 15,000원이 들어가요.</div>'};
-function feeEdit(sid,m,y){y=y||FEE.y;var s=stu(sid),c=JSON.parse(JSON.stringify(feeCell(y,sid,m)||{})),prev=feeCell(y,sid,m-1);if(!c.mt&&!c.st){var _d=feeAmt(sid).t;if(_d)c.mt={a:_d,p:'카드',d:''}}if(!c.mb&&FEE_BOOK[feeAc(s)]&&arguments[3]==='b')c.mb={a:FEE_BOOK[feeAc(s)],p:'카드',d:''};
+function feeEdit(sid,m,y){y=y||FEE.y;var s=stu(sid),c=JSON.parse(JSON.stringify(feeCell(y,sid,m)||{})),prev=feeCell(y,sid,m-1);if(!c.mt&&!c.st){var _d=feeAmt(sid).t;if(_d)c.mt={a:_d,p:'카드',d:today()}}if(!c.mb&&FEE_BOOK[feeAc(s)]&&arguments[3]==='b')c.mb={a:FEE_BOOK[feeAc(s)],p:'카드',d:today()};
   var showSci=!!(c.st||c.sb||(prev&&(prev.st||prev.sb)));
   var blk=function(k,lab){var x=c[k]||{},bk=k[1]==='b';return '<div class="fe-b'+(k[0]==='s'?' sci':'')+'" data-k="'+k+'"'+(k[0]==='s'&&!showSci?' hidden':'')+'><div class="fe-h">'+lab+'</div><div class="fe-r">'+
     '<div class="seg2"><button type="button" data-p="카드" class="'+((x.p||'카드')==='카드'&&x.a?'on':'')+'">카드</button><button type="button" data-p="계좌" class="'+(x.p==='계좌'?'on':'')+'">계좌</button></div>'+
     '<input class="in sm fe-a" inputmode="numeric" placeholder="금액" value="'+(x.a?fwon(x.a):'')+'">'+(bk?'<input class="in sm fe-n" placeholder="교재명" value="'+esc(x.n||'')+'">':'')+
     '<input class="in sm fe-d" type="date" value="'+esc(x.d||'')+'"></div></div>'};
   modal('<h2>'+esc(s.name)+' · '+y+'년 '+m+'월</h2><p class="muted small">'+esc([s.academy,s.grade].filter(Boolean).join(' · '))+'</p><div class="fe">'+FEE_K.map(function(k){return blk(k[0],k[1])}).join('')+'</div>'+
-    '<div class="row" style="gap:6px;margin-top:10px">'+(prev&&prev.mt?'<button class="btn sm" id="fe-prev">지난달과 같게</button>':'')+(!showSci?'<button class="btn sm" id="fe-sci">+ 과학 넣기</button>':'')+'<button class="btn sm" id="fe-today">결제일 오늘로</button></div>',
+    (!showSci?'<div class="row" style="margin-top:10px"><button class="btn sm" id="fe-sci">+ 과학 넣기</button></div>':''),
     [['지우기','del',function(){if(!confirm('이 달 결제 기록을 지울까요?'))return false;feeSave(sid,m,null,y)}],['취소'],['저장','pri',function(){var o={};$$('.fe-b').forEach(function(b){var k=b.dataset.k,a=+String($('.fe-a',b).value).replace(/[^0-9]/g,''),on=$('[data-p].on',b);if(!a)return;var x={a:a,p:on?on.dataset.p:'카드',d:$('.fe-d',b).value||today()};var n=$('.fe-n',b);if(n&&n.value.trim())x.n=n.value.trim();o[k]=x});feeSave(sid,m,Object.keys(o).length?o:null,y)}]],true);
   $$('.fe-b').forEach(function(b){$$('[data-p]',b).forEach(function(x){x.onclick=function(){$$('[data-p]',b).forEach(function(z){z.classList.toggle('on',z===x)})}});
     var a=$('.fe-a',b);a.oninput=function(){var v=a.value.replace(/[^0-9]/g,'');a.value=v?(+v).toLocaleString('ko-KR'):'';if(v&&!$('[data-p].on',b))$('[data-p="카드"]',b).classList.add('on');var d=$('.fe-d',b);if(v&&!d.value)d.value=today()}});
-  if($('#fe-sci'))$('#fe-sci').onclick=function(){$$('.fe-b.sci').forEach(function(b){b.hidden=false});this.remove()};
-  if($('#fe-today'))$('#fe-today').onclick=function(){$$('.fe-b').forEach(function(b){if($('.fe-a',b).value)$('.fe-d',b).value=today()})};
-  if($('#fe-prev'))$('#fe-prev').onclick=function(){['mt','st'].forEach(function(k){var x=prev[k],b=$('.fe-b[data-k="'+k+'"]');if(!x||!b)return;b.hidden=false;$('.fe-a',b).value=fwon(x.a);$$('[data-p]',b).forEach(function(z){z.classList.toggle('on',z.dataset.p===(x.p||'카드'))});$('.fe-d',b).value=today()})}}
+  if($('#fe-sci'))$('#fe-sci').onclick=function(){$$('.fe-b.sci').forEach(function(b){b.hidden=false});this.remove()};}
 function feeSave(sid,m,cell,y){y=y||FEE.y;var s=stu(sid),D=FEE.data[y]=FEE.data[y]||{},doc=D[sid]||{sid:sid,y:y,m:{}};doc.m=doc.m||{};
   if(cell)doc.m[m]=cell;else delete doc.m[m];doc.name=s?s.name:doc.name;doc.by=ME||'';doc._u=firebase.firestore.FieldValue.serverTimestamp();
   var ref=__vx.fs.doc('fees/'+y+'_'+sid);var p=Object.keys(doc.m).length?ref.set(doc):ref.delete();
