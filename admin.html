@@ -4433,13 +4433,30 @@ async function coSumAll(sid,btn){var L=Object.keys(S.counsel).filter(function(k)
     toast(n+'건을 정리했어요')}catch(e){if(!e||e.code!=='cancel')toast('정리하지 못했어요. 잠시 뒤 다시 해 주세요')}render()}
 function coMonth(sid,m){return Object.keys(S.counsel).filter(function(k){var c=S.counsel[k];return c.sid===sid&&ym(c.date||'')===m&&coIsCmt(c)}).sort(function(a,b){return S.counsel[b].date.localeCompare(S.counsel[a].date)})[0]||''}
 /* 그달(1일~말일) 학습 정보 모으기 */
+/* 반 진도 글에서 이 학생 몫만 뽑기: 이름이 나오면 그 학생들 몫, 이름이 없으면 반 공통. 다른 학생 이름은 남기지 않음 */
+function progNames(c,d){var N={},ids={},add=function(n,i){n=String(n||'').replace(/[A-Z0-9]+$/,'');if(n.length>=2)(N[n]=N[n]||{})[i]=1};
+  roster(c).concat(Object.keys((((S.att[d]||{}).entries||{})[c])||{})).forEach(function(i){ids[i]=1});
+  Object.keys(S.students).forEach(function(i){var n=String((stu(i)||{}).name||'').replace(/[A-Z0-9]+$/,'');if(n.length>=3)add(n,i);if(ids[i]){add(n,i);if(n.length===3)add(n.slice(1),i);else if(n.length===4)add(n.slice(2),i)}});return N}
+function progFor(P,sid,c,d){P=String(P||'').trim();if(!P)return '';var N=progNames(c,d),me=String((stu(sid)||{}).name||''),K=Object.keys(N).sort(function(a,b){return b.length-a.length});
+  var ex=function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')},J='(?:이네|네|이랑|이는|이가|이의|이도|이|은|는|가|의|도|랑|와|과|하고|만|학생)?';
+  var W='(?:'+K.map(ex).concat(['나머지','그\\s?외','다른\\s?학생들?','다른\\s?(?:애|아이)들?','전체','모두','다\\s?같이','공통']).join('|')+')';
+  var re=new RegExp('(^|[^가-힣])('+W+')'+J+'(?=[^가-힣]|$)','g');
+  var out=[],named=false;
+  P.split(/\n+/).forEach(function(line){var hit=[],m;re.lastIndex=0;while((m=re.exec(line))){hit.push({a:m.index+m[1].length,b:re.lastIndex,w:m[2]});if(re.lastIndex===m.index)re.lastIndex++}
+    var runs=[];hit.forEach(function(h){var q=runs[runs.length-1];if(q&&/^[\s,·&+\/~:]*$/.test(line.slice(q.b,h.a))){q.b=h.b;q.w.push(h.w)}else runs.push({a:h.a,b:h.b,w:[h.w]})});
+    var pre=runs.length?line.slice(0,runs[0].a):line;out.push({t:pre,k:'all'});
+    runs.forEach(function(r,i){var t=line.slice(r.b,i+1<runs.length?runs[i+1].a:line.length),has=r.w.some(function(w){return N[w]&&N[w][sid]}),nm=r.w.some(function(w){return N[w]}),all=r.w.some(function(w){return /^(전체|모두|다\s?같이|공통)$/.test(w)});if(has)named=true;out.push({t:t,k:has?'me':nm?'no':all?'all':'rest'})})});
+  var r=out.filter(function(x){return x.k==='all'||x.k==='me'||(x.k==='rest'&&!named)}).map(function(x){return x.t.replace(/^[\s,.·:;\-–~\/)]+|[\s,·:;\-–\/(]+$/g,'')}).filter(Boolean).join(', ');
+  /* 남은 다른 이름이 있으면 지움 */
+  K.forEach(function(k){if(!N[k][sid])r=r.replace(new RegExp('(^|[^가-힣])'+ex(k)+J+'(?=[^가-힣]|$)','g'),'$1')});
+  return r.replace(/\s{2,}/g,' ').replace(/^[\s,]+|[\s,]+$/g,'')}
 function coFacts(sid,m){var D={att:{},abs:[],hw:[0,0],good:{},bad:{},ud:{},notes:[],prog:[],tests:[],aw:[]},n=0;
   Object.keys(S.att).filter(function(d){return ym(d)===m}).sort().forEach(function(d){var A=S.att[d]||{},E=A.entries||{};Object.keys(E).forEach(function(c){var e=E[c][sid];if(!e||!e.s)return;n++;var C=cls(c)||{};
     D.att[e.s]=(D.att[e.s]||0)+1;if(e.s!=='출석')D.abs.push(md(d)+' '+e.s);
     if(e.s!=='결석'&&e.hw){D.hw[1]++;if(e.hw==='✕')D.hw[0]++}
     (e.good||[]).forEach(function(g){D.good[g]=(D.good[g]||0)+1});(e.bad||[]).forEach(function(g){D.bad[g]=(D.bad[g]||0)+1});if(e.ud)D.ud[e.ud]=(D.ud[e.ud]||0)+1;
     if(e.note&&e.s==='출석')D.notes.push(md(d)+' '+e.note);if(e.score!=null&&e.score!=='')D.tests.push({t:md(d)+' 수업 테스트',v:+e.score,max:100});
-    var P=(A.prog||{})[c];if(P&&!C.clinic&&D.prog.indexOf(P)<0)D.prog.push(P)})});
+    var P=progFor((A.prog||{})[c],sid,c,d);if(P&&!C.clinic&&D.prog.indexOf(P)<0)D.prog.push(P)})});
   Object.keys(S.scores).forEach(function(k){var T=S.scores[k],v=T&&T.scores&&T.scores[sid];if(!T||ym(T.date||'')!==m||v==null||v==='')return;D.tests.push({t:(T.type&&(T.title||'').indexOf(T.type)<0?T.type+' ':'')+(T.title||'테스트'),v:+v,max:+T.max||100})});
   var I=(S.awards[m]||{}).items||{};Object.keys(I).forEach(function(k){if(I[k].sid===sid)D.aw.push(I[k].award)});
   D.n=n+D.tests.length+D.aw.length;var a1=m+'-01',a2=addDays(addDays(a1,31).slice(0,8)+'01',-1);stuAtt(sid,a1>att0()?a1:att0(),a2<today()?a2:today()).forEach(function(x){if(x.au)D.att.출석=(D.att.출석||0)+1});return D}
@@ -4999,7 +5016,7 @@ function rptData(sid,m){var R=rptRange(m),inR=function(d){return d&&d>=R[0]&&d<=
   tests=tests.filter(function(x){return x.v!=null&&!isNaN(x.v)});var absN=Object.keys(abs.reduce(function(o,a){o[a.d]=1;return o},{})).length;var got=tests,pct=got.map(function(x){return x.max?x.v/x.max*100:x.v});var avg=pct.length?Math.round(pct.reduce(function(a,b){return a+b},0)/pct.length):null;
   var weeks=[],cur=R[0];while(cur<=R[1]){var w={days:[],prog:[],abs:[]};for(var k2=0;k2<7;k2++){var ds=addDays(cur,k2);if(parse(ds).getDay()!==0)w.days.push(ds)}weeks.push(w);cur=addDays(cur,7)}
   var cset={};days.forEach(function(x){cset[x.c]=1});classesOf(sid).forEach(function(c){var C=cls(c)||{};if(!C.clinic&&!C.auto&&!C.link)cset[c]=1});
-  weeks.forEach(function(w){w.days.forEach(function(ds){var P=(S.att[ds]||{}).prog||{};Object.keys(cset).forEach(function(c){var v=P[c];if(v&&w.prog.indexOf(v)<0)w.prog.push(v)})});abs.forEach(function(a){if(w.days.indexOf(a.d)>=0)w.abs.push(a)});
+  weeks.forEach(function(w){w.days.forEach(function(ds){var P=(S.att[ds]||{}).prog||{};Object.keys(cset).forEach(function(c){var v=progFor(P[c],sid,c,ds);if(v&&w.prog.indexOf(v)<0)w.prog.push(v)})});abs.forEach(function(a){if(w.days.indexOf(a.d)>=0)w.abs.push(a)});
     var ws=days.filter(function(x){return w.days.indexOf(x.d)>=0});w.att=[ws.filter(function(x){return x.s!=='결석'}).length,ws.length];var dd=ws.length?ws.map(function(x){return x.d}).sort():w.days.slice(0,5);w.range=md(dd[0])+(dd.length>1&&dd[dd.length-1]!==dd[0]?'~'+md(dd[dd.length-1]):'')});
   weeks=weeks.filter(function(w){return w.att[1]||w.prog.length});
   return {days:days,abs:abs,absN:absN,pres:pres,total:days.length,hwX:hwX,hwT:hwT,tests:tests,avg:avg,good:good,bad:bad,ud:ud,at:at,notes:notes,weeks:weeks}}
