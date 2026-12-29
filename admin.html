@@ -3403,7 +3403,7 @@ ICONS.doc='<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>';
 ICONS.eye='<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';ICONS.moon='<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
 ICONS.folder='<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>';
 var NAV=[{g:'',items:[['today','home','홈']]},
- {g:'수업',items:[['tt','cal','시간표'],['att','check','출결'],['abook','book','출석부'],['rec','tag','수업 기록'],['absent','xcirc','결석 · 보강'],['dlog','doc','업무일지']]},
+ {g:'수업',items:[['tt','cal','시간표'],['att','check','출결 입력'],['abook','book','출석부'],['rec','tag','수업 기록'],['absent','xcirc','결석명단 및 보강'],['dlog','doc','업무일지']]},
  {g:'학생',items:[['students','users','학생 명단'],['classes','layers','반 관리'],['scores','line','성적'],['counsel','chat','상담'],['pmsg','mail','학부모 메시지'],['awards','award','상장']]},
  {g:'업무',items:[['notices','pin','공지 · 할 일'],['mplan','calendar','월간 일정'],['events','calendar','일정'],['sends','send','월말 발송'],['books','book','교재 주문'],['manual','manual','업무 매뉴얼'],['files','folder','파일 공유']]},
  {g:'원장',admin:true,items:[['overview','chart','학원 현황'],['fees','won','원비 체크'],['site','globe','홈페이지']]},
@@ -3414,10 +3414,10 @@ var HELP={pmsg:['학부모 메시지','학부모님이 학부모 페이지에서
  today:['홈','오늘 해야 할 일을 한 화면에 모아 보여 줘요.',['<b>요약 카드</b> — 오늘 출결 입력 현황, 결석, 내 할 일, 이번 주 일정. 카드를 누르면 그 페이지로 가요.','<b>지금·다음 수업</b> — 내 수업 기준으로 남은 시간이 1분마다 바뀌어요.','<b>공지·할 일</b> — 확인했어요/완료를 바로 누를 수 있어요. 관리자는 「모두 완료」도 가능해요.','<b>생일</b> — 베다·블랙엑스 초등만 보여요. 🎁 선물 증정을 누르면 줬는지 기록돼요.']],
  tt:['시간표','블랙엑스 2027·2026과 베다 시간표를 봐요.',['위 탭으로 시간표를 바꿔요.','칸을 끌어서 옮기고, 빈 칸을 누르면 반을 넣어요.','출결 화면의 오늘 수업 목록은 이 시간표를 따라가요.']],
  abook:['출석부','한 달 출석을 반별로 한눈에 보고, 월말에 원장님께 드릴 출석부를 인쇄해요.',['위에서 달과 학원(블랙엑스·베다)을 골라요. 반을 고르면 그 반만 보여요.','<b>출석부 인쇄</b>를 누르면 반마다 한 장씩 A4 가로로 나와요. 결석·지각 사유는 비고 칸에 모여요.','○ 출석 · 지 지각 · 결 결석 · 조 조퇴예요. 출결 화면에서 넣은 기록이 그대로 반영돼요.']],
- dlog:['업무일지','반마다 결석·숙제·특이사항을 하루 한 장으로 정리하고 인쇄해요.',['<b>결석</b>은 출결에서 넣은 대로 자동으로 나와요. 이름만 보여요. 사유와 보강은 「결석 · 보강」에서 봐요.','<b>특이사항</b> 칸에 그날 반에서 있었던 일을 쓰면 저절로 저장돼요.','<b>숙제</b>는 수업 기록에서 누른 ○△✕를 가져와요. 안 해옴 · 일부만 · 해옴으로 나눠서 이름이 나와요.','수업 기록에 남긴 학생 메모도 특이사항에 같이 나와요.','<b>인쇄</b>를 누르면 하루에 한 장, A4 가로로 나와요. 한 주 인쇄는 그 주 수업일이 모두 나와요.','선생님은 내 반만, 원장님은 선생님별이나 전체로 볼 수 있어요.']],
- att:['출결','오늘 수업 학생들의 출석·지각·결석·조퇴를 넣어요.',['반마다 <b>전원 출석</b>을 누르면 그 반에서 아직 안 누른 학생이 모두 출석이 돼요.','<b>결석</b>을 누르면 사유 칸이 열려요. 쓰고 엔터나 입력완료를 누르면 고정돼요.','누르는 대로 바로 저장돼요. 잘못 눌렀으면 Ctrl+Z 또는 아래 「되돌리기」.','원장·부원장·실장은 학원과 선생님을 골라 다른 반도 볼 수 있어요.']],
- rec:['수업 기록','숙제와 수업 중 관찰을 학생별로 남겨요.',['숙제 ○△✕를 눌러요.','✏️를 누르면 메모·이해도·태도·테스트 점수·잘한 점·보완할 점을 넣을 수 있어요.','여기 남긴 태그는 학생 정보의 「자주 나온 관찰」에 모여요.','출석·결석은 「출결」 페이지에서 넣어요.']],
- absent:['결석 · 보강','결석한 학생의 보강을 잡고 처리해요.',['결석하면 <b>기본은 보강 없음</b>이에요. 보강할 학생만 결석자 명단에서 「보강 잡기」를 누르세요.','<b>보강 일정</b> — 잡힌 보강이 날짜 순서로 보여요. 끝나면 완료에 체크해요.','잘못 넣은 결석은 「결석 취소」를 누르면 지워져요.','위에서 학원과 기간(최근 30일/전체)을 고를 수 있어요.']],
+ dlog:['업무일지','반마다 결석·숙제·특이사항을 하루 한 장으로 정리하고 인쇄해요.',['<b>결석</b>은 출결에서 넣은 대로 자동으로 나와요. 이름만 보여요. 사유와 보강은 「결석명단 및 보강」에서 봐요.','<b>특이사항</b> 칸에 그날 반에서 있었던 일을 쓰면 저절로 저장돼요.','<b>숙제</b>는 수업 기록에서 누른 ○△✕를 가져와요. 안 해옴 · 일부만 · 해옴으로 나눠서 이름이 나와요.','수업 기록에 남긴 학생 메모도 특이사항에 같이 나와요.','<b>인쇄</b>를 누르면 하루에 한 장, A4 가로로 나와요. 한 주 인쇄는 그 주 수업일이 모두 나와요.','선생님은 내 반만, 원장님은 선생님별이나 전체로 볼 수 있어요.']],
+ att:['출결 입력','오늘 수업 학생들의 출석·지각·결석·조퇴를 넣어요.',['반마다 <b>전원 출석</b>을 누르면 그 반에서 아직 안 누른 학생이 모두 출석이 돼요.','<b>결석</b>을 누르면 사유 칸이 열려요. 쓰고 엔터나 입력완료를 누르면 고정돼요.','누르는 대로 바로 저장돼요. 잘못 눌렀으면 Ctrl+Z 또는 아래 「되돌리기」.','원장·부원장·실장은 학원과 선생님을 골라 다른 반도 볼 수 있어요.']],
+ rec:['수업 기록','숙제와 수업 중 관찰을 학생별로 남겨요.',['숙제 ○△✕를 눌러요.','✏️를 누르면 메모·이해도·태도·테스트 점수·잘한 점·보완할 점을 넣을 수 있어요.','여기 남긴 태그는 학생 정보의 「자주 나온 관찰」에 모여요.','출석·결석은 「출결 입력」 페이지에서 넣어요.']],
+ absent:['결석명단 및 보강','결석한 학생의 보강을 잡고 처리해요.',['결석하면 <b>기본은 보강 없음</b>이에요. 보강할 학생만 결석자 명단에서 「보강 잡기」를 누르세요.','<b>보강 일정</b> — 잡힌 보강이 날짜 순서로 보여요. 끝나면 완료에 체크해요.','잘못 넣은 결석은 「결석 취소」를 누르면 지워져요.','위에서 학원과 기간(최근 30일/전체)을 고를 수 있어요.']],
  mplan:['월간 일정','매달 무슨 요일에 무엇을 해야 하는지 자동으로 달력에 올라와요.',['<b>빨강</b>은 베다, <b>노랑</b>은 블랙엑스, <b>초록</b>은 두 학원 공통이에요. 위에서 학원을 골라 볼 수 있어요.','할 일은 규칙대로 매달 저절로 들어가요. 예) 마지막 주 금요일 단원평가.','공휴일이면 매주 하는 일은 빠지고, 한 달에 한 번 하는 일은 바로 앞 수업일로 당겨져요.','「일정」 탭에 넣은 학원 일정도 같이 보여요.','원장·부원장은 할 일을 눌러 고치거나 「할 일 규칙 추가」로 더할 수 있어요.']],
  events:['일정','베다·블랙엑스 학원 일정 달력이에요.',['빨강 베다 · 노랑 블랙엑스 · 초록 공통 · 파랑 기타.','일정을 누르면 그날 일정이 먼저 뜨고, 연필 버튼을 누르면 고칠 수 있어요.','일정 막대를 끌어서 다른 날로 옮길 수 있어요.','날짜를 누르면 새 일정을 넣어요.']],
  students:['학생 명단','베다·블랙엑스 전체 학생 정보예요.',['학생을 누르면 반·출결·성적·상담·상장을 한눈에 볼 수 있어요.','+ 학생 등록에서 학년·학원을 고르면 들어갈 수 있는 반만 떠요.','생일은 월·일만 넣고, 몇 년생인지는 학년으로 자동 계산돼요.','매년 1월 1일에 학년이 자동으로 올라가고 고3은 졸업으로 바뀌어요.']],
@@ -3462,7 +3462,7 @@ function navHtml(){var cur=view,h='';
 var _zfT=0;window.addEventListener('resize',function(){clearTimeout(_zfT);_zfT=setTimeout(function(){document.documentElement.style.setProperty('--z',(Z*zFit()).toFixed(3))},60)});
 var _mobW=null;window.addEventListener('resize',function(){var m=isMobile();if(m!==_mobW){_mobW=m;var nl=$('#navlist');if(nl)nl.innerHTML=navHtml()}});
 $('#navlist').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b){$('#nav').classList.remove('open');go(b.dataset.v)}});
-var TABS=[['today','home','홈'],['att','check','출결'],['events','calendar','일정'],['notices','pin','할 일']];
+var TABS=[['today','home','홈'],['att','check','출결 입력'],['events','calendar','일정'],['notices','pin','할 일']];
 function tabbar(){var tb=document.getElementById('tabbar');if(!tb)return;var inTab=TABS.some(function(t){return t[0]===view});
   tb.innerHTML=TABS.map(function(t){var b=badge(t[0]);return '<button data-tv="'+t[0]+'" class="'+(view===t[0]?'on':'')+'">'+ic(t[1],21)+'<span>'+t[2]+'</span>'+(b?'<i class="bd">'+b+'</i>':'')+'</button>'}).join('')+'<button data-tv="menu" class="'+(inTab?'':'on')+'">'+ic('menu',21)+'<span>'+(inTab?'전체 메뉴':esc(navItem(view)[1][2]))+'</span></button>'}
 document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('[data-tv]');if(!b)return;if(b.dataset.tv==='menu'){$('#nav').classList.toggle('open')}else{$('#nav').classList.remove('open');go(b.dataset.tv)}});
@@ -4243,7 +4243,7 @@ V.dlog=function(){var d=dlDate(),who=dlWho(),R=dlRows(d,who),tns=isAdmin()?staff
     '<div class="dl-k">'+(dlHw(x)||'<i>숙제 기록 없음</i>')+'</div>'+
     '<div class="dl-a">'+
     (x.ab.length?x.ab.map(function(a){return '<div><b>'+esc(a.n)+'</b></div>'}).join(''):'<i>'+(x.left&&d>=today()?'':'결석 없음')+'</i>')+(x.left&&d===today()?'<button type="button" class="lnk" data-dlatt="'+x.id+'">출결 안 넣은 학생 '+x.left+'명 ›</button>':'')+'</div></div>'}).join('')+'</section>';
-  return h+'<div class="hint" style="margin-top:8px">쓰는 대로 자동 저장돼요 · 결석은 「출결」, 숙제는 「수업 기록」에서 넣으면 여기에 바로 나와요</div>'};
+  return h+'<div class="hint" style="margin-top:8px">쓰는 대로 자동 저장돼요 · 결석은 「출결 입력」, 숙제는 「수업 기록」에서 넣으면 여기에 바로 나와요</div>'};
 after.dlog=function(){var d=dlDate(),mv=function(n){sub.date=n;render()};$('#dlp').onclick=function(){mv(addDays(d,-1))};$('#dln').onclick=function(){mv(addDays(d,1))};if($('#dlt'))$('#dlt').onclick=function(){mv(today())};$('#dld').onchange=function(){if(this.value)mv(this.value)};
   $$('[data-dlw]').forEach(function(b){b.onclick=function(){DLT=b.dataset.dlw;render()}});$$('[data-dlatt]').forEach(function(b){b.onclick=function(){go('att',{date:d})}});
   $$('[data-dl]').forEach(function(t){var fit=function(){t.style.height='auto';t.style.height=Math.max(62,t.scrollHeight+2)+'px'},tm=0,put=function(){clearTimeout(tm);tm=0;var c=t.dataset.dl,v=t.value.trim(),A=S.att[d]=S.att[d]||{};if(((A.log||{})[c]||'')===v)return;A.log=Object.assign({},A.log||{});A.log[c]=v;var u={log:{}};u.log[c]=v;patch('att',d,u)};
