@@ -1528,6 +1528,7 @@ body.ttdrag,body.ttdrag *{cursor:grabbing!important;user-select:none;-webkit-use
 .dl-c .nms{font-size:13px;color:var(--ink2,var(--sub));line-height:1.5;margin-top:4px;word-break:keep-all}.dl-k>div b{display:block}.dl-k>div span{word-break:keep-all}.dl-k .ho b{color:#23794a}.dl-k .ht b{color:#a86a00}html.dark .dl-k .ho b{color:#7fd0a0}html.dark .dl-k .ht b{color:#e6b65c}
 .dl-a .lnk{font:inherit;font-size:13px;border:0;background:none;color:#9a7424;font-weight:600;cursor:pointer;padding:0}html.dark .dl-a .lnk{color:#d2bb89}
 .hmsel{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+.fee-lay.solo{grid-template-columns:minmax(0,1fr)!important}
 .dl-k{font-size:14px;display:grid;gap:4px}.dl-k b{font-size:12.5px;color:var(--sub);margin-right:4px}.dl-k .hx b{color:var(--bad)}.dl-k i{font-style:normal;color:var(--sub);font-size:13px}
 .dl-m textarea{width:100%;min-height:62px;resize:none;overflow:hidden;font-size:14.5px;line-height:1.55}.dl-m .mm{margin-top:6px;font-size:13px;color:var(--sub);line-height:1.55}
 @media(max-width:700px){.dl-r{grid-template-columns:1fr;gap:9px;padding:14px}.dl-h{display:none}}
@@ -5240,7 +5241,7 @@ function homePNLoad(){if(!window.__vx||!__vx.fs)return;__vx.fs.collection('pnoti
 setTimeout(homePNLoad,3500);setInterval(homePNLoad,5*60000);
 
 /* ---------- 원비 체크 (사이트 전용 · 관리자) ---------- */
-var FEE={y:new Date().getFullYear(),g:'bx-mid',gr:'',q:'',pm:0,data:{},ld:false,busy:false};
+var FEE={y:Math.max(2027,new Date().getFullYear()),g:'bx-mid',gr:'',q:'',pm:0,data:{},ld:false,busy:false};
 var FEE_G=[['veda-el','베다 초등'],['veda-mid','베다 중고등'],['bx-el','블랙엑스 초등'],['bx-mid','블랙엑스 중고등']];
 var FEE_K=[['mt','수학 원비'],['mb','수학 교재비'],['st','과학 원비'],['sb','과학 교재비']];
 var FEE_M=[1,2,3,4,5,6,7,8,9,10,11,12];
@@ -5254,7 +5255,9 @@ function fwon(n){n=+n||0;return n.toLocaleString('ko-KR')}
 function fman(n){n=+n||0;if(!n)return '';return n%10000===0?(n/10000)+'만':(Math.round(n/1000)/10)+'만'}
 function feeEarly(c,y,m){var x=c&&(c.mt||c.st);if(!x||!x.d)return false;return x.d<y+'-'+(m<10?'0':'')+m+'-01'}
 /* 매월 1일 납부: 그 달 1일이 지났는데 원비가 없으면 미납 */
-function feeDueM(y){var n=new Date(),cy=n.getFullYear();return y<cy?12:y>cy?0:n.getMonth()+1}
+/* 원비 체크는 2027년 1월부터 사용: 그 전 달은 미납으로 치지 않음 */
+var FEE_Y0=2027;
+function feeDueM(y){if(y<FEE_Y0)return 0;var n=new Date(),cy=n.getFullYear();return y<cy?12:y>cy?0:n.getMonth()+1}
 function feeAll(){var y=FEE.y,D=FEE.data[y]||{};return Object.keys(S.students).filter(function(id){var s=stu(id);return s&&feeGrp(s)===FEE.g&&(s.status!=='퇴원'||D[id])})}
 function feeByGrade(L){var G={};L.forEach(function(id){var g=stu(id).grade||'기타';(G[g]=G[g]||[]).push(id)});var ks=Object.keys(G).sort(function(a,b){return gradeOrd(a)-gradeOrd(b)});ks.forEach(function(k){G[k].sort(function(a,b){return stu(a).name.localeCompare(stu(b).name,'ko')})});return {ks:ks,G:G}}
 function feeStudents(){var L=feeAll();if(FEE.gr)L=L.filter(function(id){return (stu(id).grade||'기타')===FEE.gr});if(FEE.q)L=L.filter(function(id){return stu(id).name.indexOf(FEE.q)>=0});
@@ -5315,8 +5318,8 @@ V.fees=function(){if(!FEE.ld){feeLoad();return '<div class="card"><div class="em
   side+=!unp.length?'<div class="fs-ok">모두 냈어요 👏</div>':'<div class="fs-r fs-th"><span>이름</span><span>원비</span><span>교재비</span></div>'+unp.map(function(r){return '<div class="fs-g"><div class="fs-gh">'+esc(r[0])+' <span>'+r[1].length+'</span></div>'+r[1].map(fr).join('')+'</div>'}).join('');
   var ny=pm===12?y+1:y,nm=pm===12?1:pm+1,pre=all.filter(function(id){return (!FEE.ac||feeAc(stu(id))===FEE.ac)&&feeSum(feeCell(ny,id,nm),'t')});
   if(pre.length)side+='<div class="fs-pre"><div class="fs-gh">'+(ny!==y?ny+'년 ':'')+nm+'월 미리 낸 학생 <span>'+pre.length+'</span></div><div class="fs-ns">'+pre.map(function(id){return '<button class="ok" data-fe="'+id+'|'+nm+'|'+ny+'">'+esc(stu(id).name)+'</button>'}).join('')+'</div></div>';
-  side+='</aside>';
-  return h+'<div class="fee-lay"><div class="fee-main">'+main+'</div>'+side+'</div><div class="hint">이름 아래에서 학생별 원비 금액을 골라 두면, 빈 칸을 누를 때 그 금액이 카드·오늘 날짜로 바로 들어가요. 들어간 칸을 누르면 방법·날짜·금액을 고칠 수 있어요. 베다 교재 칸은 15,000원이 들어가요.</div>'};
+  side+='</aside>';var SD=y>=FEE_Y0&&cy>=FEE_Y0;if(!SD)side='';
+  return h+'<div class="fee-lay'+(SD?'':' solo')+'"><div class="fee-main">'+main+'</div>'+side+'</div><div class="hint">이름 아래에서 학생별 원비 금액을 골라 두면, 빈 칸을 누를 때 그 금액이 카드·오늘 날짜로 바로 들어가요. 들어간 칸을 누르면 방법·날짜·금액을 고칠 수 있어요. 베다 교재 칸은 15,000원이 들어가요.</div>'};
 function feeEdit(sid,m,y){y=y||FEE.y;var s=stu(sid),c=JSON.parse(JSON.stringify(feeCell(y,sid,m)||{})),prev=feeCell(y,sid,m-1);if(!c.mt&&!c.st){var _d=feeAmt(sid).t;if(_d)c.mt={a:_d,p:'카드',d:''}}if(!c.mb&&FEE_BOOK[feeAc(s)]&&arguments[3]==='b')c.mb={a:FEE_BOOK[feeAc(s)],p:'카드',d:''};
   var showSci=!!(c.st||c.sb||(prev&&(prev.st||prev.sb)));
   var blk=function(k,lab){var x=c[k]||{},bk=k[1]==='b';return '<div class="fe-b'+(k[0]==='s'?' sci':'')+'" data-k="'+k+'"'+(k[0]==='s'&&!showSci?' hidden':'')+'><div class="fe-h">'+lab+'</div><div class="fe-r">'+
