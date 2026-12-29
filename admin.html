@@ -395,6 +395,7 @@ main{padding:0 44px 80px}
 @media(max-width:820px) and (hover:none){main{padding:0 16px 48px}.ni{margin-left:0;width:auto;border-left:0;border-bottom:2px solid transparent}.ni.on{border-bottom-color:var(--ink)}}
 .ast .tags.more .tags{display:flex}
 .cal-d.drop{background:#f6efdc;box-shadow:inset 0 0 0 2px var(--gold)}.ev{touch-action:none;cursor:grab}.ev.dragging{opacity:.35}body.evdrag,body.evdrag *{cursor:grabbing!important;user-select:none}
+.cal-d.pick,html .cal-d.pick.out{background:#fdeebb!important;box-shadow:inset 0 0 0 1.5px #dcb548}.cal-d.pick-e::after{content:attr(data-n);position:relative;margin-top:auto;align-self:flex-end;background:#c9a14a;color:#fff;font-size:12px;font-weight:700;border-radius:7px;padding:1px 7px;z-index:3}html.dark .cal-d.pick,html.dark .cal-d.pick.out{background:#5a4f33!important}body.evpick,body.evpick *{user-select:none!important;-webkit-user-select:none!important;cursor:cell!important}.cal-d{-webkit-touch-callout:none}@media(hover:none){.cal-d{user-select:none;-webkit-user-select:none}}
 .cal-g2{display:block}.cal-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:26px repeat(3,22px) 20px;min-height:118px;position:relative}
 .cal-w .cal-d{grid-row:1 / -1;min-height:0;padding:5px 6px}
 .cal-w .ev.bar{margin:1px 3px;z-index:2;min-width:0;padding:2px 7px;line-height:16px}
@@ -3655,14 +3656,25 @@ V._events=function(){var adm=isAdmin(),eac=EVPERS?'개인':(adm?(sub.eac||'전�
     segs.forEach(function(sg){if(sg.L<0)return;h+='<button class="ev bar '+evClass(sg.x.e.kind,sg.x.e)+(sg.cl?' cl':'')+(sg.cr?' cr':'')+(sg.x.id===EVSEL?' sel':'')+'" style="grid-column:'+(sg.c+1)+' / span '+sg.n+';grid-row:'+(sg.L+2)+'" data-ev="'+sg.x.id+'" title="'+esc(sg.x.e.title)+'">'+(sg.x.e.rep?'<span class="evrep">↻</span>':'')+esc(sg.x.e.title)+'</button>'});
     more.forEach(function(n,i){if(n)h+='<button class="evmore" style="grid-column:'+(i+1)+';grid-row:'+(LN+2)+'" data-dayall="'+days[i]+'">+'+n+'개</button>'});
     h+='</div>'}
-  return h+'</div></div><div class="hint" style="margin-top:8px">날짜를 누르면 일정을 넣고, 일정을 끌어서 다른 날로 옮길 수 있어요.</div>'};
+  return h+'</div></div><div class="hint" style="margin-top:8px">날짜를 누르면 일정을 넣고, 여러 날을 끌면 그 기간으로 넣어요. 일정을 끌어서 다른 날로 옮길 수 있어요.</div>'};
 after.events=function(){$$('[data-eac]').forEach(function(b){b.onclick=function(){sub.eac=b.dataset.eac;render()}});var m=sub.m||ym(today());$('#eprev').onclick=function(){sub.m=prevMonth(m);render()};$('#enext').onclick=function(){sub.m=nextMonth(m);render()};var n=$('#enow');if(n)n.onclick=function(){sub.m=ym(today());render()};
   $('#evnew').onclick=function(){evDlg(null,{date:today(),kind:sub.eac==='개인'?'개인':''})};
   $$('.cal-d').forEach(function(c){c.onclick=function(){if(evJustDragged){evJustDragged=false;return}evSel('');if(isMobile())dayEvDlg(c.dataset.day);else evDlg(null,{date:c.dataset.day,kind:sub.eac==='개인'?'개인':''})}});
   $$('.cal .ev[data-ev]').forEach(function(b){b.onclick=function(e){if(evJustDragged){evJustDragged=false;return}var L=document.elementsFromPoint(e.clientX,e.clientY),ds=null;for(var i=0;i<L.length;i++)if(L[i].classList&&L[i].classList.contains('cal-d')){ds=L[i].dataset.day;break}dayEvDlg(ds||S.events[b.dataset.ev].date,b.dataset.ev)}});
   $$('[data-dayall]').forEach(function(b){b.onclick=function(){dayEvDlg(b.dataset.dayall)}});
-  $$('.cal .ev[data-ev]').forEach(function(b){b.addEventListener('pointerdown',function(e){if(e.button!==0)return;evSel(b.dataset.ev);evDragStart(e,b)})})};
+  $$('.cal .ev[data-ev]').forEach(function(b){b.addEventListener('pointerdown',function(e){if(e.button!==0)return;evSel(b.dataset.ev);evDragStart(e,b)})});evRange()};
 var evJustDragged=false,EVSEL='';
+/* 빈 날짜를 끌면 그 기간으로 일정 추가 (휴대폰은 길게 누른 뒤 끌기) */
+function evRange(){var cal=$('.cal');if(!cal)return;var on=false,A='',B='',tm=0,sx=0,sy=0;
+  var cellAt=function(x,y){var L=document.elementsFromPoint(x,y);for(var i=0;i<L.length;i++)if(L[i].classList&&L[i].classList.contains('cal-d'))return L[i];return null};
+  var paint=function(){var a=A<B?A:B,z=A<B?B:A;$$('.cal-d').forEach(function(c){var d=c.dataset.day;c.classList.toggle('pick',on&&d>=a&&d<=z);c.classList.toggle('pick-e',on&&d===B&&a!==z);if(on&&d===B)c.dataset.n=(dayDiff(a,z)+1)+'일'})};
+  var start=function(){on=true;document.body.classList.add('evpick');paint()};
+  var end=function(){clearTimeout(tm);document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',end);on=false;document.body.classList.remove('evpick');paint()};
+  var mv=function(e){if(!on){var far=Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>=8;if(e.pointerType==='touch'){if(far)end();return}var c0=cellAt(e.clientX,e.clientY);if(!far||!c0||c0.dataset.day===A)return;start()}
+    var c=cellAt(e.clientX,e.clientY);if(c&&c.dataset.day!==B){B=c.dataset.day;paint()}};
+  var up=function(){var was=on,a=A<B?A:B,z=A<B?B:A;end();if(!was||a===z)return;evJustDragged=true;setTimeout(function(){evJustDragged=false},400);evSel('');evDlg(null,{date:a,end:z,kind:sub.eac==='개인'?'개인':''})};
+  $$('.cal-d').forEach(function(c){c.addEventListener('pointerdown',function(e){if(e.button!==0)return;A=B=c.dataset.day;sx=e.clientX;sy=e.clientY;if(e.pointerType==='touch')tm=setTimeout(start,380);document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',end)})});
+  cal.addEventListener('touchmove',function(e){if(on)e.preventDefault()},{passive:false});cal.addEventListener('contextmenu',function(e){if(on)e.preventDefault()})}
 function evSel(id){EVSEL=id;$$('.cal .ev[data-ev]').forEach(function(x){x.classList.toggle('sel',x.dataset.ev===id)})}
 function evPeriod(e){var en=(e.end&&e.end>e.date)?e.end:'';return md(e.date)+(en?' ~ '+md(en)+' <small>('+(dayDiff(e.date,en)+1)+'일)</small>':'')}
 function dayEvDlg(ds,focus){var L=evKeys().filter(function(k){var e=S.events[k];return evHits(e,ds)}).sort(function(a,b){return S.events[a].date.localeCompare(S.events[b].date)});
