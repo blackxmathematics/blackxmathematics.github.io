@@ -3281,6 +3281,12 @@ html.dark .fs-r button.ok{background:#2f4036!important;border-color:#47604f!impo
  .abk1{flex-wrap:wrap;padding:12px!important}.abk1 .i{flex:1 1 calc(100% - 44px);min-width:0}.abk1 .i b{font-size:16px;white-space:nowrap}.abk1 .i p{white-space:normal!important;overflow:visible!important;font-size:14px;word-break:keep-all}.abk1 .mkp{margin-left:auto}.abk1 .mkp,.abk1 .abxx{min-height:42px;font-size:14.5px}
  .m-att .ast:has(.mkln)>.nm{grid-column:1/-1!important}.m-att .ast:has(.mkln)>.seg.st{grid-row:2!important;grid-column:1/-1!important;justify-self:end}.ast .nm .rec{white-space:normal!important;word-break:keep-all;line-height:1.5}
 }
+
+/* 수업 기록: 이름 옆 개별 진도 */
+.m-rec .ast{grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto 38px!important}
+.ast>.sprog{min-width:0}.ast>input.sprog{background:var(--card);border:1px solid var(--line2);padding:8px 11px;font-size:14px}
+.ast>input.sprog:focus{border-color:var(--gold)}.ast>input.sprog::placeholder{color:var(--faint)}
+@media(max-width:820px) and (hover:none){.m-rec .ast{grid-template-columns:minmax(0,1fr) auto auto!important}.m-rec .ast>input.sprog{grid-column:1/-1!important;grid-row:2!important;font-size:16px;height:42px}.m-rec .ast>span.sprog{display:none}.m-rec .ast>.tags.more{grid-row:3!important}}
 </style>
 <script type="text/plain" id="appsrc">
 (function(){
@@ -3848,7 +3854,7 @@ V.att=function(){var RM=view==='rec',ADM=isAdmin(),adm=ADM&&!!sub.attAll,t=sub.d
   shown.forEach(function(sel){var c=cls(sel.id),roA=roster(sel.id),roT=rosterOn(sel.id,t),offL=roA.filter(function(x){return roT.indexOf(x)<0}),offOn=!!(sub.offs||{})[sel.id],ro=(offOn?roA:roT).slice().sort(byName),ent=E[sel.id]||{},cnt={출석:0,지각:0,결석:0,조퇴:0,미입력:0};
   ro.forEach(function(s){var v=(ent[s]||{}).s;if(v&&cnt[v]!=null)cnt[v]++;else cnt.미입력++});
   h+='<section class="card apanel '+tcN(sel.tn)+'" id="ap-'+sel.id+'"><div class="ap-h"><div><div class="ap-t">'+esc(c.name)+'</div><div class="ap-s">'+(sel.lb?esc(sel.lb)+' · ':'')+esc(sel.t0)+' ~ '+esc(sel.t1)+' · '+esc(sel.tn)+' · '+ro.length+'명</div></div><div class="ap-b">'+(!RM&&cnt.미입력&&ro.length?'<button class="btn sm allin" data-allin="'+sel.id+'">'+ic('ok',15)+'전원 출석</button>':'')+(ck[sel.id]?'<span class="autosv ok">'+ic('ok',15)+'모두 입력됨</span>':'')+'</div></div>';
-  if(RM&&!c.clinic)h+='<label class="ap-prog"><span>오늘 진도</span><input data-prog="'+sel.id+'" placeholder="교재·단원 — 예) 쎈 6-2 1단원 분수의 나눗셈" value="'+esc(((A.prog||{})[sel.id])||'')+'"></label>';
+  if(RM&&!c.clinic)h+='<label class="ap-prog"><span>반 공통진도</span><input data-prog="'+sel.id+'" placeholder="교재·단원 — 예) 쎈 6-2 1단원 분수의 나눗셈" value="'+esc(((A.prog||{})[sel.id])||'')+'"></label>';
   var offH=offL.length?'<div class="offd"><span>'+(offOn?'등원일이 아닌 학생도 같이 보고 있어요':'이날 등원일이 아닌 학생 · '+esc(offL.slice().sort(byName).map(sname).join(', ')))+'</span><button type="button" class="btn sm" data-offs="'+sel.id+'">'+(offOn?'숨기기':'같이 보기')+'</button></div>':'';
   if(!ro.length&&offL.length){h+='<div class="empty">이날 등원하는 학생이 없어요</div>'+offH+'</section>';return}
   if(!ro.length){h+='<div class="empty">이 반에 학생이 없어요 — 학생 › 반에서 넣어 주세요</div></section>';return}
@@ -3861,6 +3867,7 @@ V.att=function(){var RM=view==='rec',ADM=isAdmin(),adm=ADM&&!!sub.attAll,t=sub.d
     if(!RM)rec=rec.filter(function(x){return x.indexOf('rsnt')>=0});else rec=rec.filter(function(x){return x.indexOf('rsnt')<0});
     var spill=RM&&e.s?'<span class="spill '+stk+'">'+esc(e.s)+(e.s==='결석'&&e.note?' · '+esc(e.note):'')+'</span>':'';
     h+='<div class="ast '+stk+(RM&&e.s==='결석'?' dim':'')+'" data-c="'+sel.id+'" data-s="'+sid+'"><div class="nm">'+emb(sid)+'<b>'+esc(sname(sid))+'</b><small>'+esc(stu(sid).grade||'')+'</small>'+spill+(rec.length?'<span class="rec">'+rec.join(' · ')+'</span>':'')+'</div>'+
+    (RM?(e.s==='결석'&&!e.prog?'<span class="sprog"></span>':'<input class="note sprog" data-sprog placeholder="개별 진도" aria-label="'+esc(sname(sid))+' 개별 진도" value="'+esc(e.prog||'')+'">'):'')+
     (RM?'':'<div class="seg st">'+STAT.map(function(s){return '<button data-st="'+s[0]+'" class="'+s[1]+(e.s===s[0]?' on':'')+'">'+s[0]+'</button>'}).join('')+'</div>')+
     (RM?'<div class="seg hw" title="숙제">'+HW.map(function(s){return '<button data-hw="'+s[0]+'" class="'+s[1]+(e.hw===s[0]?' on':'')+'">'+s[0]+'</button>'}).join('')+'</div>'+
     '<button class="tagbtn'+(tn?' has':'')+'" data-tgl title="메모·수업 기록">'+PEN+(tn?'<sup>'+tn+'</sup>':'')+'</button>':'')+
@@ -3926,6 +3933,7 @@ after.att=function(){var t=sub.date||today();$$('[data-aall]').forEach(function(
       else save('att',t,Object.assign({},A));render();return}};
   $$('[data-rsn]').forEach(function(inp){inp.onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();rsnFix(t,inp.closest('.ast'),inp.value)}}});
   $$('[data-note]').forEach(function(inp){inp.onchange=function(){var row=inp.closest('.ast');attSet(t,row.dataset.c,row.dataset.s,{note:inp.value.trim()})}});
+  $$('[data-sprog]').forEach(function(inp){inp.onchange=function(){var row=inp.closest('.ast');attSet(t,row.dataset.c,row.dataset.s,{prog:inp.value.trim()})};inp.onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();var A=$$('[data-sprog]'),n=A[Array.prototype.indexOf.call(A,inp)+1];if(n)n.focus();else inp.blur()}}});
   $$('[data-prog]').forEach(function(inp){inp.onchange=function(){var cid=inp.dataset.prog,v=inp.value.trim(),A2=S.att[t]=S.att[t]||{entries:{}};A2.prog=Object.assign({},A2.prog||{});A2.prog[cid]=v;var u={prog:{}};u.prog[cid]=v;patch('att',t,u)};inp.onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();inp.blur()}}});
   $$('[data-score]').forEach(function(inp){inp.onchange=function(){var row=inp.closest('.ast');attSet(t,row.dataset.c,row.dataset.s,{score:inp.value===''?'':+inp.value})}});
 };
@@ -4456,7 +4464,7 @@ function coFacts(sid,m){var D={att:{},abs:[],hw:[0,0],good:{},bad:{},ud:{},notes
     if(e.s!=='결석'&&e.hw){D.hw[1]++;if(e.hw==='✕')D.hw[0]++}
     (e.good||[]).forEach(function(g){D.good[g]=(D.good[g]||0)+1});(e.bad||[]).forEach(function(g){D.bad[g]=(D.bad[g]||0)+1});if(e.ud)D.ud[e.ud]=(D.ud[e.ud]||0)+1;
     if(e.note&&e.s==='출석')D.notes.push(md(d)+' '+e.note);if(e.score!=null&&e.score!=='')D.tests.push({t:md(d)+' 수업 테스트',v:+e.score,max:100});
-    var P=progFor((A.prog||{})[c],sid,c,d);if(P&&!C.clinic&&D.prog.indexOf(P)<0)D.prog.push(P)})});
+    var P=progFor((A.prog||{})[c],sid,c,d);if(P&&!C.clinic&&D.prog.indexOf(P)<0)D.prog.push(P);if(e.prog&&D.prog.indexOf(e.prog)<0)D.prog.push(e.prog)})});
   Object.keys(S.scores).forEach(function(k){var T=S.scores[k],v=T&&T.scores&&T.scores[sid];if(!T||ym(T.date||'')!==m||v==null||v==='')return;D.tests.push({t:(T.type&&(T.title||'').indexOf(T.type)<0?T.type+' ':'')+(T.title||'테스트'),v:+v,max:+T.max||100})});
   var I=(S.awards[m]||{}).items||{};Object.keys(I).forEach(function(k){if(I[k].sid===sid)D.aw.push(I[k].award)});
   D.n=n+D.tests.length+D.aw.length;var a1=m+'-01',a2=addDays(addDays(a1,31).slice(0,8)+'01',-1);stuAtt(sid,a1>att0()?a1:att0(),a2<today()?a2:today()).forEach(function(x){if(x.au)D.att.출석=(D.att.출석||0)+1});return D}
@@ -5016,7 +5024,7 @@ function rptData(sid,m){var R=rptRange(m),inR=function(d){return d&&d>=R[0]&&d<=
   tests=tests.filter(function(x){return x.v!=null&&!isNaN(x.v)});var absN=Object.keys(abs.reduce(function(o,a){o[a.d]=1;return o},{})).length;var got=tests,pct=got.map(function(x){return x.max?x.v/x.max*100:x.v});var avg=pct.length?Math.round(pct.reduce(function(a,b){return a+b},0)/pct.length):null;
   var weeks=[],cur=R[0];while(cur<=R[1]){var w={days:[],prog:[],abs:[]};for(var k2=0;k2<7;k2++){var ds=addDays(cur,k2);if(parse(ds).getDay()!==0)w.days.push(ds)}weeks.push(w);cur=addDays(cur,7)}
   var cset={};days.forEach(function(x){cset[x.c]=1});classesOf(sid).forEach(function(c){var C=cls(c)||{};if(!C.clinic&&!C.auto&&!C.link)cset[c]=1});
-  weeks.forEach(function(w){w.days.forEach(function(ds){var P=(S.att[ds]||{}).prog||{};Object.keys(cset).forEach(function(c){var v=progFor(P[c],sid,c,ds);if(v&&w.prog.indexOf(v)<0)w.prog.push(v)})});abs.forEach(function(a){if(w.days.indexOf(a.d)>=0)w.abs.push(a)});
+  weeks.forEach(function(w){w.days.forEach(function(ds){var P=(S.att[ds]||{}).prog||{};Object.keys(cset).forEach(function(c){var v=progFor(P[c],sid,c,ds);if(v&&w.prog.indexOf(v)<0)w.prog.push(v)});var E=(S.att[ds]||{}).entries||{};Object.keys(E).forEach(function(c){var v=(E[c][sid]||{}).prog;if(v&&w.prog.indexOf(v)<0)w.prog.push(v)})});abs.forEach(function(a){if(w.days.indexOf(a.d)>=0)w.abs.push(a)});
     var ws=days.filter(function(x){return w.days.indexOf(x.d)>=0});w.att=[ws.filter(function(x){return x.s!=='결석'}).length,ws.length];var dd=ws.length?ws.map(function(x){return x.d}).sort():w.days.slice(0,5);w.range=md(dd[0])+(dd.length>1&&dd[dd.length-1]!==dd[0]?'~'+md(dd[dd.length-1]):'')});
   weeks=weeks.filter(function(w){return w.att[1]||w.prog.length});
   return {days:days,abs:abs,absN:absN,pres:pres,total:days.length,hwX:hwX,hwT:hwT,tests:tests,avg:avg,good:good,bad:bad,ud:ud,at:at,notes:notes,weeks:weeks}}
